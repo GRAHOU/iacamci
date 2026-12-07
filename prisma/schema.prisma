@@ -1,0 +1,248 @@
+// Base de données de la plateforme IA CAMP CI.
+// Les tarifs sont enregistrés en francs CFA (XOF) entiers.
+// Prisma 7 reçoit l'URL de connexion depuis prisma.config.ts.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AccountCategory {
+  STUDENT
+  PROFESSIONAL
+  TRAINER
+  COMPANY
+  INSTITUTION
+  PARTNER
+  VOLUNTEER
+  OTHER
+}
+
+enum SystemRole {
+  SUPER_ADMIN
+  ADMIN
+  POLE_MANAGER
+  TRAINER
+  MENTOR
+  PROJECT_COACH
+}
+
+enum MembershipApplicationStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  ACCEPTED
+  REJECTED
+  ON_HOLD
+}
+
+enum MembershipStatus {
+  PENDING_PAYMENT
+  ACTIVE
+  EXPIRED
+  SUSPENDED
+}
+
+enum PaymentStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+  CANCELED
+  REFUNDED
+}
+
+enum PaymentProvider {
+  MANUAL
+  ORANGE_MONEY
+  MTN_MONEY
+  WAVE
+  OTHER
+}
+
+model User {
+  id            String          @id @default(cuid())
+  name          String
+  email         String          @unique
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String?
+  phone         String?
+  category      AccountCategory @default(STUDENT)
+  isActive      Boolean         @default(true)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  accounts             Account[]
+  sessions             Session[]
+  roles                UserRole[]
+  grantedRoles         UserRole[]                    @relation("RoleGrantedBy")
+  applications         MembershipApplication[]
+  reviewedApplications MembershipApplication[]       @relation("ApplicationReviewer")
+  memberships          Membership[]
+  payments             Payment[]
+  verifiedPayments     Payment[]                    @relation("PaymentVerifier")
+  auditEntries         AuditLog[]                   @relation("AuditActor")
+
+  @@index([category])
+  @@index([isActive])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model UserRole {
+  id          String     @id @default(cuid())
+  userId      String
+  role        SystemRole
+  grantedById String?
+  createdAt   DateTime   @default(now())
+
+  user      User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  grantedBy User? @relation("RoleGrantedBy", fields: [grantedById], references: [id], onDelete: SetNull)
+
+  @@unique([userId, role])
+  @@index([role])
+}
+
+model MembershipCategory {
+  id               String   @id @default(cuid())
+  name             String   @unique
+  slug             String   @unique
+  description      String?  @db.Text
+  feeXof           Int      @default(0)
+  durationMonths   Int      @default(12)
+  requiresApproval Boolean  @default(true)
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  applications MembershipApplication[]
+  memberships  Membership[]
+
+  @@index([isActive])
+}
+
+model MembershipApplication {
+  id                   String                     @id @default(cuid())
+  userId               String
+  categoryId           String
+  organization         String?
+  motivation           String                     @db.Text
+  privacyAcceptedAt    DateTime
+  status               MembershipApplicationStatus @default(SUBMITTED)
+  submittedAt          DateTime                   @default(now())
+  reviewedAt           DateTime?
+  reviewedById         String?
+  reviewNote           String?                    @db.Text
+  createdAt            DateTime                   @default(now())
+  updatedAt            DateTime                   @updatedAt
+
+  user       User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category   MembershipCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  reviewedBy User?              @relation("ApplicationReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  membership Membership?
+
+  @@index([userId, submittedAt])
+  @@index([status, submittedAt])
+  @@index([categoryId])
+}
+
+model Membership {
+  id            String           @id @default(cuid())
+  userId        String
+  categoryId    String
+  applicationId String           @unique
+  status        MembershipStatus @default(PENDING_PAYMENT)
+  feeXof        Int
+  startsAt      DateTime?
+  endsAt        DateTime?
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  user        User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category    MembershipCategory  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  application MembershipApplication @relation(fields: [applicationId], references: [id], onDelete: Restrict)
+  payments    Payment[]
+
+  @@index([userId, status])
+  @@index([endsAt])
+}
+
+model Payment {
+  id                String          @id @default(cuid())
+  userId            String
+  membershipId      String
+  amountXof         Int
+  currency          String          @default("XOF")
+  provider          PaymentProvider @default(MANUAL)
+  status            PaymentStatus   @default(PENDING)
+  externalReference String?         @unique
+  paidAt            DateTime?
+  verifiedById      String?
+  note              String?         @db.Text
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Restrict)
+  membership Membership @relation(fields: [membershipId], references: [id], onDelete: Restrict)
+  verifiedBy User?      @relation("PaymentVerifier", fields: [verifiedById], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([membershipId, status])
+  @@index([status, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  targetType String
+  targetId   String?
+  details    Json?
+  createdAt  DateTime @default(now())
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, createdAt])
+  @@index([targetType, targetId, createdAt])
+}

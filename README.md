@@ -1,0 +1,92 @@
+# IA CAMP CI
+
+Première base du site officiel IA CAMP CI : application Next.js 16, React, TypeScript et Tailwind CSS. La langue initiale est le français.
+
+## Démarrage local
+
+Depuis ce dossier, installer les dépendances puis lancer le serveur de développement :
+
+```sh
+npm install
+npm run dev
+```
+
+Ouvrir http://localhost:3000.
+
+## Commandes de vérification
+
+```sh
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+## État actuel
+
+- Accueil responsive avec l’identité visuelle, les pôles, Academy, BUILD, opportunités et communauté.
+- PostgreSQL/Supabase préparé avec Prisma 7 et un pool adapté aux fonctions serverless Vercel.
+- Modèles de base pour comptes, rôles, demandes d’adhésion, adhésions, paiements et journal d’audit.
+- Migration SQL initiale créée, mais pas encore appliquée à un serveur.
+- Workflow GitHub Actions ajouté pour vérifier lint, types et build.
+- Aucun compte, paiement ou contenu fictif n’est enregistré ou présenté comme opérationnel.
+
+## Où trouver les fichiers de base de données ?
+
+Dans l’explorateur VS Code, ouvrir le dossier `ia cam ci`, puis le dossier `prisma` :
+
+- `prisma/schema.prisma` : tables, relations et statuts.
+- `prisma/migrations/20261207120000_init/migration.sql` : création SQL initiale.
+- `prisma.config.ts` : configuration de Prisma.
+- `src/lib/db.ts` : client PostgreSQL réservé au serveur.
+- `.env.example` : nom de la variable requise, sans mot de passe réel.
+
+## Supabase
+
+1. Créer un projet Supabase et ouvrir **Connect** pour obtenir les chaînes PostgreSQL.
+2. Ouvrir le fichier local `.env` à la racine de ce projet. S’il manque, copier `.env.example` vers `.env`.
+3. Mettre l’URL **Transaction pooler** de Supabase dans `DATABASE_URL`. Elle sert au site sur Vercel; garder `pgbouncer=true` et `sslmode=require`.
+4. Mettre l’URL **Direct connection** dans `DIRECT_URL` pour les migrations. Si votre réseau ne supporte pas IPv6, choisir **Session pooler** dans Supabase pour `DIRECT_URL`.
+5. Depuis un terminal ouvert dans ce dossier, lancer `npm run db:validate`, puis `npm run db:deploy` pour appliquer la migration initiale. En développement, `npm run db:migrate` crée une nouvelle migration.
+6. Utiliser `npm run db:studio` pour examiner les tables.
+
+Remplacer tous les exemples par les valeurs données dans le tableau de bord Supabase. Si le mot de passe contient des caractères réservés (`#`, `&`, `?`, espace), les encoder dans l’URL. Ne jamais coller les URL réelles dans GitHub ni dans le code client.
+
+## GitHub
+
+Un workflow est disponible dans `.github/workflows/ci.yml`. Après avoir créé un dépôt GitHub vide :
+
+```sh
+git remote add origin https://github.com/VOTRE-COMPTE/ia-camp-ci.git
+git add .
+git commit -m "Initial IA CAMP CI website"
+git push -u origin main
+```
+
+Le fichier `.gitignore` exclut `.env`, `.env.local`, les dépendances et les fichiers générés. Seul `.env.example`, qui ne contient aucun secret, est destiné au dépôt.
+
+## Vercel
+
+1. Dans Vercel, choisir **Add New → Project** et importer le dépôt GitHub.
+2. Garder le preset Next.js et les commandes de build par défaut. Le `postinstall` génère le client Prisma.
+3. Dans **Settings → Environment Variables**, ajouter `DATABASE_URL` pour **Production**, **Preview** et **Development**, avec l’URL Supabase **Transaction pooler** correspondante.
+4. Lancer le premier déploiement. Avant ce premier déploiement, exécuter localement `npm run db:deploy` avec le `DIRECT_URL` Supabase dans `.env`.
+5. Pour les évolutions futures du schéma, créer une migration en développement avec `npm run db:migrate`, puis exécuter `npm run db:deploy` contre la base cible avant de publier le code qui en dépend.
+
+`DIRECT_URL` n’est pas requis par les fonctions du site en production; il est nécessaire aux migrations. Ne pas exécuter une migration destructrice automatiquement à chaque build Vercel.
+
+## Services restant à configurer
+
+Supabase fournit ici PostgreSQL uniquement. L’authentification, les politiques de sécurité, le stockage de fichiers, l’envoi d’e-mails et les paiements ne sont pas encore connectés. Les pages de connexion/inscription le signalent et aucune clé Supabase n’est exposée au navigateur.
+
+## Vérifications
+
+```sh
+npm run db:validate
+npm run db:generate
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+Les prix sont des entiers en XOF. Les catégories et montants restent configurables en base ; aucune cotisation fictive n’est ajoutée. Les vérifications d’autorisations doivent toujours être faites côté serveur avant d’exposer les futures routes et actions.
+
