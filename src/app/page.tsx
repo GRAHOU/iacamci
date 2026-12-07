@@ -20,44 +20,67 @@ export default function Home() {
         <section className="hero" id="accueil">
           <div className="section-wrap hero-layout">
             <div className="hero-copy" data-reveal="up">
-              <p className="eyebrow">Organisation africaine pour l’intelligence artificielle</p>
-              <h1>L’IA africaine<br /><span>prend forme ici.</span></h1>
-              <p className="hero-description">IA CAMP CI rend l’intelligence artificielle accessible par la formation, l’innovation et la coopération, depuis Yamoussoukro.</p>
+              <p className="eyebrow">IA CAMP CI · L’intelligence artificielle en pratique</p>
+              <h1>Ici, on pratique<br /><span>l’intelligence artificielle.</span></h1>
+              <p className="hero-description">Essayez les outils d’IA, apprenez à écrire de bons prompts, automatisez des tâches et construisez des projets concrets.</p>
+              <ul className="hero-tags" aria-label="Ce que nous pratiquons">
+                <li>IA générative</li>
+                <li>Automatisation</li>
+                <li>Projets concrets</li>
+              </ul>
               <div className="hero-actions">
-                <a className="button button-primary" href="#formations">Découvrir nos formations</a>
+                <a className="button button-primary" href="#formations">Voir ce qu’on pratique</a>
                 <Link className="text-link" href="/inscription">Rejoindre IA CAMP CI <span aria-hidden="true">→</span></Link>
               </div>
               <p className="hero-location">Yamoussoukro, Côte d’Ivoire</p>
             </div>
-            <figure className="hero-figure" data-reveal="right">
-              <div className="hero-photo">
-                <Image
-                  src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=85"
-                  alt="Une équipe travaille ensemble autour d’un projet numérique"
-                  fill
-                  loading="eager"
-                  fetchPriority="high"
-                  unoptimized
-                  sizes="(max-width: 760px) 100vw, 56vw"
-                />
+            <figure className="hero-demo" data-reveal="right" aria-label="Exemple d’un atelier pratique d’intelligence artificielle">
+              <div className="demo-topbar">
+                <span className="demo-brand-mark" aria-hidden="true">✳</span>
+                <span>IA CAMP CI <b>· LAB PRATIQUE</b></span>
+                <span className="demo-session">EXEMPLE 01</span>
               </div>
-              <figcaption>Former les talents. Accélérer l’innovation. Créer les opportunités.</figcaption>
+              <div className="demo-intro">
+                <span className="demo-kicker">DU BESOIN AU PROTOTYPE</span>
+                <strong>Un problème réel.<br />Une solution à tester.</strong>
+              </div>
+              <div className="demo-flow">
+                <article className="demo-step">
+                  <span className="demo-step-label"><i>01</i> LE DÉFI</span>
+                  <p>Comprendre les avis clients d’un commerce.</p>
+                  <small>40 messages à trier</small>
+                </article>
+                <span className="demo-arrow" aria-hidden="true">→</span>
+                <article className="demo-step demo-process">
+                  <span className="demo-step-label"><i>02</i> ON PRATIQUE</span>
+                  <span className="demo-ai-symbol" aria-hidden="true">IA</span>
+                  <p>Formuler un prompt, tester, améliorer.</p>
+                  <small>Humain + outils IA</small>
+                </article>
+                <span className="demo-arrow" aria-hidden="true">→</span>
+                <article className="demo-step demo-result">
+                  <span className="demo-step-label"><i>03</i> LE RÉSULTAT</span>
+                  <p>3 pistes d’action à vérifier.</p>
+                  <ul aria-label="Exemples de thèmes"><li>Délais</li><li>Accueil</li><li>Produits</li></ul>
+                </article>
+              </div>
+              <figcaption className="demo-caption">Exemple pédagogique : on teste, on vérifie, on améliore.</figcaption>
             </figure>
           </div>
         </section>
-        <section className="signature-strip" aria-label="Signature IA CAMP CI">
-          <div className="section-wrap signature-inner"><span>Apprendre</span><span>Créer</span><span>Innover</span><span>Ensemble</span></div>
+        <section className="signature-strip" aria-label="La méthode de pratique IA CAMP CI">
+          <div className="section-wrap signature-inner"><span>Cadrer un besoin</span><span>Tester l’IA</span><span>Construire un prototype</span><span>Améliorer ensemble</span></div>
         </section>
         <section className="ai-network-section" aria-labelledby="network-title">
           <div className="section-wrap network-layout">
             <div className="network-copy" data-reveal="left">
-              <p className="eyebrow">Intelligence en réseau</p>
-              <h2 id="network-title">Relier les idées.<br /><span>Faire émerger le possible.</span></h2>
-              <p>La technologie prend tout son sens quand les talents la mettent au service de leurs communautés.</p>
+              <p className="eyebrow">Notre méthode</p>
+              <h2 id="network-title">Comprendre.<br /><span>Construire. Tester.</span></h2>
+              <p>On part d’un besoin concret, on choisit les bons outils d’IA et on vérifie que la solution fonctionne.</p>
             </div>
             <div className="network-art" data-reveal="right">
               <AiNetwork />
-              <div className="network-legend"><span>Connaissance</span><span>Créativité</span><span>Impact local</span></div>
+              <div className="network-legend"><span>Besoin réel</span><span>Outils IA</span><span>Solution testée</span></div>
             </div>
           </div>
         </section>
