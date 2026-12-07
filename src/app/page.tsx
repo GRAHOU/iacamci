@@ -37,34 +37,38 @@ export default function Home() {
             <figure className="hero-demo" data-reveal="right" aria-label="Exemple d’un atelier pratique d’intelligence artificielle">
               <div className="demo-topbar">
                 <span className="demo-brand-mark" aria-hidden="true">✳</span>
-                <span>IA CAMP CI <b>· LAB PRATIQUE</b></span>
-                <span className="demo-session">EXEMPLE 01</span>
+                <span>IA CAMP CI <b>· LAB IA</b></span>
+                <span className="demo-session">MODE SIMULATION</span>
               </div>
               <div className="demo-intro">
-                <span className="demo-kicker">DU BESOIN AU PROTOTYPE</span>
-                <strong>Un problème réel.<br />Une solution à tester.</strong>
+                <span className="demo-kicker">ATELIER PRATIQUE · 01</span>
+                <strong>Une idée devient<br />une expérience IA.</strong>
               </div>
-              <div className="demo-flow">
-                <article className="demo-step">
-                  <span className="demo-step-label"><i>01</i> LE DÉFI</span>
-                  <p>Comprendre les avis clients d’un commerce.</p>
-                  <small>40 messages à trier</small>
-                </article>
-                <span className="demo-arrow" aria-hidden="true">→</span>
-                <article className="demo-step demo-process">
-                  <span className="demo-step-label"><i>02</i> ON PRATIQUE</span>
-                  <span className="demo-ai-symbol" aria-hidden="true">IA</span>
-                  <p>Formuler un prompt, tester, améliorer.</p>
-                  <small>Humain + outils IA</small>
-                </article>
-                <span className="demo-arrow" aria-hidden="true">→</span>
-                <article className="demo-step demo-result">
-                  <span className="demo-step-label"><i>03</i> LE RÉSULTAT</span>
-                  <p>3 pistes d’action à vérifier.</p>
-                  <ul aria-label="Exemples de thèmes"><li>Délais</li><li>Accueil</li><li>Produits</li></ul>
-                </article>
+              <div className="demo-orb-stage">
+                <span className="demo-orbit demo-orbit-one" aria-hidden="true" />
+                <span className="demo-orbit demo-orbit-two" aria-hidden="true" />
+                <span className="demo-orbit demo-orbit-three" aria-hidden="true" />
+                <div className="demo-core" aria-hidden="true"><span>IA</span><small>LAB CI</small></div>
+                <div className="demo-hud demo-hud-challenge">
+                  <span className="demo-hud-index">01 / DÉFI</span>
+                  <strong>40 avis clients</strong>
+                  <small>Un besoin réel</small>
+                </div>
+                <div className="demo-hud demo-hud-prompt">
+                  <span className="demo-hud-index">02 / PROMPT</span>
+                  <strong>Repérer les thèmes clés</strong>
+                  <small>Tester · ajuster · vérifier</small>
+                </div>
+                <div className="demo-hud demo-hud-result">
+                  <span className="demo-hud-index">03 / RÉSULTAT</span>
+                  <strong>3 pistes à explorer</strong>
+                  <small>Une base pour agir</small>
+                </div>
               </div>
-              <figcaption className="demo-caption">Exemple pédagogique : on teste, on vérifie, on améliore.</figcaption>
+              <div className="demo-bottom">
+                <div className="demo-bottom-copy"><span>LA MÉTHODE</span><strong>Analyser · tester · améliorer</strong></div>
+                <p className="demo-caption">Exemple pédagogique, sans IA en direct.</p>
+              </div>
             </figure>
           </div>
         </section>
