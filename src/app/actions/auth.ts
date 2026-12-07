@@ -1,0 +1,140 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { createSession, deleteSession } from "@/lib/auth";
+import { getPrismaClient } from "@/lib/db";
+import { hashPassword, verifyPassword } from "@/lib/password";
+
+export type AuthFormState = {
+  error?: string;
+};
+
+function getStringField(formData: FormData, name: string) {
+  const value = formData.get(name);
+  return typeof value === "string" ? value : "";
+}
+
+function validEmail(email: string) {
+  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function isUniqueConstraintError(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    error.code === "P2002"
+  );
+}
+
+function reportAuthError(action: string, error: unknown) {
+  const errorType = error instanceof Error ? error.name : "Unknown error";
+  console.error(`Authentication ${action} failed (${errorType})`);
+  return {
+    error:
+      "Le service de connexion est momentanément indisponible. Réessayez dans quelques instants.",
+  };
+}
+
+export async function login(
+  _previousState: AuthFormState,
+  formData: FormData,
+): Promise<AuthFormState> {
+  const email = getStringField(formData, "email").trim().toLowerCase();
+  const password = getStringField(formData, "password");
+
+  if (!validEmail(email) || password.length === 0 || password.length > 128) {
+    return { error: "Adresse e-mail ou mot de passe invalide." };
+  }
+
+  if (!process.env.DATABASE_URL) {
+    return {
+      error:
+        "La connexion n’est pas encore configurée sur le site. Réessayez plus tard.",
+    };
+  }
+
+  let user;
+  try {
+    user = await getPrismaClient().user.findUnique({
+      where: { email },
+      select: { id: true, passwordHash: true, isActive: true },
+    });
+  } catch (error) {
+    return reportAuthError("login lookup", error);
+  }
+
+  if (!user || !user.passwordHash) {
+    await hashPassword(password);
+    return { error: "Adresse e-mail ou mot de passe incorrect." };
+  }
+
+  const passwordMatches = await verifyPassword(password, user.passwordHash);
+  if (!user.isActive || !passwordMatches) {
+    return { error: "Adresse e-mail ou mot de passe incorrect." };
+  }
+
+  try {
+    await createSession(user.id);
+  } catch (error) {
+    return reportAuthError("login session", error);
+  }
+
+  redirect("/espace");
+}
+
+export async function register(
+  _previousState: AuthFormState,
+  formData: FormData,
+): Promise<AuthFormState> {
+  const name = getStringField(formData, "name").trim();
+  const email = getStringField(formData, "email").trim().toLowerCase();
+  const password = getStringField(formData, "password");
+
+  if (name.length < 2 || name.length > 80) {
+    return { error: "Le nom doit contenir entre 2 et 80 caractères." };
+  }
+
+  if (!validEmail(email)) {
+    return { error: "Saisissez une adresse e-mail valide." };
+  }
+
+  if (password.length < 12 || password.length > 128) {
+    return { error: "Le mot de passe doit contenir entre 12 et 128 caractères." };
+  }
+
+  if (!process.env.DATABASE_URL) {
+    return {
+      error:
+        "La création de compte n’est pas encore configurée sur le site. Réessayez plus tard.",
+    };
+  }
+
+  let user: { id: string };
+  try {
+    const passwordHash = await hashPassword(password);
+    user = await getPrismaClient().user.create({
+      data: { name, email, passwordHash },
+      select: { id: true },
+    });
+  } catch (error) {
+    if (isUniqueConstraintError(error)) {
+      return { error: "Un compte existe déjà avec cette adresse e-mail." };
+    }
+
+    return reportAuthError("registration", error);
+  }
+
+  try {
+    await createSession(user.id);
+  } catch (error) {
+    return reportAuthError("registration session", error);
+  }
+
+  redirect("/espace");
+}
+
+export async function logout() {
+  await deleteSession();
+  redirect("/connexion");
+}

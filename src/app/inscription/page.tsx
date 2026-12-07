@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AccessNotice from "@/components/access-notice";
+import AuthForm from "@/components/auth-form";
 
 export const metadata: Metadata = {
   title: "Rejoindre IA CAMP CI",
@@ -8,10 +8,10 @@ export const metadata: Metadata = {
 
 export default function InscriptionPage() {
   return (
-    <AccessNotice
-      kind="inscription"
+    <AuthForm
+      mode="inscription"
       title="Rejoindre IA CAMP CI"
-      description="Créer un compte ne vaut pas adhésion officielle. Les demandes d’adhésion seront examinées séparément par l’administration."
+      description="Créez un compte pour accéder à votre espace IA CAMP CI."
     />
   );
 }

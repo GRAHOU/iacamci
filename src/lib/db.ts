@@ -3,14 +3,14 @@ import "server-only";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@/generated/prisma/client";
 
-function createPrismaClient() {
-  const connectionString = process.env.DATABASE_URL;
-  if (!connectionString) {
-    throw new Error(
-      "DATABASE_URL is missing. Copy .env.example to .env and configure Supabase PostgreSQL.",
-    );
-  }
+type PrismaGlobal = typeof globalThis & {
+  prisma?: PrismaClient;
+};
 
+const globalForPrisma = globalThis as PrismaGlobal;
+let prismaClient: PrismaClient | undefined;
+
+function createPrismaClient(connectionString: string) {
   return new PrismaClient({
     adapter: new PrismaPg({
       connectionString,
@@ -21,14 +21,28 @@ function createPrismaClient() {
   });
 }
 
-type PrismaGlobal = typeof globalThis & {
-  prisma?: ReturnType<typeof createPrismaClient>;
-};
+export function getPrismaClient() {
+  if (prismaClient) {
+    return prismaClient;
+  }
 
-const globalForPrisma = globalThis as PrismaGlobal;
+  if (globalForPrisma.prisma) {
+    prismaClient = globalForPrisma.prisma;
+    return prismaClient;
+  }
 
-export const prisma = globalForPrisma.prisma ?? createPrismaClient();
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) {
+    throw new Error(
+      "DATABASE_URL is missing. Configure Supabase PostgreSQL before using authentication.",
+    );
+  }
 
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
+  prismaClient = createPrismaClient(connectionString);
+
+  if (process.env.NODE_ENV !== "production") {
+    globalForPrisma.prisma = prismaClient;
+  }
+
+  return prismaClient;
 }

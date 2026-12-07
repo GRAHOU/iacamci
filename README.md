@@ -26,7 +26,8 @@ npm run build
 - Accueil responsive avec l’identité visuelle, les pôles, Academy, BUILD, opportunités et communauté.
 - PostgreSQL/Supabase préparé avec Prisma 7 et un pool adapté aux fonctions serverless Vercel.
 - Modèles de base pour comptes, rôles, demandes d’adhésion, adhésions, paiements et journal d’audit.
-- Migration SQL initiale créée, mais pas encore appliquée à un serveur.
+- Connexion et création de compte par e-mail/mot de passe, avec mots de passe hachés et sessions sécurisées en base.
+- Migration SQL initiale appliquée à Supabase.
 - Workflow GitHub Actions ajouté pour vérifier lint, types et build.
 - Aucun compte, paiement ou contenu fictif n’est enregistré ou présenté comme opérationnel.
 
@@ -76,7 +77,7 @@ Le fichier `.gitignore` exclut `.env`, `.env.local`, les dépendances et les fic
 
 ## Services restant à configurer
 
-Supabase fournit ici PostgreSQL uniquement. L’authentification, les politiques de sécurité, le stockage de fichiers, l’envoi d’e-mails et les paiements ne sont pas encore connectés. Les pages de connexion/inscription le signalent et aucune clé Supabase n’est exposée au navigateur.
+La connexion et l’inscription utilisent PostgreSQL via Prisma. Sur Vercel, ajouter `DATABASE_URL` dans les variables d’environnement pour activer ces formulaires. La confirmation par e-mail, la récupération du mot de passe, le stockage de fichiers et les paiements ne sont pas encore configurés. L’inscription immédiate ne demande donc pas de confirmation par e-mail.
 
 ## Vérifications
 

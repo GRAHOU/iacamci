@@ -307,6 +307,17 @@ h1, h2, h3, p, figure { margin-top: 0; }
 .access-notice p { margin: 0; font-size: 12px; font-weight: 600; line-height: 1.6; }
 .access-next { margin: 18px 0 22px; color: var(--muted); font-size: 12px; line-height: 1.7; }
 .access-home { width: 100%; }
+.auth-form { display: grid; gap: 16px; }
+.auth-form label { display: grid; gap: 7px; color: var(--ink); font-size: 12px; font-weight: 700; }
+.auth-form input { width: 100%; min-height: 48px; padding: 0 13px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); background: var(--white); font: inherit; }
+.auth-form input:focus-visible { outline: 3px solid #1769aa; outline-offset: 2px; }
+.auth-form button { width: 100%; cursor: pointer; }
+.auth-form button:disabled { cursor: wait; opacity: .7; }
+.auth-error { margin: 0; padding: 12px; border-left: 3px solid #b42318; color: #7a271a; background: #fef3f2; font-size: 12px; line-height: 1.6; }
+.auth-hint { color: var(--muted); font-size: 11px; font-weight: 400; line-height: 1.6; }
+.auth-switch { margin: 20px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+.auth-switch a { color: var(--blue); font-weight: 700; }
+.auth-switch + .auth-hint { margin: 14px 0 0; }
 .access-footnote { margin: 0; color: #718094; font-size: 11px; text-align: center; }
 @media (max-width: 560px) {
   .access-page { padding: 24px 20px 18px; }

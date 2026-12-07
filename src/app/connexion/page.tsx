@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AccessNotice from "@/components/access-notice";
+import AuthForm from "@/components/auth-form";
 
 export const metadata: Metadata = {
   title: "Se connecter — IA CAMP CI",
@@ -8,10 +8,10 @@ export const metadata: Metadata = {
 
 export default function ConnexionPage() {
   return (
-    <AccessNotice
-      kind="connexion"
+    <AuthForm
+      mode="connexion"
       title="Se connecter"
-      description="Votre espace personnel réunira vos formations, vos projets et vos opportunités."
+      description="Connectez-vous pour accéder à votre espace personnel."
     />
   );
 }
