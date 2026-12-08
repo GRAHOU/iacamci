@@ -88,9 +88,11 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section className="section-wrap hubs-section" id="apropos">
-          <div className="section-heading" data-reveal="up"><div><p className="eyebrow">Nos domaines d’action</p><h2>Une mission.<br />Six engagements.</h2></div><p>Nous réunissons les compétences, les projets et les personnes pour faire de l’innovation une opportunité accessible.</p></div>
-          <div className="hub-grid">{hubs.map((hub) => <a className="hub-card" data-reveal="up" href={hub.href} key={hub.number}><span className="hub-index">{hub.number}</span><h3>{hub.title}</h3><p>{hub.description}</p><span className="hub-arrow" aria-hidden="true">→</span></a>)}</div>
+        <section className="hubs-section" id="apropos">
+          <div className="section-wrap">
+            <div className="section-heading" data-reveal="up"><div><p className="eyebrow">Nos domaines d’action</p><h2>Une mission.<br />Six engagements.</h2></div><p>Nous réunissons les compétences, les projets et les personnes pour faire de l’innovation une opportunité accessible.</p></div>
+            <div className="hub-grid">{hubs.map((hub) => <a className="hub-card" data-reveal="up" href={hub.href} key={hub.number}><span className="hub-index">{hub.number}</span><h3>{hub.title}</h3><p>{hub.description}</p><span className="hub-arrow" aria-hidden="true">→</span></a>)}</div>
+          </div>
         </section>
         <section className="academy-section" id="formations">
           <div className="section-wrap academy-layout">
