@@ -249,6 +249,7 @@ h1, h2, h3, p, figure { margin-top: 0; }
 }
 
 @media (max-width: 820px) {
+  [data-reveal="left"], [data-reveal="right"] { --reveal-x: 0px; }
   .header-inner { width: calc(100% - 40px); min-height: 70px; }
   .brand { gap: 7px; }
   .brand-symbol { width: 46px; height: 38px; }
@@ -342,6 +343,24 @@ h1, h2, h3, p, figure { margin-top: 0; }
   .footer-location { text-align: left; }
   .footer-bottom { align-items: flex-start; flex-direction: column; gap: 13px; padding-block: 17px; }
   .footer-bottom div { gap: 14px; }
+}
+
+@media (max-width: 360px) {
+  .section-wrap { width: calc(100% - 32px); }
+  .hero h1 { font-size: clamp(34px, 10.5vw, 38px); line-height: 1.07; }
+  .hero-demo { padding: 13px; }
+  .demo-hud { width: calc(50% - 6px); padding: 7px; }
+  .demo-hud strong { font-size: 9px; }
+  .demo-hud small { font-size: 8px; }
+  .demo-orb-stage { min-height: 270px; }
+  .demo-orbit-one { width: 210px; }
+  .demo-orbit-two { width: 182px; height: 128px; }
+  .demo-orbit-three { width: 148px; }
+  .demo-core { width: 86px; }
+  .demo-core span { font-size: 29px; }
+  .hub-grid { grid-template-columns: 1fr; }
+  .hub-card { min-height: 132px; }
+  .section-heading h2, .academy-content h2, .build-copy h2, .community-copy h2 { font-size: 30px; }
 }
 
 .access-page { min-height: 100svh; display: flex; flex-direction: column; padding: 32px max(22px, calc((100% - 1100px) / 2)); background: var(--paper); }
