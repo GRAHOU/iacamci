@@ -17,7 +17,7 @@ Ouvrir http://localhost:3000.
 
 ```sh
 npm run lint
-npx tsc --noEmit
+npm run typecheck
 npm run build
 ```
 
@@ -99,7 +99,7 @@ La connexion et l’inscription utilisent PostgreSQL via Prisma. Sur Vercel, ajo
 npm run db:validate
 npm run db:generate
 npm run lint
-npx tsc --noEmit
+npm run typecheck
 npm run build
 ```
 
