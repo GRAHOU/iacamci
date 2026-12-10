@@ -122,3 +122,99 @@ export function formatXof(amount: number) {
 export function formatDate(date: Date) {
   return dateFormatter.format(date);
 }
+
+export const REVIEW_NOTE_MAX = 1000;
+
+export const REVIEW_DECISIONS = [
+  "UNDER_REVIEW",
+  "ON_HOLD",
+  "ACCEPTED",
+  "REJECTED",
+] as const;
+
+export type ReviewDecision = (typeof REVIEW_DECISIONS)[number];
+export type ApplicationStatus = keyof typeof applicationStatusLabels;
+
+const REVIEWABLE_FROM: Record<ReviewDecision, readonly ApplicationStatus[]> = {
+  UNDER_REVIEW: ["SUBMITTED", "ON_HOLD"],
+  ON_HOLD: ["SUBMITTED", "UNDER_REVIEW"],
+  ACCEPTED: ["SUBMITTED", "UNDER_REVIEW", "ON_HOLD"],
+  REJECTED: ["SUBMITTED", "UNDER_REVIEW", "ON_HOLD"],
+};
+
+/** Statuses an application must have for the given decision to apply. */
+export function reviewableStatusesFor(decision: ReviewDecision) {
+  return REVIEWABLE_FROM[decision];
+}
+
+export function availableDecisions(status: ApplicationStatus) {
+  return REVIEW_DECISIONS.filter((decision) =>
+    REVIEWABLE_FROM[decision].includes(status),
+  );
+}
+
+export const ADMIN_STATUS_FILTERS = [
+  "SUBMITTED",
+  "UNDER_REVIEW",
+  "ON_HOLD",
+  "ACCEPTED",
+  "REJECTED",
+] as const satisfies readonly ApplicationStatus[];
+
+export function parseStatusFilter(value: unknown) {
+  return (ADMIN_STATUS_FILTERS as readonly unknown[]).includes(value)
+    ? (value as (typeof ADMIN_STATUS_FILTERS)[number])
+    : undefined;
+}
+
+export async function getApplicationCounts() {
+  const groups = await getPrismaClient().membershipApplication.groupBy({
+    by: ["status"],
+    _count: { _all: true },
+  });
+  return Object.fromEntries(
+    groups.map((group) => [group.status, group._count._all]),
+  ) as Partial<Record<ApplicationStatus, number>>;
+}
+
+export async function getApplicationsForAdmin(
+  status: (typeof ADMIN_STATUS_FILTERS)[number] | undefined,
+) {
+  return getPrismaClient().membershipApplication.findMany({
+    where: status ? { status } : { status: { not: "DRAFT" } },
+    orderBy: { submittedAt: status === "SUBMITTED" ? "asc" : "desc" },
+    take: 100,
+    select: {
+      id: true,
+      status: true,
+      submittedAt: true,
+      user: { select: { name: true, email: true } },
+      category: { select: { name: true } },
+    },
+  });
+}
+
+export async function getApplicationForAdmin(id: string) {
+  return getPrismaClient().membershipApplication.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      userId: true,
+      status: true,
+      organization: true,
+      motivation: true,
+      submittedAt: true,
+      reviewedAt: true,
+      reviewNote: true,
+      privacyAcceptedAt: true,
+      reviewedBy: { select: { name: true } },
+      user: {
+        select: { name: true, email: true, phone: true, category: true, createdAt: true },
+      },
+      category: { select: { name: true, feeXof: true, durationMonths: true } },
+      membership: {
+        select: { status: true, feeXof: true, startsAt: true, endsAt: true },
+      },
+    },
+  });
+}

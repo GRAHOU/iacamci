@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { logout } from "@/app/actions/auth";
+import { isAdmin } from "@/lib/admin";
 import { getCurrentUser } from "@/lib/auth";
 import {
   applicationStatusDetails,
@@ -43,9 +44,10 @@ async function SessionContent({ searchParams }: EspacePageProps) {
     redirect("/connexion");
   }
 
-  const [{ demande }, applications] = await Promise.all([
+  const [{ demande }, applications, userIsAdmin] = await Promise.all([
     searchParams,
     getUserApplications(user.id),
+    isAdmin(user.id),
   ]);
   const justSubmitted = demande === "envoyee";
   const [latest, ...previous] = applications;
@@ -124,6 +126,12 @@ async function SessionContent({ searchParams }: EspacePageProps) {
             </details>
           )}
         </section>
+
+        {userIsAdmin && (
+          <Link className="button button-secondary access-home admin-link" href="/admin">
+            Administration : demandes d’adhésion
+          </Link>
+        )}
 
         <form action={logout}>
           <button className="button button-primary access-home" type="submit">

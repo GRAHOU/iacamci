@@ -28,8 +28,22 @@ npm run build
 - Modèles de base pour comptes, rôles, demandes d’adhésion, adhésions, paiements et journal d’audit.
 - Connexion et création de compte par e-mail/mot de passe, avec mots de passe hachés et sessions sécurisées en base.
 - Migration SQL initiale appliquée à Supabase.
+- Demande d’adhésion depuis l’espace membre (`/espace/adhesion`) avec suivi du statut.
+- Administration des demandes (`/admin`) : filtrage par statut, mise en examen, mise en attente, acceptation ou refus avec message au candidat, journal d’audit.
 - Workflow GitHub Actions ajouté pour vérifier lint, types et build.
 - Aucun compte, paiement ou contenu fictif n’est enregistré ou présenté comme opérationnel.
+
+## Adhésions et administration
+
+Les adhésions restent fermées tant qu’aucune catégorie active n’existe. Pour les ouvrir, lancer `npm run db:studio`, ouvrir la table `MembershipCategory` et ajouter une catégorie (nom, slug, tarif `feeXof` en XOF, durée en mois). Une catégorie à 0 XOF crée une adhésion active dès l’acceptation; sinon l’adhésion attend le paiement, qui n’est pas encore géré sur le site.
+
+Pour donner l’accès à `/admin`, créer d’abord le compte sur le site, puis lancer depuis ce dossier :
+
+```sh
+npm run admin:grant -- adresse@exemple.com
+```
+
+Un administrateur ne peut pas examiner sa propre demande d’adhésion.
 
 ## Où trouver les fichiers de base de données ?
 
