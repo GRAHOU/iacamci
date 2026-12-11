@@ -14,7 +14,10 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
-    "admin:grant": "node scripts/grant-admin.mjs"
+    "admin:grant": "node scripts/grant-admin.mjs",
+    "demo:setup": "node scripts/demo.mjs setup",
+    "demo": "node scripts/demo.mjs dev",
+    "demo:stop": "node scripts/demo.mjs stop"
   },
   "overrides": {
     "effect": "3.22.6"

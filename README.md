@@ -33,6 +33,18 @@ npm run build
 - Workflow GitHub Actions ajouté pour vérifier lint, types et build.
 - Aucun compte, paiement ou contenu fictif n’est enregistré ou présenté comme opérationnel.
 
+## Démo locale
+
+Pour essayer le site sans toucher à Supabase, une démo tourne sur une petite base PostgreSQL lancée par Prisma sur ce PC (aucun mot de passe à fournir) :
+
+```sh
+npm run demo:setup   # démarre la base de démo, la vide et la remplit
+npm run demo         # lance le site sur http://localhost:3000 avec cette base
+npm run demo:stop    # arrête la base de démo
+```
+
+La démo contient un compte administrateur, un compte membre, trois catégories d’exemple et cinq demandes fictives (une par statut). Les identifiants des comptes de démo sont en haut de `scripts/demo.mjs`. Relancer `npm run demo:setup` remet la démo à zéro. Le script refuse toute base qui n’est pas locale.
+
 ## Adhésions et administration
 
 Les adhésions restent fermées tant qu’aucune catégorie active n’existe. Pour les ouvrir, lancer `npm run db:studio`, ouvrir la table `MembershipCategory` et ajouter une catégorie (nom, slug, tarif `feeXof` en XOF, durée en mois). Une catégorie à 0 XOF crée une adhésion active dès l’acceptation; sinon l’adhésion attend le paiement, qui n’est pas encore géré sur le site.
