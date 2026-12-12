@@ -71,13 +71,13 @@ export default function AuthForm({
                 autoComplete={isRegistration ? "new-password" : "current-password"}
                 id="password"
                 maxLength={128}
-                minLength={isRegistration ? 12 : undefined}
+                minLength={isRegistration ? 6 : undefined}
                 name="password"
                 required
                 type="password"
               />
               {isRegistration && (
-                <span className="auth-hint">12 caractères minimum.</span>
+                <span className="auth-hint">6 caractères minimum.</span>
               )}
             </label>
             {state.error && (

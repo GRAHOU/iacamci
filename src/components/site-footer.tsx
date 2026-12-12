@@ -15,7 +15,7 @@ export default function SiteFooter() {
         <nav className="footer-links" aria-label="Liens du pied de page">
           <div>
             <h2>Explorer</h2>
-            <Link href="/#formations">Formation</Link>
+            <Link href="/formations">Formations</Link>
             <Link href="/#innovation">Innovation & projets</Link>
             <Link href="/#opportunites">Carrières & entreprises</Link>
             <Link href="/#communaute">Communauté</Link>

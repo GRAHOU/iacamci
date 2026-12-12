@@ -1,18 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Brand from "@/components/brand";
 
 const navigation = [
-  ["Formation", "#formations"],
-  ["Innovation", "#innovation"],
-  ["Opportunités", "#opportunites"],
-  ["Communauté", "#communaute"],
-  ["À propos", "#apropos"],
+  ["Formations", "/formations"],
+  ["Innovation", "/#innovation"],
+  ["Opportunités", "/#opportunites"],
+  ["Communauté", "/#communaute"],
+  ["À propos", "/#apropos"],
 ] as const;
 
 export default function SiteHeader() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -28,7 +30,7 @@ export default function SiteHeader() {
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}>
       <div className="header-inner">
-        <Brand href="#accueil" priority />
+        <Brand priority />
         <button
           className="menu-toggle"
           type="button"
@@ -44,9 +46,14 @@ export default function SiteHeader() {
         <nav className="main-navigation" id="main-navigation" aria-label="Navigation principale">
           <div className="nav-links">
             {navigation.map(([label, href]) => (
-              <a href={href} key={href} onClick={close}>
+              <Link
+                aria-current={href === pathname ? "page" : undefined}
+                href={href}
+                key={href}
+                onClick={close}
+              >
                 {label}
-              </a>
+              </Link>
             ))}
           </div>
           <div className="nav-actions">
