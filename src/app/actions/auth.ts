@@ -3,6 +3,12 @@
 import { redirect } from "next/navigation";
 import { createSession, deleteSession } from "@/lib/auth";
 import { getPrismaClient } from "@/lib/db";
+import {
+  clearLoginFailures,
+  getClientIpHash,
+  getLoginBlockMinutes,
+  recordLoginFailure,
+} from "@/lib/login-throttle";
 import { hashPassword, verifyPassword } from "@/lib/password";
 
 export type AuthFormState = {
@@ -36,6 +42,11 @@ function reportAuthError(action: string, error: unknown) {
   };
 }
 
+function reportThrottleError(step: string, error: unknown) {
+  const errorType = error instanceof Error ? error.name : "Unknown error";
+  console.error(`Login throttle ${step} failed (${errorType})`);
+}
+
 export async function login(
   _previousState: AuthFormState,
   formData: FormData,
@@ -54,6 +65,33 @@ export async function login(
     };
   }
 
+  // Limite des tentatives : si ce service échoue, la connexion reste possible
+  // (l'erreur est journalisée) plutôt que de bloquer tout le monde.
+  let ipHash: string | null = null;
+  try {
+    ipHash = await getClientIpHash();
+    const blockMinutes = await getLoginBlockMinutes(email, ipHash);
+    if (blockMinutes !== null) {
+      return {
+        error: `Trop de tentatives de connexion. Réessayez dans ${blockMinutes} minute${blockMinutes > 1 ? "s" : ""}.`,
+      };
+    }
+  } catch (error) {
+    ipHash = null;
+    reportThrottleError("check", error);
+  }
+
+  const failLogin = async () => {
+    if (ipHash) {
+      try {
+        await recordLoginFailure(email, ipHash);
+      } catch (error) {
+        reportThrottleError("record", error);
+      }
+    }
+    return { error: "Adresse e-mail ou mot de passe incorrect." };
+  };
+
   let user;
   try {
     user = await getPrismaClient().user.findUnique({
@@ -66,12 +104,20 @@ export async function login(
 
   if (!user || !user.passwordHash) {
     await hashPassword(password);
-    return { error: "Adresse e-mail ou mot de passe incorrect." };
+    return failLogin();
   }
 
   const passwordMatches = await verifyPassword(password, user.passwordHash);
   if (!user.isActive || !passwordMatches) {
-    return { error: "Adresse e-mail ou mot de passe incorrect." };
+    return failLogin();
+  }
+
+  if (ipHash) {
+    try {
+      await clearLoginFailures(email);
+    } catch (error) {
+      reportThrottleError("clear", error);
+    }
   }
 
   try {

@@ -284,3 +284,17 @@ model OpportunityRequest {
   @@index([status, createdAt])
   @@index([email, createdAt])
 }
+
+// Tentatives de connexion échouées, pour limiter les essais de mots de passe.
+// L'adresse IP n'est jamais stockée en clair : seulement son empreinte (SHA-256).
+// Les lignes de plus de 24 h sont supprimées automatiquement.
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  email     String
+  ipHash    String
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+  @@index([ipHash, createdAt])
+  @@index([createdAt])
+}
