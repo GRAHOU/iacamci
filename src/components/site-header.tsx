@@ -8,7 +8,7 @@ import Brand from "@/components/brand";
 const navigation = [
   ["Formations", "/formations"],
   ["Innovation", "/#innovation"],
-  ["Opportunités", "/#opportunites"],
+  ["Opportunités", "/opportunites"],
   ["Communauté", "/#communaute"],
   ["À propos", "/#apropos"],
 ] as const;

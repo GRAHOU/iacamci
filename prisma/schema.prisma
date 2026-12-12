@@ -63,6 +63,21 @@ enum PaymentProvider {
   OTHER
 }
 
+enum OpportunityInterest {
+  RECRUITMENT
+  INTERNSHIP
+  PARTNERSHIP
+  SPONSORSHIP
+  PROJECT
+  OTHER
+}
+
+enum OpportunityRequestStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
 model User {
   id            String          @id @default(cuid())
   name          String
@@ -79,13 +94,14 @@ model User {
   accounts             Account[]
   sessions             Session[]
   roles                UserRole[]
-  grantedRoles         UserRole[]                    @relation("RoleGrantedBy")
+  grantedRoles         UserRole[]              @relation("RoleGrantedBy")
   applications         MembershipApplication[]
-  reviewedApplications MembershipApplication[]       @relation("ApplicationReviewer")
+  reviewedApplications MembershipApplication[] @relation("ApplicationReviewer")
   memberships          Membership[]
   payments             Payment[]
-  verifiedPayments     Payment[]                    @relation("PaymentVerifier")
-  auditEntries         AuditLog[]                   @relation("AuditActor")
+  verifiedPayments     Payment[]               @relation("PaymentVerifier")
+  auditEntries         AuditLog[]              @relation("AuditActor")
+  handledOpportunities OpportunityRequest[]    @relation("OpportunityHandler")
 
   @@index([category])
   @@index([isActive])
@@ -163,19 +179,19 @@ model MembershipCategory {
 }
 
 model MembershipApplication {
-  id                   String                     @id @default(cuid())
-  userId               String
-  categoryId           String
-  organization         String?
-  motivation           String                     @db.Text
-  privacyAcceptedAt    DateTime
-  status               MembershipApplicationStatus @default(SUBMITTED)
-  submittedAt          DateTime                   @default(now())
-  reviewedAt           DateTime?
-  reviewedById         String?
-  reviewNote           String?                    @db.Text
-  createdAt            DateTime                   @default(now())
-  updatedAt            DateTime                   @updatedAt
+  id                String                      @id @default(cuid())
+  userId            String
+  categoryId        String
+  organization      String?
+  motivation        String                      @db.Text
+  privacyAcceptedAt DateTime
+  status            MembershipApplicationStatus @default(SUBMITTED)
+  submittedAt       DateTime                    @default(now())
+  reviewedAt        DateTime?
+  reviewedById      String?
+  reviewNote        String?                     @db.Text
+  createdAt         DateTime                    @default(now())
+  updatedAt         DateTime                    @updatedAt
 
   user       User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   category   MembershipCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
@@ -199,8 +215,8 @@ model Membership {
   createdAt     DateTime         @default(now())
   updatedAt     DateTime         @updatedAt
 
-  user        User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
-  category    MembershipCategory  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  user        User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category    MembershipCategory    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   application MembershipApplication @relation(fields: [applicationId], references: [id], onDelete: Restrict)
   payments    Payment[]
 
@@ -245,4 +261,26 @@ model AuditLog {
 
   @@index([actorId, createdAt])
   @@index([targetType, targetId, createdAt])
+}
+
+// Manifestations d'intérêt envoyées depuis la page publique /opportunites.
+model OpportunityRequest {
+  id                String                   @id @default(cuid())
+  organization      String
+  contactName       String
+  email             String
+  phone             String?
+  interest          OpportunityInterest
+  message           String                   @db.Text
+  privacyAcceptedAt DateTime
+  status            OpportunityRequestStatus @default(NEW)
+  handledAt         DateTime?
+  handledById       String?
+  createdAt         DateTime                 @default(now())
+  updatedAt         DateTime                 @updatedAt
+
+  handledBy User? @relation("OpportunityHandler", fields: [handledById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([email, createdAt])
 }

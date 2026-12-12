@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import AdminTabs from "@/components/admin-tabs";
 import AppShell from "@/components/app-shell";
 import { requireAdmin } from "@/lib/admin";
 import {
@@ -22,6 +23,7 @@ export default function AdminPage(props: PageProps<"/admin">) {
       <section className="admin-panel" aria-labelledby="admin-title">
         <p className="eyebrow">Administration</p>
         <h1 id="admin-title">Demandes d’adhésion</h1>
+        <AdminTabs current="adhesions" />
         <Suspense fallback={<p className="access-description">Chargement des demandes…</p>}>
           <ApplicationsList searchParams={props.searchParams} />
         </Suspense>

@@ -127,7 +127,7 @@ async function SessionContent({ searchParams }: EspacePageProps) {
       <div className="space-actions">
         {userIsAdmin && (
           <Link className="button button-ghost access-home" href="/admin">
-            Administration : demandes d’adhésion
+            Administration
           </Link>
         )}
         <form action={logout}>

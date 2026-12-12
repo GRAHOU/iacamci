@@ -10,7 +10,7 @@ import { photos } from "@/lib/photos";
 const hubs = [
   { number: "01", title: "Formation", description: "Apprendre l’intelligence artificielle en la pratiquant.", href: "/formations", accent: "blue" },
   { number: "02", title: "Innovation & projets", description: "Transformer des idées en solutions numériques utiles.", href: "#innovation", accent: "orange" },
-  { number: "03", title: "Carrières & entreprises", description: "Relier les talents aux entreprises et aux opportunités.", href: "#opportunites", accent: "green" },
+  { number: "03", title: "Carrières & entreprises", description: "Relier les talents aux entreprises et aux opportunités.", href: "/opportunites", accent: "green" },
   { number: "04", title: "Communauté", description: "Apprendre, partager et progresser ensemble.", href: "#communaute", accent: "violet" },
   { number: "05", title: "Événements", description: "Se rencontrer lors d’ateliers et de conférences.", href: "#evenements", accent: "yellow" },
   { number: "06", title: "Ancrage local", description: "Une organisation africaine basée à Yamoussoukro.", href: "#apropos", accent: "cyan" },
@@ -254,8 +254,8 @@ export default function Home() {
                 Nous préparons un espace de rencontre entre entreprises, partenaires et profils
                 qui souhaitent contribuer aux innovations de demain.
               </p>
-              <Link className="button button-light" href="/inscription">
-                Manifester son intérêt
+              <Link className="button button-light" href="/opportunites#manifester">
+                Manifester son intérêt <span aria-hidden="true">→</span>
               </Link>
             </div>
             <figure className="opportunity-photo">
