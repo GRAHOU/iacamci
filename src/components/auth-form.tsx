@@ -94,7 +94,8 @@ export default function AuthForm({
         {isRegistration && (
           <p className="auth-hint">
             L’inscription crée un compte d’accès et ne vaut pas adhésion officielle.
-            La confirmation par courriel n’est pas encore activée.
+            La confirmation par courriel n’est pas encore activée. Voir notre{" "}
+            <Link href="/confidentialite">politique de confidentialité</Link>.
           </p>
         )}
       </section>

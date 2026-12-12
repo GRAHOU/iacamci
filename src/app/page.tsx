@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import SiteHeader from "@/components/site-header";
 import AiNetwork from "@/components/ai-network";
+import { CONTACT_EMAIL } from "@/lib/site-info";
 
 const hubs = [
   { number: "01", title: "Formation", description: "Apprendre l’intelligence artificielle en la pratiquant.", href: "#formations" },
@@ -114,7 +115,7 @@ export default function Home() {
         <section className="community-section" id="communaute"><div className="section-wrap community-layout"><figure className="community-photo" data-reveal="left"><Image src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85" alt="Une communauté échange autour d’un projet collectif" fill unoptimized sizes="(max-width: 760px) 100vw, 42vw" /><figcaption>Une communauté qui apprend et partage</figcaption></figure><div className="community-copy" data-reveal="right"><p className="eyebrow">Communauté & événements</p><h2>Les idées avancent mieux ensemble.</h2><p>Étudiants, professionnels, formateurs, entreprises et passionnés : chacun peut apprendre, transmettre et contribuer.</p><div className="community-event" id="evenements"><span><b>Les prochaines rencontres</b><small>Les ateliers et événements seront annoncés ici.</small></span><Link className="text-link" href="/inscription">Suivre les actualités <span aria-hidden="true">→</span></Link></div></div></div></section>
         <section className="join-section"><div className="section-wrap join-inner" data-reveal="up"><div><p className="eyebrow">IA CAMP CI · Yamoussoukro</p><h2>Former les talents. Accélérer l’innovation. Créer les opportunités.</h2></div><Link className="button button-primary button-join" href="/inscription">Rejoindre IA CAMP CI</Link></div></section>
       </main>
-      <footer className="site-footer"><div className="section-wrap footer-main"><a className="brand footer-brand" href="#accueil"><span>IA CAMP</span> <b>CI</b></a><p>Former les talents.<br />Accélérer l’innovation. Créer les opportunités.</p><div className="footer-location">Yamoussoukro, Côte d’Ivoire<br /><span>Apprendre · Créer · Innover · Ensemble</span></div></div><div className="section-wrap footer-bottom"><span>IA CAMP CI</span><div><a href="#apropos">À propos</a><span>Contact à renseigner</span><span>Confidentialité à publier</span></div><span>FR</span></div></footer>
+      <footer className="site-footer"><div className="section-wrap footer-main"><a className="brand footer-brand" href="#accueil"><span>IA CAMP</span> <b>CI</b></a><p>Former les talents.<br />Accélérer l’innovation. Créer les opportunités.</p><div className="footer-location">Yamoussoukro, Côte d’Ivoire<br /><span>Apprendre · Créer · Innover · Ensemble</span></div></div><div className="section-wrap footer-bottom"><span>IA CAMP CI</span><div><a href="#apropos">À propos</a>{CONTACT_EMAIL ? <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a> : <span>Contact à renseigner</span>}<Link href="/confidentialite">Confidentialité</Link></div><span>FR</span></div></footer>
     </>
   );
 }
