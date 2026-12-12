@@ -1,13 +1,16 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { requireAdmin } from "@/lib/admin";
 import { getPrismaClient } from "@/lib/db";
+import { notifyNewOpportunityRequest } from "@/lib/email";
 import {
   isOpportunityInterest,
   isOpportunityStatus,
   OPPORTUNITY_DAILY_LIMIT,
   OPPORTUNITY_LIMITS as LIMITS,
+  opportunityInterestLabels,
 } from "@/lib/opportunities";
 
 export type OpportunityFormFields = {
@@ -124,6 +127,19 @@ export async function submitOpportunityRequest(
       fields,
     };
   }
+
+  const interest = fields.interest;
+  // Alerte e-mail à l’équipe, envoyée après la réponse pour ne pas ralentir le visiteur.
+  after(() =>
+    notifyNewOpportunityRequest({
+      organization: fields.organization,
+      contactName: fields.contactName,
+      email: fields.email,
+      phone: fields.phone || null,
+      interestLabel: opportunityInterestLabels[interest],
+      message: fields.message,
+    }),
+  );
 
   return { success: true };
 }

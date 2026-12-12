@@ -1,8 +1,10 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { getPrismaClient } from "@/lib/db";
+import { notifyNewMembershipApplication } from "@/lib/email";
 import {
   findBlockingApplication,
   MOTIVATION_MAX,
@@ -76,12 +78,13 @@ export async function submitMembershipApplication(
     };
   }
 
+  let created: { applicationId: string; categoryName: string };
   try {
-    await getPrismaClient().$transaction(
+    created = await getPrismaClient().$transaction(
       async (tx) => {
         const category = await tx.membershipCategory.findFirst({
           where: { id: categoryId, isActive: true },
-          select: { id: true },
+          select: { id: true, name: true },
         });
         if (!category) {
           throw new UnavailableCategoryError();
@@ -112,6 +115,8 @@ export async function submitMembershipApplication(
             details: { categoryId: category.id },
           },
         });
+
+        return { applicationId: application.id, categoryName: category.name };
       },
       { isolationLevel: "Serializable" },
     );
@@ -138,6 +143,17 @@ export async function submitMembershipApplication(
       fields,
     };
   }
+
+  // Alerte e-mail à l’équipe, envoyée après la réponse pour ne pas ralentir le visiteur.
+  after(() =>
+    notifyNewMembershipApplication({
+      applicationId: created.applicationId,
+      applicantName: user.name,
+      applicantEmail: user.email,
+      categoryName: created.categoryName,
+      organization: organization || null,
+    }),
+  );
 
   redirect("/espace?demande=envoyee");
 }
