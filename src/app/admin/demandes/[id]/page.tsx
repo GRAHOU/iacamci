@@ -43,7 +43,7 @@ type Props = PageProps<"/admin/demandes/[id]">;
 
 export default function ApplicationDetailPage(props: Props) {
   return (
-    <AppShell backHref="/admin" backLabel="Toutes les demandes" width="wide">
+    <AppShell backHref="/admin/adhesions" backLabel="Toutes les demandes" width="wide">
       <Suspense
         fallback={
           <section className="admin-panel">
