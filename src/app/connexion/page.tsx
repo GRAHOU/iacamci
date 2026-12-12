@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import AuthForm from "@/components/auth-form";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Se connecter — IA CAMP CI",
-  description: "Accès à l’espace personnel IA CAMP CI.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Se connecter",
+  description: "Connectez-vous à votre espace personnel IA CAMP CI.",
+  path: "/connexion",
+});
 
 export default function ConnexionPage() {
   return (

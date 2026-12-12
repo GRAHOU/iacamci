@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { privatePageRobots } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import AdminTabs from "@/components/admin-tabs";
@@ -14,7 +15,8 @@ import {
 } from "@/lib/membership";
 
 export const metadata: Metadata = {
-  title: "Administration — IA CAMP CI",
+  title: "Administration",
+  robots: privatePageRobots,
 };
 
 export default function AdminPage(props: PageProps<"/admin">) {

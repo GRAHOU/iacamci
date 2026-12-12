@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { privatePageRobots } from "@/lib/seo";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import AppShell from "@/components/app-shell";
@@ -15,7 +16,8 @@ import {
 } from "@/lib/membership";
 
 export const metadata: Metadata = {
-  title: "Demande d’adhésion — IA CAMP CI",
+  title: "Demande d’adhésion",
+  robots: privatePageRobots,
 };
 
 export default function AdhesionPage() {

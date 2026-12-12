@@ -11,13 +11,15 @@ import {
   opportunityInterestLabels,
 } from "@/lib/opportunities";
 import { photos } from "@/lib/photos";
+import { pageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL } from "@/lib/site-info";
 
-export const metadata: Metadata = {
-  title: "Opportunités — IA CAMP CI",
+export const metadata: Metadata = pageMetadata({
+  title: "Opportunités",
   description:
     "Entreprises, institutions et partenaires : recrutez des talents, proposez des stages ou construisez des projets IA avec IA CAMP CI.",
-};
+  path: "/opportunites",
+});
 
 const offers = [
   {

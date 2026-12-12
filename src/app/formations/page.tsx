@@ -6,13 +6,15 @@ import RevealObserver from "@/components/reveal-observer";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { photos } from "@/lib/photos";
+import { pageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL } from "@/lib/site-info";
 
-export const metadata: Metadata = {
-  title: "Formations — IA CAMP CI",
+export const metadata: Metadata = pageMetadata({
+  title: "Formations",
   description:
     "Les parcours de formation IA CAMP CI : intelligence artificielle, automatisation, développement numérique et technologies émergentes, appris par la pratique.",
-};
+  path: "/formations",
+});
 
 // Programme indicatif : il pourra évoluer avant l’ouverture des sessions.
 const tracks = [

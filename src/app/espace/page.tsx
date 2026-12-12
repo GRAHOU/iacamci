@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { privatePageRobots } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { logout } from "@/app/actions/auth";
@@ -16,7 +17,8 @@ import {
 import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Mon espace — IA CAMP CI",
+  title: "Mon espace",
+  robots: privatePageRobots,
 };
 
 type EspacePageProps = {
