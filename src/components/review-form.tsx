@@ -38,7 +38,7 @@ export default function ReviewForm({ applicationId, decisions, noteMax }: Review
       <div className="review-actions">
         {decisions.map((decision) => (
           <button
-            className={`button ${decision.primary ? "button-primary" : "button-secondary"}`}
+            className={`button ${decision.primary ? "button-primary" : "button-ghost"}`}
             disabled={pending}
             key={decision.value}
             name="decision"

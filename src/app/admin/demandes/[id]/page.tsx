@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import AppShell from "@/components/app-shell";
 import ReviewForm from "@/components/review-form";
 import { requireAdmin } from "@/lib/admin";
 import {
@@ -41,13 +41,7 @@ type Props = PageProps<"/admin/demandes/[id]">;
 
 export default function ApplicationDetailPage(props: Props) {
   return (
-    <main className="admin-page">
-      <header className="admin-top">
-        <Link className="brand" href="/" aria-label="IA CAMP CI, accueil">
-          <span>IA CAMP</span> <b>CI</b>
-        </Link>
-        <Link className="text-link" href="/admin">← Toutes les demandes</Link>
-      </header>
+    <AppShell backHref="/admin" backLabel="Toutes les demandes" width="wide">
       <Suspense
         fallback={
           <section className="admin-panel">
@@ -57,7 +51,7 @@ export default function ApplicationDetailPage(props: Props) {
       >
         <ApplicationDetail params={props.params} searchParams={props.searchParams} />
       </Suspense>
-    </main>
+    </AppShell>
   );
 }
 

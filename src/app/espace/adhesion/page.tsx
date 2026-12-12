@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import AppShell from "@/components/app-shell";
 import MembershipForm from "@/components/membership-form";
 import { getCurrentUser } from "@/lib/auth";
 import {
@@ -20,11 +20,8 @@ export const metadata: Metadata = {
 
 export default function AdhesionPage() {
   return (
-    <main className="access-page">
-      <Link className="brand access-brand" href="/" aria-label="IA CAMP CI, accueil">
-        <span>IA CAMP</span> <b>CI</b>
-      </Link>
-      <section className="access-card access-card-wide" aria-labelledby="membership-title">
+    <AppShell backHref="/espace" backLabel="Mon espace" width="medium">
+      <section className="access-card" aria-labelledby="membership-title">
         <p className="eyebrow">Adhésion IA CAMP CI</p>
         <h1 id="membership-title">Demande d’adhésion</h1>
         <Suspense
@@ -32,12 +29,8 @@ export default function AdhesionPage() {
         >
           <MembershipContent />
         </Suspense>
-        <p className="auth-switch">
-          <Link href="/espace">← Retour à mon espace</Link>
-        </p>
       </section>
-      <p className="access-footnote">IA CAMP CI · Yamoussoukro, Côte d’Ivoire</p>
-    </main>
+    </AppShell>
   );
 }
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import AppShell from "@/components/app-shell";
 import { CONTACT_EMAIL, PRIVACY_POLICY_UPDATED_AT } from "@/lib/site-info";
 
 export const metadata: Metadata = {
@@ -18,14 +18,7 @@ function Contact() {
 
 export default function ConfidentialitePage() {
   return (
-    <main className="legal-page">
-      <header className="admin-top">
-        <Link className="brand" href="/" aria-label="IA CAMP CI, accueil">
-          <span>IA CAMP</span> <b>CI</b>
-        </Link>
-        <Link className="text-link" href="/">← Retour à l’accueil</Link>
-      </header>
-
+    <AppShell width="medium">
       <article className="legal-card" aria-labelledby="privacy-title">
         <p className="eyebrow">Protection des données</p>
         <h1 id="privacy-title">Politique de confidentialité</h1>
@@ -214,8 +207,6 @@ export default function ConfidentialitePage() {
           </p>
         </section>
       </article>
-
-      <p className="access-footnote">IA CAMP CI · Yamoussoukro, Côte d’Ivoire</p>
-    </main>
+    </AppShell>
   );
 }

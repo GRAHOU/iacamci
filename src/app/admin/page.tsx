@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import AppShell from "@/components/app-shell";
 import { requireAdmin } from "@/lib/admin";
 import {
   ADMIN_STATUS_FILTERS,
@@ -17,13 +18,7 @@ export const metadata: Metadata = {
 
 export default function AdminPage(props: PageProps<"/admin">) {
   return (
-    <main className="admin-page">
-      <header className="admin-top">
-        <Link className="brand" href="/" aria-label="IA CAMP CI, accueil">
-          <span>IA CAMP</span> <b>CI</b>
-        </Link>
-        <Link className="text-link" href="/espace">Mon espace</Link>
-      </header>
+    <AppShell backHref="/espace" backLabel="Mon espace" width="wide">
       <section className="admin-panel" aria-labelledby="admin-title">
         <p className="eyebrow">Administration</p>
         <h1 id="admin-title">Demandes d’adhésion</h1>
@@ -31,7 +26,7 @@ export default function AdminPage(props: PageProps<"/admin">) {
           <ApplicationsList searchParams={props.searchParams} />
         </Suspense>
       </section>
-    </main>
+    </AppShell>
   );
 }
 
