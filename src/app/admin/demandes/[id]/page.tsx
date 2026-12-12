@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { privatePageRobots } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import AppShell from "@/components/app-shell";
@@ -16,7 +17,8 @@ import {
 } from "@/lib/membership";
 
 export const metadata: Metadata = {
-  title: "Demande d’adhésion — Administration IA CAMP CI",
+  title: "Demande d’adhésion — Administration",
+  robots: privatePageRobots,
 };
 
 const decisionLabels: Record<ReviewDecision, string> = {

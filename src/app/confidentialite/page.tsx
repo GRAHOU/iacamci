@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import AppShell from "@/components/app-shell";
+import { pageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL, PRIVACY_POLICY_UPDATED_AT } from "@/lib/site-info";
 
-export const metadata: Metadata = {
-  title: "Confidentialité — IA CAMP CI",
+export const metadata: Metadata = pageMetadata({
+  title: "Confidentialité",
   description:
     "Quelles données IA CAMP CI collecte, pourquoi, combien de temps elles sont conservées et comment exercer vos droits.",
-};
+  path: "/confidentialite",
+});
 
 function Contact() {
   return CONTACT_EMAIL ? (

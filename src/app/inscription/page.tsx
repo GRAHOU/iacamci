@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import AuthForm from "@/components/auth-form";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Rejoindre IA CAMP CI",
-  description: "Informations sur l’ouverture des comptes IA CAMP CI.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Créer un compte",
+  description:
+    "Créez votre compte IA CAMP CI pour suivre les formations, demander votre adhésion et rejoindre la communauté.",
+  path: "/inscription",
+});
 
 export default function InscriptionPage() {
   return (

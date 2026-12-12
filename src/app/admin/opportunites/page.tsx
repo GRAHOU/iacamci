@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { privatePageRobots } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { updateOpportunityStatus } from "@/app/actions/opportunities";
@@ -16,7 +17,8 @@ import {
 } from "@/lib/opportunities";
 
 export const metadata: Metadata = {
-  title: "Opportunités — Administration IA CAMP CI",
+  title: "Opportunités — Administration",
+  robots: privatePageRobots,
 };
 
 export default function AdminOpportunitiesPage(props: PageProps<"/admin/opportunites">) {

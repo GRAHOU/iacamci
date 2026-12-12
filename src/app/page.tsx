@@ -6,6 +6,24 @@ import RevealObserver from "@/components/reveal-observer";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { photos } from "@/lib/photos";
+import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
+import { CONTACT_EMAIL } from "@/lib/site-info";
+
+// Données structurées : aident les moteurs de recherche à présenter l’organisation.
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: SITE_NAME,
+  url: absoluteUrl("/"),
+  logo: absoluteUrl("/ia-camp-ci-symbol.png"),
+  description: SITE_DESCRIPTION,
+  ...(CONTACT_EMAIL ? { email: CONTACT_EMAIL } : {}),
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Yamoussoukro",
+    addressCountry: "CI",
+  },
+};
 
 const hubs = [
   { number: "01", title: "Formation", description: "Apprendre l’intelligence artificielle en la pratiquant.", href: "/formations", accent: "blue" },
@@ -39,6 +57,12 @@ const academyTracks = [
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <RevealObserver />
       <SiteHeader />
       <main>
