@@ -99,8 +99,8 @@ export async function register(
     return { error: "Saisissez une adresse e-mail valide." };
   }
 
-  if (password.length < 12 || password.length > 128) {
-    return { error: "Le mot de passe doit contenir entre 12 et 128 caractères." };
+  if (password.length < 6 || password.length > 128) {
+    return { error: "Le mot de passe doit contenir entre 6 et 128 caractères." };
   }
 
   if (!process.env.DATABASE_URL) {

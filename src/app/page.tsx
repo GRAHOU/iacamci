@@ -8,7 +8,7 @@ import SiteHeader from "@/components/site-header";
 import { photos } from "@/lib/photos";
 
 const hubs = [
-  { number: "01", title: "Formation", description: "Apprendre l’intelligence artificielle en la pratiquant.", href: "#formations", accent: "blue" },
+  { number: "01", title: "Formation", description: "Apprendre l’intelligence artificielle en la pratiquant.", href: "/formations", accent: "blue" },
   { number: "02", title: "Innovation & projets", description: "Transformer des idées en solutions numériques utiles.", href: "#innovation", accent: "orange" },
   { number: "03", title: "Carrières & entreprises", description: "Relier les talents aux entreprises et aux opportunités.", href: "#opportunites", accent: "green" },
   { number: "04", title: "Communauté", description: "Apprendre, partager et progresser ensemble.", href: "#communaute", accent: "violet" },
@@ -211,9 +211,9 @@ export default function Home() {
                 ))}
               </ol>
               <div className="feature-foot">
-                <small>Les prochaines sessions seront annoncées ici.</small>
-                <Link className="text-link" href="/inscription">
-                  Recevoir les actualités <span aria-hidden="true">→</span>
+                <small>Les prochaines sessions seront annoncées bientôt.</small>
+                <Link className="text-link" href="/formations">
+                  Voir les parcours en détail <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
