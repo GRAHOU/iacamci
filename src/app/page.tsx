@@ -1,55 +1,96 @@
-import Link from "next/link";
+import type { CSSProperties } from "react";
 import Image from "next/image";
-import SiteHeader from "@/components/site-header";
+import Link from "next/link";
 import AiNetwork from "@/components/ai-network";
-import { CONTACT_EMAIL } from "@/lib/site-info";
+import RevealObserver from "@/components/reveal-observer";
+import SiteFooter from "@/components/site-footer";
+import SiteHeader from "@/components/site-header";
+import { photos } from "@/lib/photos";
 
 const hubs = [
-  { number: "01", title: "Formation", description: "Apprendre l’intelligence artificielle en la pratiquant.", href: "#formations" },
-  { number: "02", title: "Innovation & projets", description: "Transformer des idées en solutions numériques utiles.", href: "#innovation" },
-  { number: "03", title: "Carrières & entreprises", description: "Relier les talents aux entreprises et aux opportunités.", href: "#opportunites" },
-  { number: "04", title: "Communauté", description: "Apprendre, partager et progresser ensemble.", href: "#communaute" },
-  { number: "05", title: "Événements", description: "Se rencontrer lors d’ateliers et de conférences.", href: "#evenements" },
-  { number: "06", title: "À propos", description: "Une organisation africaine basée à Yamoussoukro.", href: "#apropos" },
+  { number: "01", title: "Formation", description: "Apprendre l’intelligence artificielle en la pratiquant.", href: "#formations", accent: "blue" },
+  { number: "02", title: "Innovation & projets", description: "Transformer des idées en solutions numériques utiles.", href: "#innovation", accent: "orange" },
+  { number: "03", title: "Carrières & entreprises", description: "Relier les talents aux entreprises et aux opportunités.", href: "#opportunites", accent: "green" },
+  { number: "04", title: "Communauté", description: "Apprendre, partager et progresser ensemble.", href: "#communaute", accent: "violet" },
+  { number: "05", title: "Événements", description: "Se rencontrer lors d’ateliers et de conférences.", href: "#evenements", accent: "yellow" },
+  { number: "06", title: "Ancrage local", description: "Une organisation africaine basée à Yamoussoukro.", href: "#apropos", accent: "cyan" },
+] as const;
+
+const method = ["Cadrer un besoin", "Tester l’IA", "Construire un prototype", "Améliorer ensemble"];
+
+const themes = [
+  "IA générative",
+  "Prompt engineering",
+  "Automatisation",
+  "Analyse de données",
+  "Développement web",
+  "Vision par ordinateur",
+  "Agents IA",
+  "Création numérique",
+];
+
+const academyTracks = [
+  "Intelligence artificielle",
+  "Automatisation & outils",
+  "Développement numérique",
+  "Création & technologies émergentes",
 ];
 
 export default function Home() {
   return (
     <>
+      <RevealObserver />
       <SiteHeader />
       <main>
         <section className="hero" id="accueil">
+          <div className="hero-aurora" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
           <div className="section-wrap hero-layout">
-            <div className="hero-copy" data-reveal="up">
-              <p className="eyebrow">IA CAMP CI · L’intelligence artificielle en pratique</p>
-              <h1>Ici, on pratique<br /><span>l’intelligence artificielle.</span></h1>
-              <p className="hero-description">Essayez les outils d’IA, apprenez à écrire de bons prompts, automatisez des tâches et construisez des projets concrets.</p>
+            <div className="hero-copy">
+              <p className="eyebrow eyebrow-live">IA CAMP CI · L’intelligence artificielle en pratique</p>
+              <h1>
+                Ici, on pratique <span className="text-gradient">l’intelligence artificielle.</span>
+              </h1>
+              <p className="hero-description">
+                Essayez les outils d’IA, apprenez à écrire de bons prompts, automatisez des
+                tâches et construisez des projets concrets, ensemble, depuis Yamoussoukro.
+              </p>
+              <div className="hero-actions">
+                <Link className="button button-primary button-large" href="/inscription">
+                  Rejoindre IA CAMP CI <span aria-hidden="true">→</span>
+                </Link>
+                <a className="button button-ghost button-large" href="#formations">
+                  Voir ce qu’on pratique
+                </a>
+              </div>
               <ul className="hero-tags" aria-label="Ce que nous pratiquons">
                 <li>IA générative</li>
                 <li>Automatisation</li>
                 <li>Projets concrets</li>
               </ul>
-              <div className="hero-actions">
-                <a className="button button-primary" href="#formations">Voir ce qu’on pratique</a>
-                <Link className="text-link" href="/inscription">Rejoindre IA CAMP CI <span aria-hidden="true">→</span></Link>
-              </div>
-              <p className="hero-location">Yamoussoukro, Côte d’Ivoire</p>
             </div>
-            <figure className="hero-demo" data-reveal="right" aria-label="Exemple d’un atelier pratique d’intelligence artificielle">
+
+            <figure className="hero-demo" aria-label="Exemple d’un atelier pratique d’intelligence artificielle">
               <div className="demo-topbar">
-                <span className="demo-brand-mark" aria-hidden="true">✳</span>
-                <span>IA CAMP CI <b>· LAB IA</b></span>
-                <span className="demo-session">MODE SIMULATION</span>
+                <span className="demo-dots" aria-hidden="true"><i /><i /><i /></span>
+                <span>LAB IA · ATELIER 01</span>
+                <span className="demo-session">SIMULATION</span>
               </div>
               <div className="demo-intro">
-                <span className="demo-kicker">ATELIER PRATIQUE · 01</span>
-                <strong>Une idée devient<br />une expérience IA.</strong>
+                <span className="demo-kicker">UN BESOIN RÉEL</span>
+                <strong>Une idée devient une expérience IA.</strong>
               </div>
               <div className="demo-orb-stage">
                 <span className="demo-orbit demo-orbit-one" aria-hidden="true" />
                 <span className="demo-orbit demo-orbit-two" aria-hidden="true" />
                 <span className="demo-orbit demo-orbit-three" aria-hidden="true" />
-                <div className="demo-core" aria-hidden="true"><span>IA</span><small>LAB CI</small></div>
+                <div className="demo-core" aria-hidden="true">
+                  <span>IA</span>
+                  <small>LAB CI</small>
+                </div>
                 <div className="demo-hud demo-hud-challenge">
                   <span className="demo-hud-index">01 / DÉFI</span>
                   <strong>40 avis clients</strong>
@@ -66,56 +107,209 @@ export default function Home() {
                   <small>Une base pour agir</small>
                 </div>
               </div>
-              <div className="demo-bottom">
-                <div className="demo-bottom-copy"><span>LA MÉTHODE</span><strong>Analyser · tester · améliorer</strong></div>
-                <p className="demo-caption">Exemple pédagogique, sans IA en direct.</p>
-              </div>
+              <figcaption className="demo-bottom">
+                <span>Analyser · tester · améliorer</span>
+                <small>Exemple pédagogique, sans IA en direct.</small>
+              </figcaption>
             </figure>
           </div>
         </section>
-        <section className="signature-strip" aria-label="La méthode de pratique IA CAMP CI">
-          <div className="section-wrap signature-inner"><span>Cadrer un besoin</span><span>Tester l’IA</span><span>Construire un prototype</span><span>Améliorer ensemble</span></div>
+
+        <section className="marquee" aria-label="Thèmes pratiqués">
+          <div className="marquee-track">
+            {[0, 1].map((copy) => (
+              <ul key={copy} aria-hidden={copy === 1 ? true : undefined}>
+                {themes.map((theme) => (
+                  <li key={theme}>{theme}</li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </section>
-        <section className="ai-network-section" aria-labelledby="network-title">
-          <div className="section-wrap network-layout">
-            <div className="network-copy" data-reveal="left">
+
+        <section className="method-section" aria-labelledby="method-title">
+          <div className="section-wrap method-layout">
+            <div className="method-copy" data-reveal="up">
               <p className="eyebrow">Notre méthode</p>
-              <h2 id="network-title">Comprendre.<br /><span>Construire. Tester.</span></h2>
-              <p>On part d’un besoin concret, on choisit les bons outils d’IA et on vérifie que la solution fonctionne.</p>
+              <h2 id="method-title">
+                Comprendre. <span className="text-gradient">Construire. Tester.</span>
+              </h2>
+              <p>
+                On part d’un besoin concret, on choisit les bons outils d’IA et on vérifie que la
+                solution fonctionne vraiment.
+              </p>
+              <ol className="method-steps">
+                {method.map((step, index) => (
+                  <li key={step} style={{ "--step": index } as CSSProperties}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
             </div>
-            <div className="network-art" data-reveal="right">
+            <div className="network-art" data-reveal="up">
               <AiNetwork />
-              <div className="network-legend"><span>Besoin réel</span><span>Outils IA</span><span>Solution testée</span></div>
+              <div className="network-legend">
+                <span>Besoin réel</span>
+                <span>Outils IA</span>
+                <span>Solution testée</span>
+              </div>
             </div>
           </div>
         </section>
-        <section className="hubs-section" id="apropos">
+
+        <section className="hubs-section" id="apropos" aria-labelledby="hubs-title">
           <div className="section-wrap">
-            <div className="section-heading" data-reveal="up"><div><p className="eyebrow">Nos domaines d’action</p><h2>Une mission.<br />Six engagements.</h2></div><p>Nous réunissons les compétences, les projets et les personnes pour faire de l’innovation une opportunité accessible.</p></div>
-            <div className="hub-grid">{hubs.map((hub) => <a className="hub-card" data-reveal="up" href={hub.href} key={hub.number}><span className="hub-index">{hub.number}</span><h3>{hub.title}</h3><p>{hub.description}</p><span className="hub-arrow" aria-hidden="true">→</span></a>)}</div>
-          </div>
-        </section>
-        <section className="academy-section" id="formations">
-          <div className="section-wrap academy-layout">
-            <figure className="academy-photo" data-reveal="left"><Image src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85" alt="Des étudiants réunis pour apprendre et échanger" fill unoptimized sizes="(max-width: 760px) 100vw, 44vw" /><figcaption>Apprendre par la pratique</figcaption></figure>
-            <div className="academy-content" data-reveal="right">
-              <p className="eyebrow">IA CAMP ACADEMY</p><h2>Des compétences concrètes pour un monde qui change.</h2><p>Des parcours accessibles pour apprendre l’intelligence artificielle, l’automatisation et les outils numériques en faisant.</p>
-              <div className="academy-list" aria-label="Domaines de formation"><div><span>01</span><p>Intelligence artificielle</p></div><div><span>02</span><p>Automatisation & outils</p></div><div><span>03</span><p>Développement numérique</p></div><div><span>04</span><p>Création & technologies émergentes</p></div></div>
-              <div className="academy-foot"><small>Les prochaines sessions seront annoncées ici.</small><Link className="text-link" href="/inscription">Recevoir les actualités <span aria-hidden="true">→</span></Link></div>
+            <div className="section-heading" data-reveal="up">
+              <div>
+                <p className="eyebrow">Nos domaines d’action</p>
+                <h2 id="hubs-title">Une mission. Six engagements.</h2>
+              </div>
+              <p>
+                Nous réunissons les compétences, les projets et les personnes pour faire de
+                l’innovation une opportunité accessible à tous.
+              </p>
+            </div>
+            <div className="hub-grid">
+              {hubs.map((hub, index) => (
+                <a
+                  className={`hub-card accent-${hub.accent}`}
+                  data-reveal="up"
+                  href={hub.href}
+                  key={hub.number}
+                  style={{ "--delay": `${index * 70}ms` } as CSSProperties}
+                >
+                  <span className="hub-index">{hub.number}</span>
+                  <h3>{hub.title}</h3>
+                  <p>{hub.description}</p>
+                  <span className="hub-arrow" aria-hidden="true">→</span>
+                </a>
+              ))}
             </div>
           </div>
         </section>
-        <section className="build-section" id="innovation">
-          <div className="section-wrap build-layout">
-            <figure className="build-image" data-reveal="left"><Image src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85" alt="Des collaborateurs travaillent sur un ordinateur portable" fill unoptimized sizes="(max-width: 760px) 100vw, 56vw" /><figcaption>IA CAMP BUILD</figcaption></figure>
-            <div className="build-copy" data-reveal="right"><p className="eyebrow">Innovation & projets</p><h2>Passer de l’idée à la solution.</h2><p>Des équipes pluridisciplinaires conçoivent et développent des produits numériques, du cadrage à la présentation.</p><ul className="build-points"><li>Projets collaboratifs</li><li>Mentorat et méthode</li><li>Impact local</li></ul><Link className="text-link" href="/inscription">Découvrir le programme <span aria-hidden="true">→</span></Link></div>
+
+        <section className="feature-section" id="formations" aria-labelledby="academy-title">
+          <div className="section-wrap feature-layout">
+            <figure className="feature-photo" data-reveal="up">
+              <Image src={photos.academy.src} alt={photos.academy.alt} fill unoptimized sizes="(max-width: 860px) 100vw, 48vw" />
+              <figcaption><span className="pulse-dot" aria-hidden="true" />Apprendre par la pratique</figcaption>
+            </figure>
+            <div className="feature-copy" data-reveal="up">
+              <p className="eyebrow">IA CAMP Academy</p>
+              <h2 id="academy-title">Des compétences concrètes pour un monde qui change.</h2>
+              <p>
+                Des parcours accessibles pour apprendre l’intelligence artificielle,
+                l’automatisation et les outils numériques en faisant.
+              </p>
+              <ol className="track-list" aria-label="Domaines de formation">
+                {academyTracks.map((track, index) => (
+                  <li key={track}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    {track}
+                  </li>
+                ))}
+              </ol>
+              <div className="feature-foot">
+                <small>Les prochaines sessions seront annoncées ici.</small>
+                <Link className="text-link" href="/inscription">
+                  Recevoir les actualités <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
-        <section className="opportunities-section" id="opportunites"><div className="section-wrap opportunity-inner"><div data-reveal="left"><p className="eyebrow">Carrières & entreprises</p><h2>Créer des passerelles entre talents et entreprises.</h2></div><div data-reveal="right"><p>Nous préparons un espace de rencontre entre entreprises, partenaires et profils qui souhaitent contribuer aux innovations de demain.</p><Link className="button button-secondary" href="/inscription">Manifester son intérêt</Link></div></div></section>
-        <section className="community-section" id="communaute"><div className="section-wrap community-layout"><figure className="community-photo" data-reveal="left"><Image src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85" alt="Une communauté échange autour d’un projet collectif" fill unoptimized sizes="(max-width: 760px) 100vw, 42vw" /><figcaption>Une communauté qui apprend et partage</figcaption></figure><div className="community-copy" data-reveal="right"><p className="eyebrow">Communauté & événements</p><h2>Les idées avancent mieux ensemble.</h2><p>Étudiants, professionnels, formateurs, entreprises et passionnés : chacun peut apprendre, transmettre et contribuer.</p><div className="community-event" id="evenements"><span><b>Les prochaines rencontres</b><small>Les ateliers et événements seront annoncés ici.</small></span><Link className="text-link" href="/inscription">Suivre les actualités <span aria-hidden="true">→</span></Link></div></div></div></section>
-        <section className="join-section"><div className="section-wrap join-inner" data-reveal="up"><div><p className="eyebrow">IA CAMP CI · Yamoussoukro</p><h2>Former les talents. Accélérer l’innovation. Créer les opportunités.</h2></div><Link className="button button-primary button-join" href="/inscription">Rejoindre IA CAMP CI</Link></div></section>
+
+        <section className="feature-section feature-reverse" id="innovation" aria-labelledby="build-title">
+          <div className="section-wrap feature-layout">
+            <figure className="feature-photo" data-reveal="up">
+              <Image src={photos.build.src} alt={photos.build.alt} fill unoptimized sizes="(max-width: 860px) 100vw, 48vw" />
+              <figcaption><span className="pulse-dot" aria-hidden="true" />IA CAMP Build</figcaption>
+            </figure>
+            <div className="feature-copy" data-reveal="up">
+              <p className="eyebrow">Innovation & projets</p>
+              <h2 id="build-title">Passer de l’idée à la solution.</h2>
+              <p>
+                Des équipes pluridisciplinaires conçoivent et développent des produits
+                numériques, du cadrage à la présentation.
+              </p>
+              <ul className="check-list">
+                <li>Projets collaboratifs</li>
+                <li>Mentorat et méthode</li>
+                <li>Impact local</li>
+              </ul>
+              <Link className="text-link" href="/inscription">
+                Découvrir le programme <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="opportunities-section" id="opportunites" aria-labelledby="opportunities-title">
+          <div className="section-wrap opportunity-card" data-reveal="up">
+            <div className="opportunity-copy">
+              <p className="eyebrow">Carrières & entreprises</p>
+              <h2 id="opportunities-title">Créer des passerelles entre talents et entreprises.</h2>
+              <p>
+                Nous préparons un espace de rencontre entre entreprises, partenaires et profils
+                qui souhaitent contribuer aux innovations de demain.
+              </p>
+              <Link className="button button-light" href="/inscription">
+                Manifester son intérêt
+              </Link>
+            </div>
+            <figure className="opportunity-photo">
+              <Image src={photos.opportunities.src} alt={photos.opportunities.alt} fill unoptimized sizes="(max-width: 860px) 100vw, 40vw" />
+            </figure>
+          </div>
+        </section>
+
+        <section className="feature-section" id="communaute" aria-labelledby="community-title">
+          <div className="section-wrap feature-layout">
+            <figure className="feature-photo" data-reveal="up">
+              <Image src={photos.community.src} alt={photos.community.alt} fill unoptimized sizes="(max-width: 860px) 100vw, 48vw" />
+              <figcaption><span className="pulse-dot" aria-hidden="true" />Une communauté qui apprend et partage</figcaption>
+            </figure>
+            <div className="feature-copy" data-reveal="up">
+              <p className="eyebrow">Communauté & événements</p>
+              <h2 id="community-title">Les idées avancent mieux ensemble.</h2>
+              <p>
+                Étudiants, professionnels, formateurs, entreprises et passionnés : chacun peut
+                apprendre, transmettre et contribuer.
+              </p>
+              <div className="event-card" id="evenements">
+                <span className="event-icon" aria-hidden="true">✦</span>
+                <span>
+                  <b>Les prochaines rencontres</b>
+                  <small>Les ateliers et événements seront annoncés ici.</small>
+                </span>
+                <Link className="text-link" href="/inscription">
+                  Suivre <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="join-section" aria-labelledby="join-title">
+          <div className="section-wrap join-card" data-reveal="up">
+            <p className="eyebrow">IA CAMP CI · Yamoussoukro</p>
+            <h2 id="join-title">
+              Former les talents. <span className="text-gradient">Accélérer l’innovation.</span>{" "}
+              Créer les opportunités.
+            </h2>
+            <div className="join-actions">
+              <Link className="button button-primary button-large" href="/inscription">
+                Rejoindre IA CAMP CI <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="button button-ghost button-large" href="/connexion">
+                J’ai déjà un compte
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
-      <footer className="site-footer"><div className="section-wrap footer-main"><a className="brand footer-brand" href="#accueil"><span>IA CAMP</span> <b>CI</b></a><p>Former les talents.<br />Accélérer l’innovation. Créer les opportunités.</p><div className="footer-location">Yamoussoukro, Côte d’Ivoire<br /><span>Apprendre · Créer · Innover · Ensemble</span></div></div><div className="section-wrap footer-bottom"><span>IA CAMP CI</span><div><a href="#apropos">À propos</a>{CONTACT_EMAIL ? <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a> : <span>Contact à renseigner</span>}<Link href="/confidentialite">Confidentialité</Link></div><span>FR</span></div></footer>
+      <SiteFooter />
     </>
   );
 }

@@ -1,31 +1,36 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Brand from "@/components/brand";
 
 const navigation = [
-  ["Accueil", "#accueil"],
   ["Formation", "#formations"],
-  ["Innovation & Projets", "#innovation"],
-  ["Carrières & Entreprises", "#opportunites"],
+  ["Innovation", "#innovation"],
+  ["Opportunités", "#opportunites"],
   ["Communauté", "#communaute"],
-  ["Événements", "#evenements"],
   ["À propos", "#apropos"],
-];
+] as const;
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const close = () => setMenuOpen(false);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}>
       <div className="header-inner">
-        <Link className="brand" href="#accueil" aria-label="IA CAMP CI, accueil">
-          <Image className="brand-symbol" src="/ia-camp-ci-symbol.png" alt="" width={280} height={220} priority />
-          <Image className="brand-wordmark" src="/ia-camp-ci-wordmark.png" alt="" width={817} height={176} priority />
-        </Link>
+        <Brand href="#accueil" priority />
         <button
-          className={`menu-toggle${menuOpen ? " is-open" : ""}`}
+          className="menu-toggle"
           type="button"
           aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={menuOpen}
@@ -34,17 +39,23 @@ export default function SiteHeader() {
         >
           <span />
           <span />
+          <span />
         </button>
-        <nav className={`main-navigation${menuOpen ? " navigation-open" : ""}`} id="main-navigation" aria-label="Navigation principale">
+        <nav className="main-navigation" id="main-navigation" aria-label="Navigation principale">
           <div className="nav-links">
             {navigation.map(([label, href]) => (
-              <a href={href} key={href} onClick={() => setMenuOpen(false)}>{label}</a>
+              <a href={href} key={href} onClick={close}>
+                {label}
+              </a>
             ))}
           </div>
           <div className="nav-actions">
-            <span className="language-label" aria-label="Langue actuelle : français">FR</span>
-            <Link className="button button-small button-secondary" href="/connexion" onClick={() => setMenuOpen(false)}>Se connecter</Link>
-            <Link className="button button-small button-primary" href="/inscription" onClick={() => setMenuOpen(false)}>Rejoindre IA CAMP CI <span aria-hidden="true">↗</span></Link>
+            <Link className="button button-ghost button-small" href="/connexion" onClick={close}>
+              Se connecter
+            </Link>
+            <Link className="button button-primary button-small" href="/inscription" onClick={close}>
+              Rejoindre <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </nav>
       </div>
