@@ -101,7 +101,12 @@ export default function ConfidentialitePage() {
             <li>
               les informations techniques que tout site web reçoit (adresse IP, type de
               navigateur), utilisées par notre hébergeur pour faire fonctionner et
-              sécuriser le site.
+              sécuriser le site ;
+            </li>
+            <li>
+              en cas d’échec de connexion : l’adresse e-mail saisie, la date et une
+              empreinte chiffrée de votre adresse IP (l’adresse elle-même n’est pas
+              enregistrée), pour bloquer les essais répétés de mots de passe.
             </li>
           </ul>
           <p>
@@ -160,6 +165,10 @@ export default function ConfidentialitePage() {
             <li><b>Compte</b> : tant que votre compte existe ; il est supprimé sur demande.</li>
             <li><b>Session de connexion</b> : 7 jours au maximum, ou jusqu’à la déconnexion.</li>
             <li>
+              <b>Tentatives de connexion échouées</b> : 24 heures au maximum, et effacées
+              dès que vous vous connectez avec succès.
+            </li>
+            <li>
               <b>Demande d’adhésion non retenue</b> : 12 mois après la décision, pour
               pouvoir répondre à vos questions.
             </li>
@@ -192,7 +201,8 @@ export default function ConfidentialitePage() {
             Les échanges avec le site sont chiffrés (HTTPS). Les mots de passe sont
             chiffrés de manière irréversible, le cookie de session n’est pas lisible par
             les scripts de la page, et l’accès aux données d’administration est vérifié à
-            chaque action.
+            chaque action. Après plusieurs échecs de connexion, les nouvelles tentatives
+            sont temporairement bloquées pour protéger les comptes.
           </p>
         </section>
 
