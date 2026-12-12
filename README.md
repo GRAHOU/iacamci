@@ -29,7 +29,7 @@ npm run build
 - Connexion et création de compte par e-mail/mot de passe, avec mots de passe hachés et sessions sécurisées en base.
 - Migration SQL initiale appliquée à Supabase.
 - Demande d’adhésion depuis l’espace membre (`/espace/adhesion`) avec suivi du statut.
-- Administration des demandes (`/admin`) : filtrage par statut, mise en examen, mise en attente, acceptation ou refus avec message au candidat, journal d’audit.
+- Administration (`/admin`) : tableau de bord avec les chiffres clés ; demandes d’adhésion (`/admin/adhesions`) : filtrage par statut, mise en examen, mise en attente, acceptation ou refus avec message au candidat, journal d’audit.
 - Workflow GitHub Actions ajouté pour vérifier lint, types et build.
 - Aucun compte, paiement ou contenu fictif n’est enregistré ou présenté comme opérationnel.
 

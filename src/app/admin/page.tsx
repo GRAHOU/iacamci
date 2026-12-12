@@ -1,111 +1,183 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { privatePageRobots } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import AdminTabs from "@/components/admin-tabs";
 import AppShell from "@/components/app-shell";
 import { requireAdmin } from "@/lib/admin";
-import {
-  ADMIN_STATUS_FILTERS,
-  applicationStatusLabels,
-  formatDate,
-  getApplicationCounts,
-  getApplicationsForAdmin,
-  parseStatusFilter,
-} from "@/lib/membership";
+import { describeAuditAction, getDashboardData } from "@/lib/dashboard";
+import { applicationStatusLabels, formatDate } from "@/lib/membership";
+import { opportunityInterestLabels } from "@/lib/opportunities";
+import { privatePageRobots } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Administration",
+  title: "Tableau de bord — Administration",
   robots: privatePageRobots,
 };
 
-export default function AdminPage(props: PageProps<"/admin">) {
+export default function AdminDashboardPage() {
   return (
     <AppShell backHref="/espace" backLabel="Mon espace" width="wide">
-      <section className="admin-panel" aria-labelledby="admin-title">
+      <section className="admin-panel" aria-labelledby="dashboard-title">
         <p className="eyebrow">Administration</p>
-        <h1 id="admin-title">Demandes d’adhésion</h1>
-        <AdminTabs current="adhesions" />
-        <Suspense fallback={<p className="access-description">Chargement des demandes…</p>}>
-          <ApplicationsList searchParams={props.searchParams} />
+        <h1 id="dashboard-title">Tableau de bord</h1>
+        <AdminTabs current="tableau" />
+        <Suspense fallback={<p className="access-description">Chargement des chiffres…</p>}>
+          <Dashboard />
         </Suspense>
       </section>
     </AppShell>
   );
 }
 
-async function ApplicationsList({
-  searchParams,
-}: {
-  searchParams: PageProps<"/admin">["searchParams"];
-}) {
+async function Dashboard() {
   await requireAdmin();
+  const { stats, applicationsToReview, latestOpportunities, recentActivity } =
+    await getDashboardData();
 
-  const { statut } = await searchParams;
-  const status = parseStatusFilter(statut);
-  const [counts, applications] = await Promise.all([
-    getApplicationCounts(),
-    getApplicationsForAdmin(status),
-  ]);
-  const total = ADMIN_STATUS_FILTERS.reduce((sum, key) => sum + (counts[key] ?? 0), 0);
+  const cards = [
+    {
+      accent: "orange",
+      label: "Adhésions à traiter",
+      value: stats.pendingApplications,
+      hint: "Envoyées ou en cours d’examen",
+      href: "/admin/adhesions?statut=SUBMITTED",
+      urgent: stats.pendingApplications > 0,
+    },
+    {
+      accent: "cyan",
+      label: "Demandes d’entreprises",
+      value: stats.newOpportunities,
+      hint: "Nouvelles, pas encore contactées",
+      href: "/admin/opportunites?statut=NEW",
+      urgent: stats.newOpportunities > 0,
+    },
+    {
+      accent: "green",
+      label: "Membres actifs",
+      value: stats.activeMembers,
+      hint: `${stats.pendingPayments} en attente de cotisation`,
+      href: "/admin/adhesions?statut=ACCEPTED",
+      urgent: false,
+    },
+    {
+      accent: "violet",
+      label: "Comptes créés",
+      value: stats.accounts,
+      hint: `+${stats.newAccounts} ces 7 derniers jours`,
+      href: null,
+      urgent: false,
+    },
+  ] as const;
 
   return (
     <>
-      <nav className="admin-filters" aria-label="Filtrer par statut">
-        <Link aria-current={status ? undefined : "page"} href="/admin">
-          Toutes <span>{total}</span>
-        </Link>
-        {ADMIN_STATUS_FILTERS.map((key) => (
-          <Link
-            aria-current={status === key ? "page" : undefined}
-            href={`/admin?statut=${key}`}
-            key={key}
-          >
-            {applicationStatusLabels[key]} <span>{counts[key] ?? 0}</span>
-          </Link>
-        ))}
-      </nav>
+      <div className="stat-grid">
+        {cards.map((card, index) => {
+          const content = (
+            <>
+              <span className="stat-label">
+                {card.urgent && <span className="pulse-dot stat-alert" aria-hidden="true" />}
+                {card.label}
+              </span>
+              <strong className="stat-value">{card.value}</strong>
+              <small>{card.hint}</small>
+            </>
+          );
+          const style = { "--delay": `${index * 70}ms` } as CSSProperties;
+          return card.href ? (
+            <Link className={`stat-card accent-${card.accent}`} href={card.href} key={card.label} style={style}>
+              {content}
+              <span className="hub-arrow" aria-hidden="true">→</span>
+            </Link>
+          ) : (
+            <div className={`stat-card accent-${card.accent}`} key={card.label} style={style}>
+              {content}
+            </div>
+          );
+        })}
+      </div>
 
-      {applications.length === 0 ? (
-        <p className="access-next">Aucune demande pour ce filtre.</p>
-      ) : (
-        <div className="admin-table-wrap">
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th scope="col">Candidat</th>
-                <th scope="col">Catégorie</th>
-                <th scope="col">Envoyée le</th>
-                <th scope="col">Statut</th>
-              </tr>
-            </thead>
-            <tbody>
-              {applications.map((application) => (
-                <tr key={application.id}>
-                  <td>
-                    <Link href={`/admin/demandes/${application.id}`}>
+      <div className="dashboard-columns">
+        <section className="dashboard-block" aria-labelledby="to-review-title">
+          <div className="dashboard-block-head">
+            <h2 id="to-review-title">Adhésions à traiter</h2>
+            <Link className="text-link" href="/admin/adhesions">
+              Tout voir <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          {applicationsToReview.length === 0 ? (
+            <p className="dashboard-empty">Aucune demande en attente. Tout est à jour.</p>
+          ) : (
+            <ul className="dashboard-list">
+              {applicationsToReview.map((application) => (
+                <li key={application.id}>
+                  <Link href={`/admin/demandes/${application.id}`}>
+                    <span>
                       <b>{application.user.name}</b>
-                    </Link>
-                    <small>{application.user.email}</small>
-                  </td>
-                  <td>{application.category.name}</td>
-                  <td>{formatDate(application.submittedAt)}</td>
-                  <td>
-                    <span
-                      className={`status-badge status-${application.status.toLowerCase()}`}
-                    >
+                      <small>
+                        {application.category.name} · envoyée le {formatDate(application.submittedAt)}
+                      </small>
+                    </span>
+                    <span className={`status-badge status-${application.status.toLowerCase()}`}>
                       {applicationStatusLabels[application.status]}
                     </span>
-                  </td>
-                </tr>
+                  </Link>
+                </li>
               ))}
-            </tbody>
-          </table>
+            </ul>
+          )}
+        </section>
+
+        <section className="dashboard-block" aria-labelledby="opportunities-title">
+          <div className="dashboard-block-head">
+            <h2 id="opportunities-title">Nouvelles demandes d’entreprises</h2>
+            <Link className="text-link" href="/admin/opportunites">
+              Tout voir <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          {latestOpportunities.length === 0 ? (
+            <p className="dashboard-empty">Aucune nouvelle demande pour le moment.</p>
+          ) : (
+            <ul className="dashboard-list">
+              {latestOpportunities.map((request) => (
+                <li key={request.id}>
+                  <Link href="/admin/opportunites?statut=NEW">
+                    <span>
+                      <b>{request.organization}</b>
+                      <small>
+                        {opportunityInterestLabels[request.interest]} · reçue le {formatDate(request.createdAt)}
+                      </small>
+                    </span>
+                    <span className="status-badge opportunity-new">Nouvelle</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+
+      <section className="dashboard-block" aria-labelledby="activity-title">
+        <div className="dashboard-block-head">
+          <h2 id="activity-title">Activité récente</h2>
         </div>
-      )}
-      {applications.length === 100 && (
-        <p className="auth-hint">Seules les 100 demandes les plus pertinentes sont affichées.</p>
-      )}
+        {recentActivity.length === 0 ? (
+          <p className="dashboard-empty">Aucune activité enregistrée pour le moment.</p>
+        ) : (
+          <ol className="activity-list">
+            {recentActivity.map((entry) => (
+              <li key={entry.id}>
+                <span className="activity-dot" aria-hidden="true" />
+                <span>
+                  <b>{entry.actor?.name ?? "Un visiteur"}</b> {describeAuditAction(entry.action)}
+                </span>
+                <time dateTime={entry.createdAt.toISOString()}>{formatDate(entry.createdAt)}</time>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
     </>
   );
 }
