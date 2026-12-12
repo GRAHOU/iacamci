@@ -151,6 +151,11 @@ export default function ConfidentialitePage() {
               d’Ivoire.
             </li>
             <li>
+              <b>Resend</b>, notre service d’envoi d’e-mails : lorsqu’une demande d’adhésion
+              ou d’entreprise est envoyée, ses informations sont transmises par e-mail à
+              l’équipe IA CAMP CI via ce service.
+            </li>
+            <li>
               <b>Unsplash</b>, qui fournit certaines photos du site : votre
               navigateur les charge directement depuis ses serveurs, ce qui lui transmet
               votre adresse IP.

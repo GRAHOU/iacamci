@@ -101,6 +101,19 @@ Le fichier `.gitignore` exclut `.env`, `.env.local`, les dépendances et les fic
 
 `DIRECT_URL` n’est pas requis par les fonctions du site en production; il est nécessaire aux migrations. Ne pas exécuter une migration destructrice automatiquement à chaque build Vercel.
 
+## E-mails (Resend)
+
+Le site peut prévenir l’équipe par e-mail à chaque nouvelle demande d’adhésion et à chaque nouvelle demande d’entreprise. Sans configuration, rien n’est envoyé et le site fonctionne normalement.
+
+1. Créer un compte gratuit sur [resend.com](https://resend.com) avec l’adresse qui doit recevoir les alertes (par exemple `iacamci07@gmail.com`).
+2. Dans **API Keys**, créer une clé avec la permission **Sending access**.
+3. Dans Vercel, **Settings → Environment Variables**, ajouter `RESEND_API_KEY` (Production et Preview), puis redéployer.
+4. Facultatif : `ADMIN_NOTIFICATION_EMAIL` pour un autre destinataire, `EMAIL_FROM` pour un autre expéditeur.
+
+Sans domaine vérifié dans Resend, l’expéditeur est `onboarding@resend.dev` et les e-mails ne peuvent partir que vers l’adresse du compte Resend. Pour écrire à d’autres adresses (confirmation d’inscription, mot de passe oublié), il faudra un nom de domaine vérifié dans Resend.
+
+L’envoi se fait après la réponse au visiteur et n’est pas réessayé en cas d’échec : chaque demande reste de toute façon visible dans le tableau de bord de l’administration.
+
 ## Services restant à configurer
 
 La connexion et l’inscription utilisent PostgreSQL via Prisma. Sur Vercel, ajouter `DATABASE_URL` dans les variables d’environnement pour activer ces formulaires. La confirmation par e-mail, la récupération du mot de passe, le stockage de fichiers et les paiements ne sont pas encore configurés. L’inscription immédiate ne demande donc pas de confirmation par e-mail.
