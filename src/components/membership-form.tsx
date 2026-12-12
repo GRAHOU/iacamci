@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import {
   submitMembershipApplication,
@@ -99,7 +100,11 @@ export default function MembershipForm({
         <input id="privacy" name="privacy" required type="checkbox" />
         <span>
           J’accepte qu’IA CAMP CI utilise ces informations pour examiner ma demande
-          d’adhésion et me recontacter à ce sujet.
+          d’adhésion et me recontacter à ce sujet, comme décrit dans la{" "}
+          <Link href="/confidentialite" target="_blank">
+            politique de confidentialité
+          </Link>
+          .
         </span>
       </label>
 
