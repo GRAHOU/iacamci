@@ -87,6 +87,14 @@ export default function ConfidentialitePage() {
               collecte ni numéro de carte bancaire ni code de paiement mobile.
             </li>
           </ul>
+          <h3>Quand vous manifestez votre intérêt (page Opportunités)</h3>
+          <ul>
+            <li>le nom de votre organisation, votre nom et votre adresse e-mail ;</li>
+            <li>votre numéro de téléphone, si vous l’indiquez ;</li>
+            <li>le type d’opportunité qui vous intéresse et votre message ;</li>
+            <li>la date à laquelle vous avez donné votre accord ;</li>
+            <li>le suivi de la demande par l’équipe : statut, date et auteur.</li>
+          </ul>
           <h3>Pendant votre navigation</h3>
           <ul>
             <li>un cookie de session lorsque vous êtes connecté (voir la section Cookies) ;</li>
@@ -108,6 +116,10 @@ export default function ConfidentialitePage() {
             <li>examiner votre demande d’adhésion et vous informer de la décision ;</li>
             <li>gérer votre adhésion et le suivi de votre cotisation ;</li>
             <li>
+              répondre aux organisations qui manifestent leur intérêt et organiser une
+              éventuelle collaboration ;
+            </li>
+            <li>
               garder une trace des décisions prises par l’équipe (journal d’audit), pour
               pouvoir les vérifier et éviter les erreurs ou les abus.
             </li>
@@ -122,7 +134,8 @@ export default function ConfidentialitePage() {
           <ul>
             <li>
               <b>L’équipe IA CAMP CI habilitée</b> : seuls les administrateurs peuvent
-              consulter les demandes d’adhésion et les décisions.
+              consulter les demandes d’adhésion, les demandes des organisations et les
+              décisions.
             </li>
             <li>
               <b>Nos prestataires techniques</b>, qui hébergent le site (Vercel) et sa
@@ -131,7 +144,7 @@ export default function ConfidentialitePage() {
               d’Ivoire.
             </li>
             <li>
-              <b>Unsplash</b>, qui fournit certaines photos de la page d’accueil : votre
+              <b>Unsplash</b>, qui fournit certaines photos du site : votre
               navigateur les charge directement depuis ses serveurs, ce qui lui transmet
               votre adresse IP.
             </li>
@@ -153,6 +166,10 @@ export default function ConfidentialitePage() {
             <li>
               <b>Adhésion et cotisations</b> : pendant toute la durée de l’adhésion, puis
               3 ans après sa fin.
+            </li>
+            <li>
+              <b>Demande envoyée depuis la page Opportunités</b> : 2 ans après le dernier
+              échange, sauf si une collaboration est engagée.
             </li>
             <li><b>Journal d’audit</b> : 3 ans.</li>
           </ul>

@@ -17,7 +17,7 @@ export default function SiteFooter() {
             <h2>Explorer</h2>
             <Link href="/formations">Formations</Link>
             <Link href="/#innovation">Innovation & projets</Link>
-            <Link href="/#opportunites">Carrières & entreprises</Link>
+            <Link href="/opportunites">Carrières & entreprises</Link>
             <Link href="/#communaute">Communauté</Link>
           </div>
           <div>
