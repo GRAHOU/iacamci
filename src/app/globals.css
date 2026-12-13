@@ -601,6 +601,25 @@ a.stat-card:hover .hub-arrow { transform: translate(3px, -3px) rotate(-45deg); }
 .opportunity-closed { border-color: rgb(47 211 106 / 35%); color: #8ff0b2; background: rgb(47 211 106 / 10%); }
 .status-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
+/* Administration : membres et catégories */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.admin-tabs a { flex: none; white-space: nowrap; }
+@media (max-width: 760px) {
+  .admin-tabs { flex-wrap: wrap; border-radius: var(--radius); }
+  .admin-tabs a { padding: 8px 14px; }
+}
+.admin-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-bottom: 20px; }
+.admin-toolbar .access-next { flex: 1 1 320px; max-width: 640px; }
+.admin-notice { margin-bottom: 20px; }
+.table-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.admin-search { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+.admin-search input { flex: 1 1 260px; max-width: 420px; min-height: 40px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text); background: var(--bg-raised); font: inherit; font-size: 14px; transition: border-color .2s, box-shadow .2s; }
+.admin-search input:hover { border-color: #3b5d8f; }
+.admin-search input:focus-visible { border-color: var(--cyan); outline: none; box-shadow: 0 0 0 4px rgb(69 220 242 / 15%); }
+.membership-active { border-color: rgb(47 211 106 / 35%); color: #8ff0b2; background: rgb(47 211 106 / 10%); }
+.membership-pending_payment { border-color: rgb(255 198 26 / 35%); color: #ffe08a; background: rgb(255 198 26 / 10%); }
+.membership-suspended { border-color: rgb(255 122 110 / 35%); color: #ffaea6; background: rgb(255 122 110 / 10%); }
+
 /* Page légale */
 .legal-updated { margin: 0 0 24px; color: var(--text-faint); font-size: 14px; }
 .legal-lead { margin: 0 0 26px; color: var(--text-soft); font-size: 17px; line-height: 1.75; }

@@ -127,6 +127,9 @@ async function SessionContent({ searchParams }: EspacePageProps) {
       </section>
 
       <div className="space-actions">
+        <Link className="button button-ghost access-home" href="/espace/compte">
+          Mon compte
+        </Link>
         {userIsAdmin && (
           <Link className="button button-ghost access-home" href="/admin">
             Administration

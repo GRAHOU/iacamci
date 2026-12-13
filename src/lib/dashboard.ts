@@ -1,6 +1,7 @@
 import "server-only";
 
 import { getPrismaClient } from "@/lib/db";
+import { membershipStatusWhere } from "@/lib/members";
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -22,7 +23,7 @@ export async function getDashboardData() {
   ] = await Promise.all([
     prisma.user.count(),
     prisma.user.count({ where: { createdAt: { gte: weekAgo } } }),
-    prisma.membership.count({ where: { status: "ACTIVE" } }),
+    prisma.membership.count({ where: membershipStatusWhere("ACTIVE") }),
     prisma.membership.count({ where: { status: "PENDING_PAYMENT" } }),
     prisma.membershipApplication.count({
       where: { status: { in: ["SUBMITTED", "UNDER_REVIEW"] } },
@@ -82,6 +83,12 @@ const auditActionLabels: Record<string, string> = {
   "opportunity_request.new": "a remis une demande d’entreprise à « Nouvelle »",
   "opportunity_request.contacted": "a marqué une demande d’entreprise « Contactée »",
   "opportunity_request.closed": "a clôturé une demande d’entreprise",
+  "membership_category.created": "a créé une catégorie d’adhésion",
+  "membership_category.updated": "a modifié une catégorie d’adhésion",
+  "membership_category.activated": "a ouvert une catégorie d’adhésion",
+  "membership_category.deactivated": "a fermé une catégorie d’adhésion",
+  "user.profile_updated": "a mis à jour ses informations",
+  "user.password_changed": "a changé son mot de passe",
 };
 
 export function describeAuditAction(action: string) {
