@@ -1,6 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { after } from "next/server";
+import { sendVerificationLink } from "@/lib/account-emails";
 import { createSession, deleteSession } from "@/lib/auth";
 import { getPrismaClient } from "@/lib/db";
 import {
@@ -156,12 +158,12 @@ export async function register(
     };
   }
 
-  let user: { id: string };
+  let user: { id: string; name: string; email: string };
   try {
     const passwordHash = await hashPassword(password);
     user = await getPrismaClient().user.create({
       data: { name, email, passwordHash },
-      select: { id: true },
+      select: { id: true, name: true, email: true },
     });
   } catch (error) {
     if (isUniqueConstraintError(error)) {
@@ -176,6 +178,16 @@ export async function register(
   } catch (error) {
     return reportAuthError("registration session", error);
   }
+
+  // E-mail de confirmation envoyé après la réponse, pour ne pas ralentir l’inscription.
+  after(async () => {
+    try {
+      await sendVerificationLink(user);
+    } catch (error) {
+      const errorType = error instanceof Error ? error.name : "Unknown error";
+      console.error(`Registration verification email failed (${errorType})`);
+    }
+  });
 
   redirect("/espace");
 }

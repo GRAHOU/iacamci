@@ -70,6 +70,7 @@ export const getCurrentUser = cache(async () => {
           id: true,
           name: true,
           email: true,
+          emailVerified: true,
           isActive: true,
         },
       },
@@ -84,5 +85,6 @@ export const getCurrentUser = cache(async () => {
     id: session.user.id,
     name: session.user.name,
     email: session.user.email,
+    emailVerified: session.user.emailVerified,
   };
 });

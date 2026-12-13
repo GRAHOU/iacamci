@@ -209,7 +209,14 @@ export async function getApplicationForAdmin(id: string) {
       privacyAcceptedAt: true,
       reviewedBy: { select: { name: true } },
       user: {
-        select: { name: true, email: true, phone: true, category: true, createdAt: true },
+        select: {
+          name: true,
+          email: true,
+          emailVerified: true,
+          phone: true,
+          category: true,
+          createdAt: true,
+        },
       },
       category: { select: { name: true, feeXof: true, durationMonths: true } },
       membership: {

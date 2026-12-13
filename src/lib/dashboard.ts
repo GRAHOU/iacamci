@@ -89,6 +89,8 @@ const auditActionLabels: Record<string, string> = {
   "membership_category.deactivated": "a fermé une catégorie d’adhésion",
   "user.profile_updated": "a mis à jour ses informations",
   "user.password_changed": "a changé son mot de passe",
+  "user.password_reset": "a réinitialisé son mot de passe",
+  "user.email_verified": "a confirmé son adresse e-mail",
 };
 
 export function describeAuditAction(action: string) {

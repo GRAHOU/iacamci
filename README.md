@@ -30,6 +30,7 @@ npm run build
 - Migration SQL initiale appliquée à Supabase.
 - Demande d’adhésion depuis l’espace membre (`/espace/adhesion`) avec suivi du statut.
 - Administration (`/admin`) : tableau de bord avec les chiffres clés ; demandes d’adhésion (`/admin/adhesions`) : filtrage par statut, mise en examen, mise en attente, acceptation ou refus avec message au candidat, journal d’audit ; membres (`/admin/membres`) : liste filtrable par statut d’adhésion et recherche par nom, e-mail ou téléphone ; catégories (`/admin/categories`) : création, modification, ouverture et fermeture des catégories d’adhésion.
+- Mot de passe oublié (`/mot-de-passe-oublie`) : lien de réinitialisation envoyé par e-mail, valable une heure et à usage unique ; confirmation de l’adresse e-mail à l’inscription (lien valable 48 heures, bandeau et bouton « Renvoyer » dans l’espace membre, statut visible par l’administration). En développement sans `RESEND_API_KEY`, ces liens s’affichent dans le terminal du serveur au lieu d’être envoyés.
 - Mon compte (`/espace/compte`) : modification du nom et du téléphone, changement du mot de passe (les autres appareils sont déconnectés).
 - Workflow GitHub Actions ajouté pour vérifier lint, types et build.
 - Aucun compte, paiement ou contenu fictif n’est enregistré ou présenté comme opérationnel.
@@ -111,13 +112,18 @@ Le site peut prévenir l’équipe par e-mail à chaque nouvelle demande d’adh
 3. Dans Vercel, **Settings → Environment Variables**, ajouter `RESEND_API_KEY` (Production et Preview), puis redéployer.
 4. Facultatif : `ADMIN_NOTIFICATION_EMAIL` pour un autre destinataire, `EMAIL_FROM` pour un autre expéditeur.
 
-Sans domaine vérifié dans Resend, l’expéditeur est `onboarding@resend.dev` et les e-mails ne peuvent partir que vers l’adresse du compte Resend. Pour écrire à d’autres adresses (confirmation d’inscription, mot de passe oublié), il faudra un nom de domaine vérifié dans Resend.
+Sans domaine vérifié dans Resend, l’expéditeur est `onboarding@resend.dev` et les e-mails ne peuvent partir que vers l’adresse du compte Resend. Les e-mails aux membres (confirmation d’adresse, mot de passe oublié) ont besoin d’un nom de domaine vérifié :
+
+1. Dans Resend, **Domains → Add Domain**, ajouter le domaine du site (par exemple `iacamci.ci`) et créer chez l’hébergeur du domaine les enregistrements DNS indiqués, puis attendre la vérification.
+2. Dans Vercel, ajouter `EMAIL_FROM` avec une adresse de ce domaine, par exemple `IA CAMP CI <noreply@iacamci.ci>`, puis redéployer. Si le site a son propre nom de domaine, ajouter aussi `SITE_URL` (par exemple `https://iacamci.ci`) : les liens des e-mails l’utilisent, sinon ils pointent vers l’adresse Vercel.
+
+Tant que ce n’est pas fait, l’inscription et le formulaire « Mot de passe oublié » fonctionnent, mais les e-mails n’arrivent pas aux membres (l’échec est journalisé).
 
 L’envoi se fait après la réponse au visiteur et n’est pas réessayé en cas d’échec : chaque demande reste de toute façon visible dans le tableau de bord de l’administration.
 
 ## Services restant à configurer
 
-La connexion et l’inscription utilisent PostgreSQL via Prisma. Sur Vercel, ajouter `DATABASE_URL` dans les variables d’environnement pour activer ces formulaires. La confirmation par e-mail, la récupération du mot de passe, le stockage de fichiers et les paiements ne sont pas encore configurés. L’inscription immédiate ne demande donc pas de confirmation par e-mail.
+La connexion et l’inscription utilisent PostgreSQL via Prisma. Sur Vercel, ajouter `DATABASE_URL` dans les variables d’environnement pour activer ces formulaires. Le stockage de fichiers et les paiements ne sont pas encore configurés. La confirmation de l’adresse e-mail ne bloque pas l’accès au compte : un membre non confirmé peut se connecter et demander une adhésion, et l’administration voit si son adresse est confirmée.
 
 ## Vérifications
 

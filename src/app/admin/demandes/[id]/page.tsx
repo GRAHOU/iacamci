@@ -90,7 +90,16 @@ async function ApplicationDetail({ params, searchParams }: Props) {
       )}
 
       <dl className="detail-list">
-        <div><dt>E-mail</dt><dd><a href={`mailto:${application.user.email}`}>{application.user.email}</a></dd></div>
+        <div>
+          <dt>E-mail</dt>
+          <dd>
+            <a href={`mailto:${application.user.email}`}>{application.user.email}</a>
+            <br />
+            {application.user.emailVerified
+              ? `Confirmée le ${formatDate(application.user.emailVerified)}`
+              : "Pas encore confirmée"}
+          </dd>
+        </div>
         {application.user.phone && <div><dt>Téléphone</dt><dd>{application.user.phone}</dd></div>}
         <div><dt>Profil</dt><dd>{accountCategoryLabels[application.user.category] ?? application.user.category}</dd></div>
         <div><dt>Compte créé le</dt><dd>{formatDate(application.user.createdAt)}</dd></div>
