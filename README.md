@@ -29,7 +29,8 @@ npm run build
 - Connexion et création de compte par e-mail/mot de passe, avec mots de passe hachés et sessions sécurisées en base.
 - Migration SQL initiale appliquée à Supabase.
 - Demande d’adhésion depuis l’espace membre (`/espace/adhesion`) avec suivi du statut.
-- Administration (`/admin`) : tableau de bord avec les chiffres clés ; demandes d’adhésion (`/admin/adhesions`) : filtrage par statut, mise en examen, mise en attente, acceptation ou refus avec message au candidat, journal d’audit.
+- Administration (`/admin`) : tableau de bord avec les chiffres clés ; demandes d’adhésion (`/admin/adhesions`) : filtrage par statut, mise en examen, mise en attente, acceptation ou refus avec message au candidat, journal d’audit ; membres (`/admin/membres`) : liste filtrable par statut d’adhésion et recherche par nom, e-mail ou téléphone ; catégories (`/admin/categories`) : création, modification, ouverture et fermeture des catégories d’adhésion.
+- Mon compte (`/espace/compte`) : modification du nom et du téléphone, changement du mot de passe (les autres appareils sont déconnectés).
 - Workflow GitHub Actions ajouté pour vérifier lint, types et build.
 - Aucun compte, paiement ou contenu fictif n’est enregistré ou présenté comme opérationnel.
 
@@ -47,7 +48,7 @@ La démo contient un compte administrateur, un compte membre, trois catégories 
 
 ## Adhésions et administration
 
-Les adhésions restent fermées tant qu’aucune catégorie active n’existe. Pour les ouvrir, lancer `npm run db:studio`, ouvrir la table `MembershipCategory` et ajouter une catégorie (nom, slug, tarif `feeXof` en XOF, durée en mois). Une catégorie à 0 XOF crée une adhésion active dès l’acceptation; sinon l’adhésion attend le paiement, qui n’est pas encore géré sur le site.
+Les adhésions restent fermées tant qu’aucune catégorie active n’existe. Pour les ouvrir, aller dans **Administration → Catégories** (`/admin/categories`) et créer une catégorie (nom, tarif en XOF, durée en mois). Changer le tarif ou la durée d’une catégorie ne modifie pas les adhésions déjà acceptées. Une catégorie à 0 XOF crée une adhésion active dès l’acceptation; sinon l’adhésion attend le paiement, qui n’est pas encore géré sur le site.
 
 Pour donner l’accès à `/admin`, créer d’abord le compte sur le site, puis lancer depuis ce dossier :
 

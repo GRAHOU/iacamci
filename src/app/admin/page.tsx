@@ -57,7 +57,7 @@ async function Dashboard() {
       label: "Membres actifs",
       value: stats.activeMembers,
       hint: `${stats.pendingPayments} en attente de cotisation`,
-      href: "/admin/adhesions?statut=ACCEPTED",
+      href: "/admin/membres?statut=ACTIVE",
       urgent: false,
     },
     {
