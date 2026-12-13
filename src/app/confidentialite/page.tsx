@@ -67,7 +67,13 @@ export default function ConfidentialitePage() {
               votre mot de passe, enregistré uniquement sous une forme chiffrée
               irréversible : personne, pas même l’équipe, ne peut le lire ;
             </li>
-            <li>la date de création du compte.</li>
+            <li>la date de création du compte et, une fois confirmée, la date de confirmation de votre adresse e-mail ;</li>
+            <li>
+              lorsque vous demandez un e-mail de confirmation ou de réinitialisation du mot
+              de passe : une empreinte chiffrée du lien envoyé et sa date d’expiration (une
+              heure pour un mot de passe, 48 heures pour une confirmation). Elle est
+              supprimée dès que le lien sert ou expire.
+            </li>
           </ul>
           <h3>Quand vous demandez une adhésion</h3>
           <ul>
@@ -153,7 +159,9 @@ export default function ConfidentialitePage() {
             <li>
               <b>Resend</b>, notre service d’envoi d’e-mails : lorsqu’une demande d’adhésion
               ou d’entreprise est envoyée, ses informations sont transmises par e-mail à
-              l’équipe IA CAMP CI via ce service.
+              l’équipe IA CAMP CI via ce service. Il reçoit aussi votre nom et votre adresse
+              e-mail pour vous envoyer les e-mails liés à votre compte (confirmation
+              d’adresse, réinitialisation du mot de passe).
             </li>
             <li>
               <b>Unsplash</b>, qui fournit certaines photos du site : votre

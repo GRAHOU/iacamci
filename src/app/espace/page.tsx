@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { logout } from "@/app/actions/auth";
 import AppShell from "@/components/app-shell";
+import { VerifyEmailNotice } from "@/components/email-verification-forms";
 import { isAdmin } from "@/lib/admin";
 import { getCurrentUser } from "@/lib/auth";
 import {
@@ -47,12 +48,18 @@ async function SessionContent({ searchParams }: EspacePageProps) {
     redirect("/connexion");
   }
 
-  const [{ demande }, applications, userIsAdmin] = await Promise.all([
+  const [{ demande, motdepasse, email }, applications, userIsAdmin] = await Promise.all([
     searchParams,
     getUserApplications(user.id),
     isAdmin(user.id),
   ]);
   const justSubmitted = demande === "envoyee";
+  const notice =
+    motdepasse === "reinitialise"
+      ? "Votre mot de passe a été réinitialisé. Vos autres appareils ont été déconnectés."
+      : email === "confirme"
+        ? "Votre adresse e-mail est confirmée. Merci !"
+        : null;
   const [latest, ...previous] = applications;
   const canApply =
     !latest ||
@@ -66,6 +73,14 @@ async function SessionContent({ searchParams }: EspacePageProps) {
       <p className="access-description">
         Vous êtes connecté avec l’adresse {user.email}.
       </p>
+
+      {notice && (
+        <p className="auth-success" role="status">
+          {notice}
+        </p>
+      )}
+
+      {!user.emailVerified && <VerifyEmailNotice email={user.email} />}
 
       {justSubmitted && (
         <p className="auth-success" role="status">

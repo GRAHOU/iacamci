@@ -619,6 +619,14 @@ a.stat-card:hover .hub-arrow { transform: translate(3px, -3px) rotate(-45deg); }
 .membership-active { border-color: rgb(47 211 106 / 35%); color: #8ff0b2; background: rgb(47 211 106 / 10%); }
 .membership-pending_payment { border-color: rgb(255 198 26 / 35%); color: #ffe08a; background: rgb(255 198 26 / 10%); }
 .membership-suspended { border-color: rgb(255 122 110 / 35%); color: #ffaea6; background: rgb(255 122 110 / 10%); }
+/* Mot de passe oublié et confirmation d’adresse */
+.auth-forgot { justify-self: end; color: var(--cyan); font-weight: 600; }
+.auth-forgot:hover { color: #8eeeff; }
+.verify-notice { margin-bottom: 22px; }
+.verify-notice > div { display: grid; gap: 8px; }
+.verify-notice .verify-feedback { color: var(--text-soft); font-weight: 400; }
+.verify-resend { padding: 0; border: 0; background: none; font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.verify-resend:disabled { cursor: wait; opacity: .7; }
 
 /* Page légale */
 .legal-updated { margin: 0 0 24px; color: var(--text-faint); font-size: 14px; }

@@ -194,3 +194,94 @@ export async function notifyNewOpportunityRequest(details: {
     reportEmailError("opportunity alert", error);
   }
 }
+
+// ---------------------------------------------------------------------------
+// E-mails envoyés aux membres (confirmation d’adresse, mot de passe oublié).
+// Pour écrire à n’importe quelle adresse, Resend exige un nom de domaine vérifié
+// (EMAIL_FROM). En développement sans clé, le lien est affiché dans la console du
+// serveur pour pouvoir tester ; en production il n’est jamais journalisé.
+
+function renderAccountEmail(title: string, paragraphs: string[], link: { label: string; url: string }, footer: string) {
+  const text = [title, "", ...paragraphs.flatMap((paragraph) => [paragraph, ""]), `${link.label} : ${link.url}`, "", footer, "", "— IA CAMP CI"].join("\n");
+
+  const paragraphsHtml = paragraphs
+    .map((paragraph) => `<p style="margin:0 0 14px;color:#334155;font-size:15px;line-height:1.6">${escapeHtml(paragraph)}</p>`)
+    .join("");
+
+  const html = `<!doctype html>
+<html lang="fr"><body style="margin:0;padding:24px;background:#f1f5f9;font-family:Segoe UI,Arial,sans-serif">
+  <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0">
+    <div style="height:4px;background:linear-gradient(90deg,#2f7bff,#f7891f,#ffc61a,#2fd36a,#a35cff)"></div>
+    <div style="padding:24px">
+      <p style="margin:0 0 4px;color:#0891b2;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase">IA CAMP CI</p>
+      <h1 style="margin:0 0 14px;color:#0f172a;font-size:20px">${escapeHtml(title)}</h1>
+      ${paragraphsHtml}
+      <p style="margin:22px 0"><a href="${escapeHtml(link.url)}" style="display:inline-block;padding:12px 20px;border-radius:999px;background:#f7891f;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none">${escapeHtml(link.label)}</a></p>
+      <p style="margin:0 0 8px;color:#64748b;font-size:13px;line-height:1.6">Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :<br><span style="color:#0f172a;word-break:break-all">${escapeHtml(link.url)}</span></p>
+      <p style="margin:16px 0 0;color:#64748b;font-size:13px;line-height:1.6">${escapeHtml(footer)}</p>
+    </div>
+  </div>
+</body></html>`;
+
+  return { text, html };
+}
+
+/**
+ * Envoie un e-mail à un membre. Renvoie false si l’envoi n’est pas possible
+ * (aucune clé configurée en production) ou a échoué.
+ */
+async function sendAccountEmail(kind: string, message: EmailMessage, link: string) {
+  if (!isEmailConfigured()) {
+    if (process.env.NODE_ENV !== "production") {
+      console.info(`[e-mail de développement] ${message.subject} → ${message.to}\n${link}`);
+      return true;
+    }
+    return false;
+  }
+
+  try {
+    await sendEmail(message);
+    return true;
+  } catch (error) {
+    reportEmailError(kind, error);
+    return false;
+  }
+}
+
+export async function sendPasswordResetEmail(details: { to: string; name: string; url: string; hours: number }) {
+  const { text, html } = renderAccountEmail(
+    "Réinitialiser votre mot de passe",
+    [
+      `Bonjour ${details.name},`,
+      "Vous avez demandé à réinitialiser le mot de passe de votre compte IA CAMP CI. Cliquez sur le bouton ci-dessous pour en choisir un nouveau.",
+      `Ce lien est valable ${details.hours} heure${details.hours > 1 ? "s" : ""} et ne fonctionne qu’une fois.`,
+    ],
+    { label: "Choisir un nouveau mot de passe", url: details.url },
+    "Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail : votre mot de passe actuel reste valable.",
+  );
+
+  return sendAccountEmail(
+    "password reset",
+    { to: details.to, subject: "Réinitialiser votre mot de passe IA CAMP CI", text, html },
+    details.url,
+  );
+}
+
+export async function sendEmailVerificationEmail(details: { to: string; name: string; url: string; hours: number }) {
+  const { text, html } = renderAccountEmail(
+    "Confirmez votre adresse e-mail",
+    [
+      `Bonjour ${details.name},`,
+      "Bienvenue sur IA CAMP CI. Confirmez votre adresse e-mail pour que l’équipe puisse vous écrire au sujet de votre compte et de votre adhésion.",
+      `Ce lien est valable ${details.hours} heures.`,
+    ],
+    { label: "Confirmer mon adresse e-mail", url: details.url },
+    "Si vous n’avez pas créé de compte sur IA CAMP CI, ignorez cet e-mail.",
+  );
+
+  return sendAccountEmail(
+    "email verification",
+    { to: details.to, subject: "Confirmez votre adresse e-mail IA CAMP CI", text, html },
+    details.url,
+  );
+}

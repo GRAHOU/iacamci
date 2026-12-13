@@ -76,8 +76,12 @@ export default function AuthForm({
                 required
                 type="password"
               />
-              {isRegistration && (
+              {isRegistration ? (
                 <span className="auth-hint">6 caractères minimum.</span>
+              ) : (
+                <Link className="auth-hint auth-forgot" href="/mot-de-passe-oublie">
+                  Mot de passe oublié ?
+                </Link>
               )}
             </label>
             {state.error && (
@@ -102,7 +106,7 @@ export default function AuthForm({
           {isRegistration && (
             <p className="auth-hint">
               L’inscription crée un compte d’accès et ne vaut pas adhésion officielle.
-              La confirmation par courriel n’est pas encore activée. Voir notre{" "}
+              Un e-mail vous sera envoyé pour confirmer votre adresse. Voir notre{" "}
               <Link href="/confidentialite">politique de confidentialité</Link>.
             </p>
           )}
