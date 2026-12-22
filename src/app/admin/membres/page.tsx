@@ -86,20 +86,31 @@ async function MemberList({
         )}
       </form>
 
-      <nav className="admin-filters" aria-label="Filtrer par statut d’adhésion">
-        <Link aria-current={status ? undefined : "page"} href={filterHref(undefined, search)}>
-          Tous <span>{total}</span>
-        </Link>
-        {MEMBER_FILTERS.map((key) => (
-          <Link
-            aria-current={status === key ? "page" : undefined}
-            href={filterHref(key, search)}
-            key={key}
-          >
-            {membershipStatusLabels[key]} <span>{counts[key]}</span>
+      <div className="admin-filter-row">
+        <nav className="admin-filters" aria-label="Filtrer par statut d’adhésion">
+          <Link aria-current={status ? undefined : "page"} href={filterHref(undefined, search)}>
+            Tous <span>{total}</span>
           </Link>
-        ))}
-      </nav>
+          {MEMBER_FILTERS.map((key) => (
+            <Link
+              aria-current={status === key ? "page" : undefined}
+              href={filterHref(key, search)}
+              key={key}
+            >
+              {membershipStatusLabels[key]} <span>{counts[key]}</span>
+            </Link>
+          ))}
+        </nav>
+        {members.length > 0 && (
+          <a
+            className="button button-ghost button-small"
+            download
+            href={filterHref(status, search).replace("/admin/membres", "/admin/export/membres")}
+          >
+            Exporter en CSV
+          </a>
+        )}
+      </div>
 
       {members.length === 0 ? (
         <p className="access-next">

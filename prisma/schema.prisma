@@ -78,6 +78,23 @@ enum OpportunityRequestStatus {
   CLOSED
 }
 
+enum TrainingSessionStatus {
+  DRAFT
+  PUBLISHED
+  CANCELED
+}
+
+enum ContactMessageStatus {
+  NEW
+  ANSWERED
+  ARCHIVED
+}
+
+enum NewsPostStatus {
+  DRAFT
+  PUBLISHED
+}
+
 model User {
   id            String          @id @default(cuid())
   name          String
@@ -91,17 +108,20 @@ model User {
   createdAt     DateTime        @default(now())
   updatedAt     DateTime        @updatedAt
 
-  accounts             Account[]
-  sessions             Session[]
-  roles                UserRole[]
-  grantedRoles         UserRole[]              @relation("RoleGrantedBy")
-  applications         MembershipApplication[]
-  reviewedApplications MembershipApplication[] @relation("ApplicationReviewer")
-  memberships          Membership[]
-  payments             Payment[]
-  verifiedPayments     Payment[]               @relation("PaymentVerifier")
-  auditEntries         AuditLog[]              @relation("AuditActor")
-  handledOpportunities OpportunityRequest[]    @relation("OpportunityHandler")
+  accounts              Account[]
+  sessions              Session[]
+  roles                 UserRole[]
+  grantedRoles          UserRole[]              @relation("RoleGrantedBy")
+  applications          MembershipApplication[]
+  reviewedApplications  MembershipApplication[] @relation("ApplicationReviewer")
+  memberships           Membership[]
+  payments              Payment[]
+  verifiedPayments      Payment[]               @relation("PaymentVerifier")
+  auditEntries          AuditLog[]              @relation("AuditActor")
+  handledOpportunities  OpportunityRequest[]    @relation("OpportunityHandler")
+  trainingRegistrations TrainingRegistration[]
+  handledContacts       ContactMessage[]        @relation("ContactHandler")
+  newsPosts             NewsPost[]              @relation("NewsAuthor")
 
   @@index([category])
   @@index([isActive])
@@ -283,6 +303,79 @@ model OpportunityRequest {
 
   @@index([status, createdAt])
   @@index([email, createdAt])
+}
+
+// Sessions de formation publiées sur /formations ; les membres s'y inscrivent
+// depuis leur espace. Les dates sont saisies à l'heure d'Abidjan (UTC+0).
+model TrainingSession {
+  id          String                @id @default(cuid())
+  title       String
+  track       String
+  description String                @db.Text
+  location    String
+  startsAt    DateTime
+  endsAt      DateTime
+  capacity    Int?
+  status      TrainingSessionStatus @default(DRAFT)
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+
+  registrations TrainingRegistration[]
+
+  @@index([status, startsAt])
+}
+
+model TrainingRegistration {
+  id        String   @id @default(cuid())
+  sessionId String
+  userId    String
+  createdAt DateTime @default(now())
+
+  session TrainingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, userId])
+  @@index([userId])
+}
+
+// Messages envoyés depuis la page publique /contact.
+model ContactMessage {
+  id                String               @id @default(cuid())
+  name              String
+  email             String
+  subject           String
+  message           String               @db.Text
+  privacyAcceptedAt DateTime
+  status            ContactMessageStatus @default(NEW)
+  handledAt         DateTime?
+  handledById       String?
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+
+  handledBy User? @relation("ContactHandler", fields: [handledById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([email, createdAt])
+}
+
+// Articles publiés sur /actualites. Le texte est du texte brut : les lignes
+// vides séparent les paragraphes. La photo est une clé de src/lib/photos.ts.
+model NewsPost {
+  id          String         @id @default(cuid())
+  title       String
+  slug        String         @unique
+  excerpt     String
+  body        String         @db.Text
+  photo       String?
+  status      NewsPostStatus @default(DRAFT)
+  publishedAt DateTime?
+  authorId    String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  author User? @relation("NewsAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([status, publishedAt])
 }
 
 // Tentatives de connexion échouées, pour limiter les essais de mots de passe.

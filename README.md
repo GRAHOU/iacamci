@@ -32,6 +32,10 @@ npm run build
 - Administration (`/admin`) : tableau de bord avec les chiffres clés ; demandes d’adhésion (`/admin/adhesions`) : filtrage par statut, mise en examen, mise en attente, acceptation ou refus avec message au candidat, journal d’audit ; membres (`/admin/membres`) : liste filtrable par statut d’adhésion et recherche par nom, e-mail ou téléphone ; catégories (`/admin/categories`) : création, modification, ouverture et fermeture des catégories d’adhésion.
 - Mot de passe oublié (`/mot-de-passe-oublie`) : lien de réinitialisation envoyé par e-mail, valable une heure et à usage unique ; confirmation de l’adresse e-mail à l’inscription (lien valable 48 heures, bandeau et bouton « Renvoyer » dans l’espace membre, statut visible par l’administration). En développement sans `RESEND_API_KEY`, ces liens s’affichent dans le terminal du serveur au lieu d’être envoyés.
 - Mon compte (`/espace/compte`) : modification du nom et du téléphone, changement du mot de passe (les autres appareils sont déconnectés).
+- Sessions de formation : l’administration (`/admin/formations`) crée les sessions (parcours, dates, lieu, nombre de places, brouillon / publiée / annulée) et voit la liste des inscrits ; les sessions publiées s’affichent sur `/formations` et sur l’accueil ; les membres connectés s’inscrivent ou se désinscrivent depuis `/espace/formations` tant que la session n’a pas commencé.
+- Actualités : l’administration (`/admin/actualites`) écrit des articles (texte brut, photo choisie parmi celles du site, brouillon ou publié) ; ils s’affichent sur `/actualites`, `/actualites/<adresse>` et, pour les trois derniers, sur l’accueil.
+- Contact (`/contact`) : formulaire protégé contre les robots (champ piège, 3 messages par adresse et par 24 h) ; les messages arrivent dans `/admin/messages` et par e-mail à l’équipe si Resend est configuré.
+- Export CSV (pour Excel, séparateur « ; ») des membres, des demandes d’adhésion et des inscrits d’une session, avec les filtres affichés ; chaque export est inscrit au journal d’audit.
 - Workflow GitHub Actions ajouté pour vérifier lint, types et build.
 - Aucun compte, paiement ou contenu fictif n’est enregistré ou présenté comme opérationnel.
 
@@ -45,7 +49,7 @@ npm run demo         # lance le site sur http://localhost:3000 avec cette base
 npm run demo:stop    # arrête la base de démo
 ```
 
-La démo contient un compte administrateur, un compte membre, trois catégories d’exemple et cinq demandes fictives (une par statut). Les identifiants des comptes de démo sont en haut de `scripts/demo.mjs`. Relancer `npm run demo:setup` remet la démo à zéro. Le script refuse toute base qui n’est pas locale.
+La démo contient un compte administrateur, un compte membre, trois catégories d’exemple, cinq demandes fictives (une par statut), trois sessions de formation (dont une en brouillon), trois actualités (dont une en brouillon) et deux messages de contact. Les identifiants des comptes de démo sont en haut de `scripts/demo.mjs`. Relancer `npm run demo:setup` remet la démo à zéro. Le script refuse toute base qui n’est pas locale.
 
 ## Adhésions et administration
 
@@ -58,6 +62,10 @@ npm run admin:grant -- adresse@exemple.com
 ```
 
 Un administrateur ne peut pas examiner sa propre demande d’adhésion.
+
+Les pages publiques (Formations, Actualités, accueil) gardent en cache les sessions et les articles une heure au plus ; chaque modification faite dans l’administration, et chaque inscription, les met à jour immédiatement. Les dates des sessions sont saisies à l’heure de Côte d’Ivoire (UTC).
+
+**Mise à jour de la base de données requise** : cette version ajoute la migration `20261222120000_sessions_contact_news` (tables des sessions, inscriptions, messages de contact et actualités). L’appliquer à Supabase avec `npm run db:deploy` avant ou juste après le déploiement. Tant qu’elle n’est pas appliquée, les pages publiques restent en ligne (sans sessions ni actualités) mais l’administration de ces sections et le formulaire de contact affichent une erreur.
 
 ## Où trouver les fichiers de base de données ?
 

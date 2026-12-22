@@ -1,10 +1,12 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import RevealObserver from "@/components/reveal-observer";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { SessionCountCaption, UpcomingSessions } from "@/components/upcoming-sessions";
 import { photos } from "@/lib/photos";
 import { pageMetadata } from "@/lib/seo";
 import { CONTACT_EMAIL } from "@/lib/site-info";
@@ -159,7 +161,9 @@ export default function FormationsPage() {
               />
               <figcaption>
                 <span className="pulse-dot" aria-hidden="true" />
-                Sessions bientôt annoncées
+                <Suspense fallback="Sessions de formation">
+                  <SessionCountCaption />
+                </Suspense>
               </figcaption>
             </figure>
           </div>
@@ -171,6 +175,24 @@ export default function FormationsPage() {
               </a>
             ))}
           </nav>
+        </section>
+
+        <section className="sessions-section" id="sessions" aria-labelledby="sessions-title">
+          <div className="section-wrap">
+            <div className="section-heading" data-reveal="up">
+              <div>
+                <p className="eyebrow">Calendrier</p>
+                <h2 id="sessions-title">Prochaines sessions.</h2>
+              </div>
+              <p>
+                Ateliers et formations en présentiel ou en ligne. L’inscription se fait depuis votre
+                espace membre, en un clic.
+              </p>
+            </div>
+            <Suspense fallback={<p className="session-loading">Chargement des sessions…</p>}>
+              <UpcomingSessions />
+            </Suspense>
+          </div>
         </section>
 
         <section className="tracks-section" id="parcours" aria-labelledby="tracks-title">

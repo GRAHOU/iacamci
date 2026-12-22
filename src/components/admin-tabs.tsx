@@ -1,6 +1,14 @@
 import Link from "next/link";
 
-type AdminSection = "tableau" | "adhesions" | "membres" | "categories" | "opportunites";
+type AdminSection =
+  | "tableau"
+  | "adhesions"
+  | "membres"
+  | "categories"
+  | "formations"
+  | "actualites"
+  | "messages"
+  | "opportunites";
 
 type AdminTabsProps = {
   current: AdminSection;
@@ -11,6 +19,9 @@ const tabs: { key: AdminSection; href: string; label: string }[] = [
   { key: "adhesions", href: "/admin/adhesions", label: "Adhésions" },
   { key: "membres", href: "/admin/membres", label: "Membres" },
   { key: "categories", href: "/admin/categories", label: "Catégories" },
+  { key: "formations", href: "/admin/formations", label: "Sessions" },
+  { key: "actualites", href: "/admin/actualites", label: "Actualités" },
+  { key: "messages", href: "/admin/messages", label: "Messages" },
   { key: "opportunites", href: "/admin/opportunites", label: "Opportunités" },
 ];
 

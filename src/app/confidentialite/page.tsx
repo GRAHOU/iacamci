@@ -103,6 +103,17 @@ export default function ConfidentialitePage() {
             <li>la date à laquelle vous avez donné votre accord ;</li>
             <li>le suivi de la demande par l’équipe : statut, date et auteur.</li>
           </ul>
+          <h3>Quand vous nous écrivez (page Contact)</h3>
+          <ul>
+            <li>votre nom et votre adresse e-mail ;</li>
+            <li>le sujet et le texte de votre message ;</li>
+            <li>la date à laquelle vous avez donné votre accord ;</li>
+            <li>le suivi du message par l’équipe : statut, date et auteur.</li>
+          </ul>
+          <h3>Quand vous vous inscrivez à une session de formation</h3>
+          <ul>
+            <li>la session choisie et la date de votre inscription ou de son annulation.</li>
+          </ul>
           <h3>Pendant votre navigation</h3>
           <ul>
             <li>un cookie de session lorsque vous êtes connecté (voir la section Cookies) ;</li>
@@ -132,6 +143,11 @@ export default function ConfidentialitePage() {
               répondre aux organisations qui manifestent leur intérêt et organiser une
               éventuelle collaboration ;
             </li>
+            <li>répondre aux messages envoyés depuis la page Contact ;</li>
+            <li>
+              organiser les sessions de formation : places disponibles, liste des inscrits
+              et contact des participants ;
+            </li>
             <li>
               garder une trace des décisions prises par l’équipe (journal d’audit), pour
               pouvoir les vérifier et éviter les erreurs ou les abus.
@@ -147,8 +163,10 @@ export default function ConfidentialitePage() {
           <ul>
             <li>
               <b>L’équipe IA CAMP CI habilitée</b> : seuls les administrateurs peuvent
-              consulter les demandes d’adhésion, les demandes des organisations et les
-              décisions.
+              consulter les demandes d’adhésion, les demandes des organisations, les
+              messages de contact, les inscrits aux sessions et les décisions. Ils peuvent
+              exporter ces listes dans un fichier tableur pour organiser leur travail ;
+              chaque export est enregistré dans le journal d’audit.
             </li>
             <li>
               <b>Nos prestataires techniques</b>, qui hébergent le site (Vercel) et sa
@@ -157,9 +175,9 @@ export default function ConfidentialitePage() {
               d’Ivoire.
             </li>
             <li>
-              <b>Resend</b>, notre service d’envoi d’e-mails : lorsqu’une demande d’adhésion
-              ou d’entreprise est envoyée, ses informations sont transmises par e-mail à
-              l’équipe IA CAMP CI via ce service. Il reçoit aussi votre nom et votre adresse
+              <b>Resend</b>, notre service d’envoi d’e-mails : lorsqu’une demande d’adhésion,
+              une demande d’entreprise ou un message de contact est envoyé, ses informations
+              sont transmises par e-mail à l’équipe IA CAMP CI via ce service. Il reçoit aussi votre nom et votre adresse
               e-mail pour vous envoyer les e-mails liés à votre compte (confirmation
               d’adresse, réinitialisation du mot de passe).
             </li>
@@ -194,6 +212,12 @@ export default function ConfidentialitePage() {
             <li>
               <b>Demande envoyée depuis la page Opportunités</b> : 2 ans après le dernier
               échange, sauf si une collaboration est engagée.
+            </li>
+            <li>
+              <b>Message envoyé depuis la page Contact</b> : 12 mois après la réponse.
+            </li>
+            <li>
+              <b>Inscription à une session de formation</b> : 2 ans après la session.
             </li>
             <li><b>Journal d’audit</b> : 3 ans.</li>
           </ul>

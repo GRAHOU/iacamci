@@ -53,11 +53,27 @@ async function Dashboard() {
       urgent: stats.newOpportunities > 0,
     },
     {
+      accent: "blue",
+      label: "Messages de contact",
+      value: stats.newContactMessages,
+      hint: "Nouveaux, sans réponse",
+      href: "/admin/messages?statut=NEW",
+      urgent: stats.newContactMessages > 0,
+    },
+    {
       accent: "green",
       label: "Membres actifs",
       value: stats.activeMembers,
       hint: `${stats.pendingPayments} en attente de cotisation`,
       href: "/admin/membres?statut=ACTIVE",
+      urgent: false,
+    },
+    {
+      accent: "yellow",
+      label: "Sessions à venir",
+      value: stats.upcomingSessions,
+      hint: `${stats.upcomingRegistrations} inscription${stats.upcomingRegistrations > 1 ? "s" : ""}`,
+      href: "/admin/formations",
       urgent: false,
     },
     {

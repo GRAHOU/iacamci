@@ -67,9 +67,11 @@ export async function getMemberCounts() {
 export async function getMembersForAdmin({
   status,
   search,
+  limit = 100,
 }: {
   status: MemberFilter | undefined;
   search: string;
+  limit?: number;
 }) {
   const conditions: Prisma.MembershipWhereInput[] = [];
   if (status) {
@@ -90,7 +92,7 @@ export async function getMembersForAdmin({
   return getPrismaClient().membership.findMany({
     where: { AND: conditions },
     orderBy: { createdAt: "desc" },
-    take: 100,
+    take: limit,
     select: {
       id: true,
       status: true,

@@ -51,20 +51,31 @@ async function ApplicationsList({
 
   return (
     <>
-      <nav className="admin-filters" aria-label="Filtrer par statut">
-        <Link aria-current={status ? undefined : "page"} href="/admin/adhesions">
-          Toutes <span>{total}</span>
-        </Link>
-        {ADMIN_STATUS_FILTERS.map((key) => (
-          <Link
-            aria-current={status === key ? "page" : undefined}
-            href={`/admin/adhesions?statut=${key}`}
-            key={key}
-          >
-            {applicationStatusLabels[key]} <span>{counts[key] ?? 0}</span>
+      <div className="admin-filter-row">
+        <nav className="admin-filters" aria-label="Filtrer par statut">
+          <Link aria-current={status ? undefined : "page"} href="/admin/adhesions">
+            Toutes <span>{total}</span>
           </Link>
-        ))}
-      </nav>
+          {ADMIN_STATUS_FILTERS.map((key) => (
+            <Link
+              aria-current={status === key ? "page" : undefined}
+              href={`/admin/adhesions?statut=${key}`}
+              key={key}
+            >
+              {applicationStatusLabels[key]} <span>{counts[key] ?? 0}</span>
+            </Link>
+          ))}
+        </nav>
+        {applications.length > 0 && (
+          <a
+            className="button button-ghost button-small"
+            download
+            href={status ? `/admin/export/adhesions?statut=${status}` : "/admin/export/adhesions"}
+          >
+            Exporter en CSV
+          </a>
+        )}
+      </div>
 
       {applications.length === 0 ? (
         <p className="access-next">Aucune demande pour ce filtre.</p>

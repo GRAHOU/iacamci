@@ -115,7 +115,7 @@ async function seed(url) {
     `INSERT INTO "UserRole" (id, "userId", role) VALUES ($1, $2, 'ADMIN')`,
     [randomUUID(), adminId],
   );
-  await insertUser({ ...DEMO_ACCOUNTS.member, createdDaysAgo: 2 });
+  const memberId = await insertUser({ ...DEMO_ACCOUNTS.member, createdDaysAgo: 2 });
 
   const categories = {};
   for (const [slug, name, fee, description] of [
@@ -193,6 +193,85 @@ async function seed(url) {
         [randomUUID(), userId, category.id, applicationId, category.fee, reviewedAt, endsAt],
       );
     }
+  }
+
+  // Sessions de formation : deux publiées à venir, une en brouillon.
+  const sessionAt = (days, hour) => {
+    const date = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
+    date.setUTCHours(hour, 0, 0, 0);
+    return date;
+  };
+  const sessions = [
+    {
+      title: "Atelier découverte de l’IA générative", track: "intelligence-artificielle",
+      location: "Yamoussoukro, INP-HB", start: sessionAt(12, 9), end: sessionAt(12, 13), capacity: 25, status: "PUBLISHED",
+      description: "Une matinée pour comprendre ce que l’IA générative sait faire, écrire ses premiers prompts et repartir avec un assistant adapté à son quotidien.\n\nOuvert à tous, aucun prérequis. Apportez votre ordinateur portable si vous en avez un.",
+    },
+    {
+      title: "Automatiser ses tâches sans coder", track: "automatisation",
+      location: "En ligne", start: sessionAt(26, 14), end: sessionAt(26, 17), capacity: null, status: "PUBLISHED",
+      description: "Tableurs, formulaires connectés et outils sans code : repérez ce qui s’automatise dans votre activité et construisez un premier flux de bout en bout.",
+    },
+    {
+      title: "Bootcamp développement web (brouillon)", track: "developpement-numerique",
+      location: "Yamoussoukro", start: sessionAt(45, 9), end: sessionAt(47, 17), capacity: 15, status: "DRAFT",
+      description: "Trois jours pour construire et publier une application web utile à une communauté locale.",
+    },
+  ];
+  const sessionIds = [];
+  for (const session of sessions) {
+    const id = randomUUID();
+    await client.query(
+      `INSERT INTO "TrainingSession" (id, title, track, description, location, "startsAt", "endsAt", capacity, status, "updatedAt")
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, now())`,
+      [id, session.title, session.track, session.description, session.location, session.start, session.end,
+        session.capacity, session.status],
+    );
+    sessionIds.push(id);
+  }
+  await client.query(
+    `INSERT INTO "TrainingRegistration" (id, "sessionId", "userId", "createdAt") VALUES ($1, $2, $3, $4)`,
+    [randomUUID(), sessionIds[0], memberId, daysAgo(1)],
+  );
+
+  // Actualités : deux articles publiés et un brouillon.
+  for (const post of [
+    {
+      title: "IA CAMP CI ouvre ses premières sessions", slug: "premieres-sessions", photo: "academy", status: "PUBLISHED", days: 3,
+      excerpt: "Exemple de démo : les inscriptions aux premiers ateliers de formation sont ouvertes depuis l’espace membre.",
+      body: "Exemple de démo. Les premières sessions de formation d’IA CAMP CI sont annoncées sur la page Formations.\n\nChaque session est pratique : on apprend en construisant. Les membres connectés s’inscrivent en un clic depuis leur espace, et peuvent annuler tant que la session n’a pas commencé.",
+    },
+    {
+      title: "Retour sur notre rencontre communautaire", slug: "rencontre-communautaire", photo: "community", status: "PUBLISHED", days: 10,
+      excerpt: "Exemple de démo : étudiants, professionnels et entreprises ont échangé sur les usages de l’IA en Côte d’Ivoire.",
+      body: "Exemple de démo. Une cinquantaine de participants se sont retrouvés pour partager leurs projets et leurs idées.\n\nMerci à toutes et à tous pour cette belle énergie : la prochaine rencontre sera annoncée ici.",
+    },
+    {
+      title: "Brouillon : programme du bootcamp", slug: "programme-bootcamp", photo: null, status: "DRAFT", days: 0,
+      excerpt: "Exemple de démo : un article en brouillon, visible seulement dans l’administration.",
+      body: "Exemple de démo. Ce brouillon n’apparaît pas sur le site tant qu’il n’est pas publié depuis l’administration.",
+    },
+  ]) {
+    await client.query(
+      `INSERT INTO "NewsPost" (id, title, slug, excerpt, body, photo, status, "publishedAt", "authorId", "createdAt", "updatedAt")
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $10)`,
+      [randomUUID(), post.title, post.slug, post.excerpt, post.body, post.photo, post.status,
+        post.status === "PUBLISHED" ? daysAgo(post.days) : null, adminId, daysAgo(post.days)],
+    );
+  }
+
+  // Messages de contact.
+  for (const message of [
+    { name: "Koffi N’Guessan", email: "koffi.nguessan@iacamci.test", subject: "formations", days: 0,
+      message: "Bonjour, les ateliers sont-ils accessibles aux lycéens ? Mon fils de 16 ans aimerait beaucoup participer." },
+    { name: "Aminata Coulibaly", email: "aminata.coulibaly@iacamci.test", subject: "presse", days: 4,
+      message: "Journaliste pour une radio locale, je souhaiterais interviewer l’équipe sur le lancement d’IA CAMP CI." },
+  ]) {
+    await client.query(
+      `INSERT INTO "ContactMessage" (id, name, email, subject, message, "privacyAcceptedAt", "createdAt", "updatedAt")
+       VALUES ($1, $2, $3, $4, $5, $6, $6, $6)`,
+      [randomUUID(), message.name, message.email, message.subject, message.message, daysAgo(message.days)],
+    );
   }
 
   await client.query("COMMIT");
