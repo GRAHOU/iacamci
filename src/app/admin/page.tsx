@@ -186,7 +186,12 @@ async function Dashboard() {
               <li key={entry.id}>
                 <span className="activity-dot" aria-hidden="true" />
                 <span>
-                  <b>{entry.actor?.name ?? "Un visiteur"}</b> {describeAuditAction(entry.action)}
+                  <b>{entry.actor?.name ??
+                    (entry.action === "user.deleted"
+                      ? "Un membre"
+                      : entry.action.startsWith("user_role.")
+                        ? "Un administrateur"
+                        : "Un visiteur")}</b> {describeAuditAction(entry.action)}
                 </span>
                 <time dateTime={entry.createdAt.toISOString()}>{formatDate(entry.createdAt)}</time>
               </li>

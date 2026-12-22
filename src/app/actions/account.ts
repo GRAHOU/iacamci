@@ -1,8 +1,9 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { createSession, getCurrentUser } from "@/lib/auth";
+import { DELETE_CONFIRMATION_WORD } from "@/lib/account-deletion";
+import { createSession, deleteSession, getCurrentUser } from "@/lib/auth";
 import { getPrismaClient } from "@/lib/db";
 import {
   clearLoginFailures,
@@ -11,6 +12,8 @@ import {
   recordLoginFailure,
 } from "@/lib/login-throttle";
 import { hashPassword, verifyPassword } from "@/lib/password";
+import { deleteTokens } from "@/lib/tokens";
+import { TRAINING_TAG } from "@/lib/training";
 
 export type ProfileFormState = {
   error?: string;
@@ -21,6 +24,10 @@ export type ProfileFormState = {
 export type PasswordFormState = {
   error?: string;
   success?: string;
+};
+
+export type DeleteAccountState = {
+  error?: string;
 };
 
 const UNAVAILABLE = "Le service est momentanément indisponible. Réessayez dans quelques instants.";
@@ -185,4 +192,117 @@ export async function changePassword(
     success:
       "Votre mot de passe a été changé. Vos autres appareils ont été déconnectés.",
   };
+}
+
+/**
+ * Supprime le compte du membre connecté et les données qui y sont liées
+ * (demandes et adhésions, inscriptions aux sessions, sessions de connexion).
+ * Le journal d’audit garde une trace de la suppression, sans données personnelles.
+ */
+export async function deleteAccount(
+  _previousState: DeleteAccountState,
+  formData: FormData,
+): Promise<DeleteAccountState> {
+  const user = await requireUser();
+  const password = getStringField(formData, "password");
+  const confirmation = getStringField(formData, "confirmation").trim().toUpperCase();
+
+  if (confirmation !== DELETE_CONFIRMATION_WORD) {
+    return { error: `Recopiez le mot ${DELETE_CONFIRMATION_WORD} pour confirmer.` };
+  }
+  if (password.length === 0 || password.length > 128) {
+    return { error: "Saisissez votre mot de passe." };
+  }
+
+  let ipHash: string | null = null;
+  try {
+    ipHash = await getClientIpHash();
+    const blockMinutes = await getLoginBlockMinutes(user.email, ipHash);
+    if (blockMinutes !== null) {
+      return {
+        error: `Trop de tentatives. Réessayez dans ${blockMinutes} minute${blockMinutes > 1 ? "s" : ""}.`,
+      };
+    }
+  } catch (error) {
+    ipHash = null;
+    reportError("throttle check", error);
+  }
+
+  const prisma = getPrismaClient();
+  let record: { passwordHash: string | null; roles: number; payments: number } | null;
+  try {
+    const found = await prisma.user.findUnique({
+      where: { id: user.id },
+      select: {
+        passwordHash: true,
+        _count: {
+          select: {
+            roles: { where: { role: { in: ["SUPER_ADMIN", "ADMIN"] } } },
+            payments: true,
+          },
+        },
+      },
+    });
+    record = found
+      ? { passwordHash: found.passwordHash, roles: found._count.roles, payments: found._count.payments }
+      : null;
+  } catch (error) {
+    reportError("delete lookup", error);
+    return { error: UNAVAILABLE };
+  }
+
+  if (!record?.passwordHash || !(await verifyPassword(password, record.passwordHash))) {
+    if (ipHash) {
+      try {
+        await recordLoginFailure(user.email, ipHash);
+      } catch (error) {
+        reportError("throttle record", error);
+      }
+    }
+    return { error: "Le mot de passe est incorrect." };
+  }
+
+  // Un administrateur doit d’abord rendre son accès : l’équipe ne peut pas se
+  // retrouver sans administrateur par erreur.
+  if (record.roles > 0) {
+    return {
+      error:
+        "Votre compte a un accès administrateur. Demandez à un autre administrateur de le retirer (Administration → Équipe), puis revenez ici.",
+    };
+  }
+  // Les cotisations enregistrées doivent être conservées (comptabilité).
+  if (record.payments > 0) {
+    return {
+      error:
+        "Des cotisations sont enregistrées sur votre compte : écrivez à l’équipe IA CAMP CI pour le supprimer.",
+    };
+  }
+
+  try {
+    await prisma.$transaction(async (tx) => {
+      await tx.auditLog.create({
+        data: { action: "user.deleted", targetType: "User", targetId: user.id },
+      });
+      // Les adhésions pointent vers les demandes : elles partent en premier.
+      await tx.membership.deleteMany({ where: { userId: user.id } });
+      await tx.membershipApplication.deleteMany({ where: { userId: user.id } });
+      await tx.loginAttempt.deleteMany({ where: { email: user.email } });
+      await deleteTokens("password-reset", user.email, tx);
+      await deleteTokens("email-verification", user.email, tx);
+      // Sessions, rôles, inscriptions aux formations : supprimés avec le compte.
+      await tx.user.delete({ where: { id: user.id }, select: { id: true } });
+    });
+  } catch (error) {
+    reportError("account deletion", error);
+    return { error: UNAVAILABLE };
+  }
+
+  try {
+    await deleteSession();
+  } catch (error) {
+    reportError("session cookie removal", error);
+  }
+  // Les places restantes des sessions publiques changent.
+  updateTag(TRAINING_TAG);
+  redirect("/compte-supprime");
 }

@@ -195,6 +195,28 @@ async function seed(url) {
     }
   }
 
+  // Le compte membre de démo a une adhésion Étudiant active, pour voir la carte de membre.
+  {
+    const applicationId = randomUUID();
+    const acceptedAt = daysAgo(1);
+    const endsAt = new Date(acceptedAt);
+    endsAt.setUTCMonth(endsAt.getUTCMonth() + 12);
+    await client.query(
+      `INSERT INTO "MembershipApplication"
+         (id, "userId", "categoryId", organization, motivation, "privacyAcceptedAt", status,
+          "submittedAt", "reviewedAt", "reviewedById", "reviewNote", "createdAt", "updatedAt")
+       VALUES ($1, $2, $3, $4, $5, $6, 'ACCEPTED', $6, $7, $8, $9, $6, now())`,
+      [applicationId, memberId, categories.etudiant.id, "Lycée scientifique de Yamoussoukro",
+        "Exemple de démo : je veux apprendre à créer des projets avec l’IA et rencontrer d’autres passionnés.",
+        daysAgo(2), acceptedAt, adminId, "Bienvenue dans la communauté IA CAMP CI !"],
+    );
+    await client.query(
+      `INSERT INTO "Membership" (id, "userId", "categoryId", "applicationId", status, "feeXof", "startsAt", "endsAt", "updatedAt")
+       VALUES ($1, $2, $3, $4, 'ACTIVE', 0, $5, $6, now())`,
+      [randomUUID(), memberId, categories.etudiant.id, applicationId, acceptedAt, endsAt],
+    );
+  }
+
   // Sessions de formation : deux publiées à venir, une en brouillon.
   const sessionAt = (days, hour) => {
     const date = new Date(Date.now() + days * 24 * 60 * 60 * 1000);
