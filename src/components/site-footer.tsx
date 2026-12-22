@@ -18,6 +18,7 @@ export default function SiteFooter() {
             <Link href="/formations">Formations</Link>
             <Link href="/#innovation">Innovation & projets</Link>
             <Link href="/opportunites">Carrières & entreprises</Link>
+            <Link href="/actualites">Actualités</Link>
             <Link href="/#communaute">Communauté</Link>
           </div>
           <div>
@@ -27,6 +28,7 @@ export default function SiteFooter() {
           </div>
           <div>
             <h2>Contact</h2>
+            <Link href="/contact">Nous écrire</Link>
             {CONTACT_EMAIL ? (
               <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             ) : (

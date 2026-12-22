@@ -3,4 +3,4 @@
 // Confidentialité et le pied de page l'afficheront automatiquement.
 export const CONTACT_EMAIL: string | null = "iacamci07@gmail.com";
 
-export const PRIVACY_POLICY_UPDATED_AT = "13 décembre 2026";
+export const PRIVACY_POLICY_UPDATED_AT = "22 décembre 2026";

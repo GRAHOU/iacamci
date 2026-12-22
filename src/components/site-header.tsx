@@ -9,12 +9,20 @@ const navigation = [
   ["Formations", "/formations"],
   ["Innovation", "/#innovation"],
   ["Opportunités", "/opportunites"],
+  ["Actualités", "/actualites"],
   ["Communauté", "/#communaute"],
-  ["À propos", "/#apropos"],
+  ["Contact", "/contact"],
 ] as const;
 
 export default function SiteHeader() {
-  const pathname = usePathname();
+  return <SiteHeaderView pathname={usePathname()} />;
+}
+
+/**
+ * En-tête sans lecture de l’URL, pour les pages dont l’adresse n’est connue qu’à la
+ * demande (articles) : `usePathname()` y bloquerait le pré-rendu.
+ */
+export function SiteHeaderView({ pathname }: { pathname: string | null }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 

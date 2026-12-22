@@ -1,10 +1,13 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import AiNetwork from "@/components/ai-network";
 import RevealObserver from "@/components/reveal-observer";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { LatestNewsSection } from "@/components/news-cards";
+import { NextSessionHint } from "@/components/upcoming-sessions";
 import { photos } from "@/lib/photos";
 import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
 import { CONTACT_EMAIL } from "@/lib/site-info";
@@ -235,7 +238,11 @@ export default function Home() {
                 ))}
               </ol>
               <div className="feature-foot">
-                <small>Les prochaines sessions seront annoncées bientôt.</small>
+                <small>
+                  <Suspense fallback="Les prochaines sessions seront annoncées bientôt.">
+                    <NextSessionHint fallback="Les prochaines sessions seront annoncées bientôt." />
+                  </Suspense>
+                </small>
                 <Link className="text-link" href="/formations">
                   Voir les parcours en détail <span aria-hidden="true">→</span>
                 </Link>
@@ -305,15 +312,19 @@ export default function Home() {
                 <span className="event-icon" aria-hidden="true">✦</span>
                 <span>
                   <b>Les prochaines rencontres</b>
-                  <small>Les ateliers et événements seront annoncés ici.</small>
+                  <small>Ateliers, sessions et événements : suivez nos actualités.</small>
                 </span>
-                <Link className="text-link" href="/inscription">
+                <Link className="text-link" href="/actualites">
                   Suivre <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
           </div>
         </section>
+
+        <Suspense fallback={null}>
+          <LatestNewsSection />
+        </Suspense>
 
         <section className="join-section" aria-labelledby="join-title">
           <div className="section-wrap join-card" data-reveal="up">

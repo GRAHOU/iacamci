@@ -195,6 +195,42 @@ export async function notifyNewOpportunityRequest(details: {
   }
 }
 
+export async function notifyNewContactMessage(details: {
+  name: string;
+  email: string;
+  subjectLabel: string;
+  message: string;
+}) {
+  const to = adminRecipient();
+  if (!to || !isEmailConfigured()) {
+    return;
+  }
+
+  const { text, html } = renderAlert(
+    "Nouveau message de contact",
+    `${details.name} a écrit depuis la page Contact. Répondez directement à cet e-mail.`,
+    [
+      { label: "Nom", value: details.name },
+      { label: "E-mail", value: details.email },
+      { label: "Sujet", value: details.subjectLabel },
+      { label: "Message", value: details.message },
+    ],
+    { label: "Voir dans l’administration", url: absoluteUrl("/admin/messages?statut=NEW") },
+  );
+
+  try {
+    await sendEmail({
+      to,
+      subject: `Message de contact : ${details.subjectLabel} (${details.name})`,
+      text,
+      html,
+      replyTo: details.email,
+    });
+  } catch (error) {
+    reportEmailError("contact alert", error);
+  }
+}
+
 // ---------------------------------------------------------------------------
 // E-mails envoyés aux membres (confirmation d’adresse, mot de passe oublié).
 // Pour écrire à n’importe quelle adresse, Resend exige un nom de domaine vérifié
