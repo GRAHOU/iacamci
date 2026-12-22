@@ -225,3 +225,33 @@ export async function getApplicationForAdmin(id: string) {
     },
   });
 }
+
+/**
+ * Adhésion active du membre, pour sa carte : statut actif et date de fin non
+ * dépassée (une adhésion arrivée à échéance n’est pas encore marquée expirée).
+ */
+export async function getActiveMembershipCard(userId: string) {
+  const now = new Date();
+  return getPrismaClient().membership.findFirst({
+    where: {
+      userId,
+      status: "ACTIVE",
+      OR: [{ endsAt: null }, { endsAt: { gt: now } }],
+    },
+    orderBy: { startsAt: "desc" },
+    select: {
+      id: true,
+      startsAt: true,
+      endsAt: true,
+      createdAt: true,
+      category: { select: { name: true } },
+      user: { select: { name: true } },
+    },
+  });
+}
+
+/** Numéro affiché sur la carte, stable pour une adhésion : IAC-2026-4F7K2Q. */
+export function membershipNumber(membership: { id: string; startsAt: Date | null; createdAt: Date }) {
+  const year = (membership.startsAt ?? membership.createdAt).getUTCFullYear();
+  return `IAC-${year}-${membership.id.slice(-6).toUpperCase()}`;
+}

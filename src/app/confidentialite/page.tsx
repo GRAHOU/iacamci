@@ -195,7 +195,13 @@ export default function ConfidentialitePage() {
         <section id="conservation">
           <h2>5. Durée de conservation</h2>
           <ul>
-            <li><b>Compte</b> : tant que votre compte existe ; il est supprimé sur demande.</li>
+            <li>
+              <b>Compte</b> : tant que votre compte existe. Vous pouvez le supprimer vous-même à
+              tout moment depuis <b>Mon espace → Mon compte</b> : votre compte, vos demandes
+              d’adhésion, votre adhésion et vos inscriptions aux sessions sont alors effacés
+              immédiatement. Le journal d’audit garde seulement la trace de la suppression, sans
+              votre nom ni votre adresse.
+            </li>
             <li><b>Session de connexion</b> : 7 jours au maximum, ou jusqu’à la déconnexion.</li>
             <li>
               <b>Tentatives de connexion échouées</b> : 24 heures au maximum, et effacées
@@ -251,7 +257,10 @@ export default function ConfidentialitePage() {
           <ul>
             <li>savoir quelles données nous détenons sur vous et en obtenir une copie ;</li>
             <li>faire corriger des informations inexactes ;</li>
-            <li>demander la suppression de votre compte et de vos données ;</li>
+            <li>
+              supprimer votre compte et vos données, directement depuis Mon compte ou en nous
+              écrivant ;
+            </li>
             <li>vous opposer à un traitement ou retirer votre accord.</li>
           </ul>
           <p>

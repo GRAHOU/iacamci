@@ -8,7 +8,8 @@ type AdminSection =
   | "formations"
   | "actualites"
   | "messages"
-  | "opportunites";
+  | "opportunites"
+  | "equipe";
 
 type AdminTabsProps = {
   current: AdminSection;
@@ -23,6 +24,7 @@ const tabs: { key: AdminSection; href: string; label: string }[] = [
   { key: "actualites", href: "/admin/actualites", label: "Actualités" },
   { key: "messages", href: "/admin/messages", label: "Messages" },
   { key: "opportunites", href: "/admin/opportunites", label: "Opportunités" },
+  { key: "equipe", href: "/admin/equipe", label: "Équipe" },
 ];
 
 export default function AdminTabs({ current }: AdminTabsProps) {

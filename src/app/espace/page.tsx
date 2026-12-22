@@ -121,6 +121,12 @@ async function SessionContent({ searchParams }: EspacePageProps) {
             Vous n’avez pas encore demandé à devenir membre d’IA CAMP CI.
           </p>
         )}
+        {latest?.membership?.status === "ACTIVE" &&
+          (!latest.membership.endsAt || latest.membership.endsAt > new Date()) && (
+            <Link className="button button-primary access-home" href="/espace/carte">
+              Voir ma carte de membre
+            </Link>
+          )}
         {canApply && (
           <Link className="button button-primary access-home" href="/espace/adhesion">
             {latest ? "Faire une nouvelle demande" : "Demander mon adhésion"}

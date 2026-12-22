@@ -35,6 +35,9 @@ npm run build
 - Sessions de formation : l’administration (`/admin/formations`) crée les sessions (parcours, dates, lieu, nombre de places, brouillon / publiée / annulée) et voit la liste des inscrits ; les sessions publiées s’affichent sur `/formations` et sur l’accueil ; les membres connectés s’inscrivent ou se désinscrivent depuis `/espace/formations` tant que la session n’a pas commencé.
 - Actualités : l’administration (`/admin/actualites`) écrit des articles (texte brut, photo choisie parmi celles du site, brouillon ou publié) ; ils s’affichent sur `/actualites`, `/actualites/<adresse>` et, pour les trois derniers, sur l’accueil.
 - Contact (`/contact`) : formulaire protégé contre les robots (champ piège, 3 messages par adresse et par 24 h) ; les messages arrivent dans `/admin/messages` et par e-mail à l’équipe si Resend est configuré.
+- Équipe (`/admin/equipe`) : liste des administrateurs, ajout d’un administrateur par l’adresse e-mail de son compte, retrait de l’accès (on ne peut pas retirer son propre accès ; le rôle super administrateur ne se gère pas depuis le site). La commande `npm run admin:grant` reste disponible pour le tout premier administrateur.
+- Suppression du compte depuis Mon compte (mot de passe + mot « SUPPRIMER ») : le compte, les demandes, l’adhésion, les inscriptions et les sessions de connexion sont effacés. Un administrateur doit d’abord se faire retirer son accès ; un compte avec des cotisations enregistrées se supprime sur demande à l’équipe.
+- Carte de membre (`/espace/carte`) pour les adhésions actives : nom, catégorie, numéro de membre, dates de validité ; imprimable au format carte bancaire ou enregistrable en PDF.
 - Export CSV (pour Excel, séparateur « ; ») des membres, des demandes d’adhésion et des inscrits d’une session, avec les filtres affichés ; chaque export est inscrit au journal d’audit.
 - Workflow GitHub Actions ajouté pour vérifier lint, types et build.
 - Aucun compte, paiement ou contenu fictif n’est enregistré ou présenté comme opérationnel.
@@ -49,7 +52,7 @@ npm run demo         # lance le site sur http://localhost:3000 avec cette base
 npm run demo:stop    # arrête la base de démo
 ```
 
-La démo contient un compte administrateur, un compte membre, trois catégories d’exemple, cinq demandes fictives (une par statut), trois sessions de formation (dont une en brouillon), trois actualités (dont une en brouillon) et deux messages de contact. Les identifiants des comptes de démo sont en haut de `scripts/demo.mjs`. Relancer `npm run demo:setup` remet la démo à zéro. Le script refuse toute base qui n’est pas locale.
+La démo contient un compte administrateur, un compte membre (avec une adhésion Étudiant active, pour voir la carte de membre), trois catégories d’exemple, cinq demandes fictives (une par statut), trois sessions de formation (dont une en brouillon), trois actualités (dont une en brouillon) et deux messages de contact. Les identifiants des comptes de démo sont en haut de `scripts/demo.mjs`. Relancer `npm run demo:setup` remet la démo à zéro. Le script refuse toute base qui n’est pas locale.
 
 ## Adhésions et administration
 

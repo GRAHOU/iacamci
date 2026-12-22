@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { PasswordForm, ProfileForm } from "@/components/account-forms";
+import { DeleteAccountForm, PasswordForm, ProfileForm } from "@/components/account-forms";
 import AppShell from "@/components/app-shell";
 import { getCurrentUser } from "@/lib/auth";
 import { getPrismaClient } from "@/lib/db";
@@ -74,6 +74,19 @@ async function AccountContent() {
           Après le changement, vous restez connecté ici et vos autres appareils sont déconnectés.
         </p>
         <PasswordForm />
+      </section>
+
+      <section className="space-panel danger-panel" aria-labelledby="delete-heading">
+        <h2 id="delete-heading">Supprimer mon compte</h2>
+        <p className="access-next">
+          Votre compte, vos demandes d’adhésion, votre adhésion et vos inscriptions aux sessions
+          seront supprimés tout de suite. Cette action est définitive : vous ne pourrez plus vous
+          connecter et devrez créer un nouveau compte pour revenir.
+        </p>
+        <details className="danger-details">
+          <summary>Je veux supprimer mon compte</summary>
+          <DeleteAccountForm />
+        </details>
       </section>
     </section>
   );
