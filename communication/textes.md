@@ -35,7 +35,7 @@ Une ligne par scène, avec une courte pause entre les lignes.
 > Quelle est la capitale de la Côte d'Ivoire ? L'IA répond : Abidjan.
 > Faux ! C'est Yamoussoukro.
 > L'IA peut se tromper.
-> Apprenez à la vérifier, avec IA Camp CI.
+> Apprenez à la vérifier, avec i-a camp cé-i.
 
 **5-prompt**
 
@@ -43,18 +43,18 @@ Une ligne par scène, avec une courte pause entre les lignes.
 > Demande floue, réponse banale.
 > Demande précise : à qui, pour quoi, sur quel ton. Et la réponse change.
 > Même IA, meilleure demande.
-> Venez pratiquer. Suivez IA Camp CI.
+> Venez pratiquer. Suivez i-a camp cé-i.
 
 **6-urgence**
 
 > Dix-sept heures cinquante-huit.
-> Le patron veut son compte rendu. Ce soir.
+> Le patron veut son compte rendu. Ce soir !
 > Donnez vos notes à l'IA : elle les met en ordre.
 > Relu, corrigé, envoyé.
-> Apprenez à faire pareil, avec IA Camp CI.
+> Apprenez à faire pareil, avec i-a camp cé-i.
 
 ## Refaire les visuels
 
-`node communication/source/affiches.mjs` pour les affiches, `node communication/source/videos.mjs` pour les vidéos (Chrome, Python avec NumPy et ffmpeg requis). Les textes sont en haut des scripts de `affiche.html`, `video.html` (vidéos 1 à 3) et `accroche.html` (vidéos 4 à 6). Pour une seule vidéo : `node communication/source/videos.mjs 4-erreur`.
+`node communication/source/affiches.mjs` pour les affiches, `node communication/source/videos.mjs` pour les vidéos (Chrome, Python avec NumPy et ffmpeg requis). Les textes sont en haut des scripts de `affiche.html`, `video.html` (vidéos 1 à 3) et `scenes3d.html` (vidéos 4 à 6, en 3D avec Three.js ; robot et décors dans `studio3d.js`). Pour une seule vidéo : `node communication/source/videos.mjs 4-erreur`.
 
 Photos : Unsplash. Musique : originale, créée par `musique.py`. Voix off : ElevenLabs, voix « Hugo », dans `source/voix/`. Si une voix change, ajuster aussi les temps `PHRASES` de `videos.mjs`.

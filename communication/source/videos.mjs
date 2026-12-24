@@ -9,7 +9,7 @@ const ici = fileURLToPath(new URL("./", import.meta.url));
 const sortie = fileURLToPath(new URL("../videos/", import.meta.url));
 const VIDEOS = {
   "1-teaser": "video.html", "2-pour-qui": "video.html", "3-rejoindre": "video.html",
-  "4-erreur": "accroche.html", "5-prompt": "accroche.html", "6-urgence": "accroche.html",
+  "4-erreur": "scenes3d.html", "5-prompt": "scenes3d.html", "6-urgence": "scenes3d.html",
 };
 const apercu = process.argv.includes("--apercu");
 const demandes = process.argv.slice(2).filter((a) => a in VIDEOS);
@@ -28,6 +28,7 @@ const image = async (t) => {
 };
 for (const nom of demandes.length ? demandes : Object.keys(VIDEOS)) {
   await c.aller(`${new URL(VIDEOS[nom], import.meta.url).href}?id=${nom}`, 1080, 1920);
+  await c.evaluer("window.pret"); // scènes 3D : police et décors chargés
   const duree = await c.evaluer("duree");
   if (apercu) {
     let t = 0;
