@@ -39,7 +39,7 @@ export default function TrainingSessionForm({
       title: "",
       track: tracks[0]?.value ?? "",
       description: "",
-      location: "Yamoussoukro",
+      location: "",
       startsAt: "",
       endsAt: "",
       capacity: "",

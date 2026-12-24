@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const SITE_NAME = "IA CAMP CI";
 export const SITE_TAGLINE = "Former les talents, accélérer l’innovation";
 export const SITE_DESCRIPTION =
-  "IA CAMP CI rend l’intelligence artificielle accessible grâce à la formation, à l’innovation et à la coopération, depuis Yamoussoukro, en Côte d’Ivoire.";
+  "IA CAMP CI rend l’intelligence artificielle accessible grâce à la formation, à l’innovation et à la coopération en Côte d’Ivoire.";
 
 /**
  * Adresse publique du site, utilisée pour les liens absolus (partage, sitemap).
@@ -25,7 +25,7 @@ function resolveSiteUrl() {
 export const SITE_URL = resolveSiteUrl();
 
 export const SHARE_IMAGE_ALT =
-  "IA CAMP CI — Ici, on pratique l’intelligence artificielle. Formation, innovation et opportunités depuis Yamoussoukro.";
+  "IA CAMP CI — Ici, on pratique l’intelligence artificielle. Formation, innovation et opportunités en Côte d’Ivoire.";
 
 /**
  * Image d’aperçu générée par app/opengraph-image.tsx. Elle est répétée ici car une

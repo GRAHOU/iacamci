@@ -34,7 +34,7 @@ export default function SiteFooter() {
             ) : (
               <span>Adresse à venir</span>
             )}
-            <span>Yamoussoukro, Côte d’Ivoire</span>
+            <span>Côte d’Ivoire</span>
           </div>
         </nav>
       </div>

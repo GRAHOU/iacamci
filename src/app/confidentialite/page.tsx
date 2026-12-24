@@ -49,7 +49,7 @@ export default function ConfidentialitePage() {
         <section id="responsable">
           <h2>1. Responsable du traitement</h2>
           <p>
-            Les données sont traitées par IA CAMP CI, basé à Yamoussoukro, Côte d’Ivoire.
+            Les données sont traitées par IA CAMP CI, basé en Côte d’Ivoire.
             Pour toute question sur vos données, écrivez à <Contact />.
           </p>
           <p>

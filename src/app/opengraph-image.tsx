@@ -73,7 +73,7 @@ export default async function OpenGraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#9aabc4" }}>
-            <span>Yamoussoukro · Côte d’Ivoire</span>
+            <span>Côte d’Ivoire</span>
             <span style={{ color: "#45dcf2" }}>Rejoindre la communauté →</span>
           </div>
           <div style={{ display: "flex", height: 6, borderRadius: 6, backgroundImage: BRAND_GRADIENT }} />

@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Actualités",
   description:
-    "Les dernières nouvelles d’IA CAMP CI : sessions de formation, projets, événements et partenariats à Yamoussoukro.",
+    "Les dernières nouvelles d’IA CAMP CI : sessions de formation, projets, événements et partenariats en Côte d’Ivoire.",
   path: "/actualites",
 });
 
