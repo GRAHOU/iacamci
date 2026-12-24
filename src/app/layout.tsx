@@ -18,7 +18,6 @@ export const metadata: Metadata = {
     "intelligence artificielle",
     "formation IA",
     "Côte d’Ivoire",
-    "Yamoussoukro",
     "automatisation",
     "développement numérique",
     "IA générative",

@@ -23,7 +23,6 @@ const organizationJsonLd = {
   ...(CONTACT_EMAIL ? { email: CONTACT_EMAIL } : {}),
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Yamoussoukro",
     addressCountry: "CI",
   },
 };
@@ -34,7 +33,7 @@ const hubs = [
   { number: "03", title: "Carrières & entreprises", description: "Relier les talents aux entreprises et aux opportunités.", href: "/opportunites", accent: "green" },
   { number: "04", title: "Communauté", description: "Apprendre, partager et progresser ensemble.", href: "#communaute", accent: "violet" },
   { number: "05", title: "Événements", description: "Se rencontrer lors d’ateliers et de conférences.", href: "#evenements", accent: "yellow" },
-  { number: "06", title: "Ancrage local", description: "Une organisation africaine basée à Yamoussoukro.", href: "#apropos", accent: "cyan" },
+  { number: "06", title: "Ancrage local", description: "Une organisation africaine basée en Côte d’Ivoire.", href: "#apropos", accent: "cyan" },
 ] as const;
 
 const method = ["Cadrer un besoin", "Tester l’IA", "Construire un prototype", "Améliorer ensemble"];
@@ -83,7 +82,7 @@ export default function Home() {
               </h1>
               <p className="hero-description">
                 Essayez les outils d’IA, apprenez à écrire de bons prompts, automatisez des
-                tâches et construisez des projets concrets, ensemble, depuis Yamoussoukro.
+                tâches et construisez des projets concrets, ensemble, en Côte d’Ivoire.
               </p>
               <div className="hero-actions">
                 <Link className="button button-primary button-large" href="/inscription">
@@ -328,7 +327,7 @@ export default function Home() {
 
         <section className="join-section" aria-labelledby="join-title">
           <div className="section-wrap join-card" data-reveal="up">
-            <p className="eyebrow">IA CAMP CI · Yamoussoukro</p>
+            <p className="eyebrow">IA CAMP CI · Côte d’Ivoire</p>
             <h2 id="join-title">
               Former les talents. <span className="text-gradient">Accélérer l’innovation.</span>{" "}
               Créer les opportunités.

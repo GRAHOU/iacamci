@@ -59,7 +59,7 @@ export default function ContactPage() {
               />
               <figcaption>
                 <span className="pulse-dot" aria-hidden="true" />
-                Yamoussoukro, Côte d’Ivoire
+                Côte d’Ivoire
               </figcaption>
             </figure>
           </div>

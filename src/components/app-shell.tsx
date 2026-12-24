@@ -28,7 +28,7 @@ export default function AppShell({
       </header>
       <main className={`app-main app-main-${width}`}>{children}</main>
       <footer className="app-footer">
-        <span>IA CAMP CI · Yamoussoukro, Côte d’Ivoire</span>
+        <span>IA CAMP CI · Côte d’Ivoire</span>
         <Link href="/confidentialite">Confidentialité</Link>
       </footer>
     </div>

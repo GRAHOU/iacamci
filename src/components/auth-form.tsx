@@ -33,7 +33,7 @@ export default function AuthForm({
           <Image src={photos.coding.src} alt={photos.coding.alt} fill unoptimized sizes="(max-width: 860px) 100vw, 580px" priority />
           <figcaption>
             <strong>{isRegistration ? "Apprenez l’IA en la pratiquant." : "Content de vous revoir."}</strong>
-            <span>Formation, projets et communauté, depuis Yamoussoukro.</span>
+            <span>Formation, projets et communauté en Côte d’Ivoire.</span>
           </figcaption>
         </figure>
         <section className="access-card" aria-labelledby="access-title">

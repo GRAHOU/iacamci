@@ -236,7 +236,7 @@ async function seed(url) {
     },
     {
       title: "Bootcamp développement web (brouillon)", track: "developpement-numerique",
-      location: "Yamoussoukro", start: sessionAt(45, 9), end: sessionAt(47, 17), capacity: 15, status: "DRAFT",
+      location: "Abidjan", start: sessionAt(45, 9), end: sessionAt(47, 17), capacity: 15, status: "DRAFT",
       description: "Trois jours pour construire et publier une application web utile à une communauté locale.",
     },
   ];

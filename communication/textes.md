@@ -6,7 +6,7 @@ Sur Facebook, TikTok et en statut WhatsApp, collez le lien avec la publication :
 
 | Jour | Visuel | Texte |
 | --- | --- | --- |
-| 1 | `videos/1-teaser.mp4` | Ici, on pratique l'IA. IA CAMP CI arrive bientôt, depuis Yamoussoukro. Suivez la chaîne pour être prévenu de l'ouverture. |
+| 1 | `videos/1-teaser.mp4` | Ici, on pratique l'IA. IA CAMP CI arrive bientôt en Côte d'Ivoire. Suivez la chaîne pour être prévenu de l'ouverture. |
 | 2 | `affiches/1-bientot.png` | Formations, projets, communauté : IA CAMP CI se prépare. Qu'aimeriez-vous apprendre à faire avec l'IA ? Répondez en commentaire. |
 | 4 | `affiches/2-etudiants.png` | Étudiants, l'IA peut vous aider à réviser, chercher et créer. Identifiez un camarade que ça intéresse. |
 | 5 | `affiches/3-professionnels.png` | Quelle tâche vous prend le plus de temps chaque semaine ? Dites-le-nous : ce sera peut-être le sujet d'un atelier. |
