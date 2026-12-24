@@ -1,0 +1,66 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="commun.css">
+<style>
+body { width:1080px; height:1920px; overflow:hidden; background:#061a40; }
+.s { position:absolute; inset:0; overflow:hidden; background:var(--f); color:var(--e); visibility:hidden; }
+.l { position:absolute; left:80px; right:80px; top:var(--y); }
+.l h2 { font-size:var(--t); }
+.m { display:block; overflow:hidden; padding:.14em 0 .2em; margin:-.14em 0 -.2em; white-space:nowrap; }
+.m>span { display:inline-block; }
+  .p { margin-top:44px; font:600 46px/1.32 Poppins; }
+.ph { position:absolute; width:900px; height:900px; left:var(--x); top:760px; border-radius:50%; overflow:hidden; background:#2f7bff; }
+.ph img { width:100%; height:100%; object-fit:cover; object-position:var(--pos,50% 50%); }
+.ph b { display:grid; place-items:center; height:100%; padding-right:9%; color:#fff; font:900 500px/1 Montserrat; letter-spacing:-.05em; }
+svg { position:absolute; inset:0; width:1080px; height:1920px; }
+.fin { position:absolute; left:80px; right:80px; top:290px; }
+.fin img { width:300px; height:236px; object-fit:cover; border-radius:44px; display:block; margin:0 0 40px -14px; clip-path:inset(12px 14px 12px 14px round 40px); }
+.fin img.qr { width:480px; height:480px; margin:56px 0 0; border-radius:36px; background:#fff; clip-path:none; }
+</style><body><script>
+const N='#061a40',B='#fff',b='#2f7bff',o='#f7891f',j='#ffc61a',v='#2fd36a',vi='#a35cff',R=['#45dcf2',o,j,v,vi];
+const P={f:'1604933762021-54a5858c9832',pro:'1653566031535-bcf33e1c2893',ent:'1739298061707-cefee19941b7',com:'1739302750702-e26a61113758'};
+const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1400&q=85`;
+const FIN=(d)=>({d,f:N,e:B,fin:1,t:['Rejoignez-nous','sur WhatsApp.'],s:112,p:'Suivez la chaîne IA CAMP CI.'});
+// Durées en secondes, calées sur la musique (120 battements par minute).
+const V={
+ '1-teaser':[
+  {d:3,f:N,e:B,t:['Ici, on','pratique l’IA.'],s:130,mot:'IA',c:R,x:260},
+  {d:2,f:b,e:B,t:['Tester.'],s:210,img:P.f,pos:'62% 40%',c:[j],x:90},
+  {d:2,f:o,e:N,t:['Construire.'],s:158,img:P.ent,c:[j],x:-160},
+  {d:2,f:v,e:N,t:['Partager.'],s:190,img:P.com,c:[b],x:240},
+  {d:2.5,f:j,e:N,t:['Ensemble,','depuis','Yamoussoukro.'],s:114,mot:'CI',bg:vi,c:[N],x:90},FIN(3.5)],
+ '2-pour-qui':[
+  {d:2.5,f:N,e:B,t:['L’IA, c’est','pour qui ?'],s:160,c:R,mot:'?',x:260},
+  {d:2.5,f:j,e:N,t:['Étudiants'],s:160,p:'Des compétences recherchées.',img:P.f,pos:'62% 40%',c:[o],x:240},
+  {d:2.5,f:v,e:N,t:['Professionnels'],s:116,p:'Plus d’efficacité au travail.',img:P.pro,c:[b],x:-160},
+  {d:2.5,f:o,e:N,t:['Entrepreneurs'],s:120,p:'Un projet à lancer, à développer.',img:P.ent,c:[j],x:240},
+  {d:2.5,f:b,e:B,t:['Curieux'],s:200,p:'Sans prérequis technique.',img:P.com,c:[j],x:-160},FIN(3.5)],
+ '3-rejoindre':[
+  {d:3,f:b,e:B,t:['La communauté','commence avant','l’ouverture.'],s:100,img:P.com,c:[j],x:90},
+  {d:3,f:j,e:N,mot:'1',bg:N,c:[o],x:240,t:['Ouvrez','WhatsApp.'],s:150,p:'Scannez le code à la fin.'},
+  {d:3,f:v,e:N,mot:'2',bg:N,c:[j],x:-160,t:['Suivez','la chaîne.'],s:160,p:'IA CAMP CI'},
+  {d:3,f:o,e:N,mot:'3',bg:N,c:[j],x:240,t:['Invitez','un ami.'],s:160,p:'À plusieurs, on apprend mieux.'},FIN(3.5)],
+};
+const id=new URLSearchParams(location.search).get('id'),S=V[id];let t0=0;
+S.forEach(s=>{s.t0=t0;t0+=s.d;
+ const el=document.createElement('div');el.className='s';s.el=el;
+ for(const[k,x]of Object.entries({'--f':s.f,'--e':s.e,'--t':s.s+'px','--y':(s.y||290)+'px','--x':s.x+'px','--pos':s.pos||'50% 50%'}))el.style.setProperty(k,x);
+ const mots=s.t.map(l=>`<span class="m"><span>${l}</span></span>`).join(''),p=s.p?`<div class="m p"><span>${s.p}</span></div>`:'';
+ if(s.fin){el.innerHTML=`<div class="fin"><img class="pop" src="logo.png"><h2 style="font-size:${s.s}px">${mots}</h2>${p}<img class="qr pop" src="qr.png"></div>`}
+ else{
+  const cx=s.x+450,cy=1210,arc=front=>(s.c||[]).map((c,i,l)=>{const w=l.length>1?20:42,k=(i-(l.length-1)/2)*w;return `<path pathLength="1" class="${front?'av':'ar'}" d="M ${cx-600-k} ${cy} A ${600+k} ${185+k} 0 0 ${front?0:1} ${cx+600+k} ${cy}" transform="rotate(-24 ${cx} ${cy})" fill="none" stroke="${c}" stroke-width="${w+1}" stroke-dasharray="1 1"/>`}).join('');
+  el.innerHTML=(s.img||s.mot?`<svg>${arc(0)}</svg><div class="ph" style="${s.bg?`background:${s.bg}`:``}">${s.mot?`<b>${s.mot}</b>`:`<img src="${U(s.img)}">`}</div><svg>${arc(1)}</svg>`:'')+`<div class="l"><h2>${mots}</h2>${p}</div>`}
+ document.body.append(el)});
+window.duree=t0;
+const cl=x=>Math.max(0,Math.min(1,x)),out=x=>1-Math.pow(1-cl(x),4),dos=x=>{x=cl(x);const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+window.aller=t=>{S.forEach((s,i)=>{const u=t-s.t0,suiv=S[i+1];
+ const vis=u>=0&&(!suiv||t<suiv.t0+.5);s.el.style.visibility=vis?'visible':'hidden';if(!vis)return;
+ s.el.style.zIndex=i;
+ s.el.style.clipPath=i&&u<.5?`circle(${out(u/.5)*2300}px at 0px 1920px)`:'none';
+ const d=i?.12:0;
+ s.el.querySelectorAll('.m>span').forEach((m,k)=>{m.style.transform=`translateY(${(1-out((u-d-k*.1)/.5))*125}%)`});
+ s.el.querySelectorAll('.pop').forEach((m,k)=>{m.style.transform=`scale(${dos((u-d-k*.4)/.45)})`;m.style.transformOrigin='0 50%'});
+ const ph=s.el.querySelector('.ph');if(ph){ph.style.transform=`scale(${dos((u-d-.05)/.55)})`;const im=ph.querySelector('img');if(im)im.style.transform=`scale(${1.12-.045*u})`}
+ s.el.querySelectorAll('.av').forEach((a,k)=>a.style.strokeDashoffset=1-out((u-d-.25-k*.04)/.6));
+ s.el.querySelectorAll('.ar').forEach((a,k)=>a.style.strokeDashoffset=-(1-out((u-d-.55-k*.04)/.6)));
+ s.el.querySelectorAll('path').forEach(a=>{const dep=u-d-(a.classList.contains('av')?.25:.55);a.style.opacity=dep>.02?1:0});
+})};aller(0);
+</script></body></html>

@@ -1,0 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@500;600;700&display=swap");
+:root { --navy:#061a40; --blanc:#fff; --bleu:#2f7bff; --orange:#f7891f; --jaune:#ffc61a; --vert:#2fd36a; --violet:#a35cff; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:Poppins,sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+h1,h2,.titre { font-family:Montserrat,sans-serif; font-weight:900; letter-spacing:-.035em; line-height:.96; }

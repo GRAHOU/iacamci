@@ -1,0 +1,46 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="commun.css">
+<style>
+#a { position:relative; width:1080px; height:var(--h); overflow:hidden; background:var(--fond); color:var(--encre); }
+.haut { position:absolute; z-index:4; left:64px; right:64px; top:56px; display:flex; align-items:center; justify-content:space-between; }
+.marque { display:flex; align-items:center; gap:18px; font:900 38px Montserrat; letter-spacing:-.02em; }
+.marque img { width:92px; height:72px; object-fit:cover; clip-path:inset(4px round 13px); margin:0 -4px; }
+.bientot { font:700 30px Poppins; padding:10px 26px; border:4px solid currentColor; border-radius:99px; }
+h1 { position:absolute; z-index:4; left:64px; top:186px; font-size:var(--t,126px); white-space:pre-line; }
+.photo { position:absolute; z-index:2; width:var(--d); height:var(--d); left:var(--x); top:var(--y); border-radius:50%; overflow:hidden; background:var(--navy); }
+.photo b { display:grid; place-items:center; height:86%; padding-right:9%; background:var(--bleu); height:100%; color:#fff; font:900 calc(var(--d)*.56)/1 Montserrat; letter-spacing:-.05em; }
+.photo img { width:100%; height:100%; object-fit:cover; object-position:var(--pos,50% 50%); display:block; transform:scale(var(--z,1)); transform-origin:var(--o,50% 50%); }
+svg.orbite { position:absolute; inset:0; width:1080px; height:var(--h); }
+.derriere { z-index:1; } .devant { z-index:3; }
+.texte { position:absolute; z-index:4; left:64px; bottom:268px; width:var(--lt,430px); font:600 35px/1.34 Poppins; }
+.texte.sous { bottom:auto; top:var(--ty); }
+.bas { position:absolute; z-index:5; left:0; right:0; bottom:0; height:220px; background:var(--basfond); color:var(--basencre); display:flex; align-items:center; gap:34px; padding:0 64px; }
+.bas img { width:168px; height:168px; background:#fff; border-radius:14px; }
+.bas b { display:block; font:900 44px/1.1 Montserrat; letter-spacing:-.02em; }
+.bas span { display:block; margin-top:8px; font:600 32px Poppins; }
+ol { position:absolute; z-index:4; left:64px; right:64px; top:var(--ol); list-style:none; }
+li { display:flex; align-items:center; gap:34px; padding:var(--pli) 0; border-top:5px solid var(--navy); font:800 50px/1.08 Montserrat; letter-spacing:-.025em; }
+li i { flex:none; width:58px; height:58px; border-radius:50%; background:var(--c); border:5px solid var(--navy); }
+</style><div id="a"></div><script>
+const U=(id)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1800&q=85`;
+const N='#061a40',B='#ffffff';
+const A={
+ '1-bientot':{f:N,e:B,bf:'#ffc61a',be:N,t:"Ici, on\npratique l’IA.",s:138,mot:'IA',d:830,x:400,y:-.02,c:['#45dcf2','#f7891f','#ffc61a','#2fd36a','#a35cff'],p:"Formations, projets et communauté, depuis Yamoussoukro.",pos:'55% 40%',lt:340},
+ '2-etudiants':{f:'#ffc61a',e:N,t:"Étudiants,\najoutez l’IA\nà vos études.",s:124,img:'1604933762021-54a5858c9832',d:800,x:360,y:.04,c:['#f7891f'],p:"Des compétences recherchées, apprises en pratiquant.",pos:'62% 40%',lt:330},
+ '3-professionnels':{f:'#2fd36a',e:N,t:"Votre métier\névolue. Vous\naussi.",s:126,img:'1653566031535-bcf33e1c2893',d:800,x:-120,y:.04,c:['#2f7bff'],p:"Automatisez vos tâches et gagnez en efficacité.",pos:'50% 50%',lt:300,droite:1},
+ '4-entrepreneurs':{f:'#f7891f',e:N,t:"Une idée ?\nConstruisez-la\navec l’IA.",s:120,img:'1739298061707-cefee19941b7',d:800,x:360,y:.04,c:['#ffc61a'],p:"Lancez ou développez votre activité.",pos:'50% 50%',lt:330},
+ '5-parcours':{f:B,e:N,t:"Quatre parcours\npour commencer.",s:104,liste:[['Intelligence artificielle','#2f7bff'],['Automatisation & outils','#f7891f'],['Développement numérique','#2fd36a'],['Création & technologies émergentes','#a35cff']],p:"Sans prérequis technique pour découvrir l’IA.",lt:950},
+ '6-communaute':{f:'#2f7bff',e:B,t:"Les idées\navancent mieux\nensemble.",s:110,img:'1739302750702-e26a61113758',d:800,x:-120,y:.04,c:['#ffc61a'],p:"Rejoignez la communauté avant l’ouverture.",pos:'50% 50%',lt:310,droite:1},
+};
+const q=new URLSearchParams(location.search),H=+q.get('h')||1350,a=A[q.get('id')],el=document.getElementById('a');
+const haut=H-1350, lignes=a.t.split('\n').length, y0=186+a.s*.96*lignes;
+const yp=y0+(H-220-y0)*.02+(haut?20:0), D=a.d+haut*.55;
+const x=a.x<0?a.x-haut*.2:a.x-haut*.25;
+Object.entries({'--h':H+'px','--fond':a.f,'--encre':a.e,'--t':a.s+'px','--d':D+'px','--x':x+'px','--y':yp+'px','--pos':a.pos,'--z':a.zoom||1,'--o':a.orig||'50% 50%','--ty':(y0+44)+'px','--lt':a.lt+'px','--basfond':a.bf||N,'--basencre':a.be||B,'--ol':(y0+50+haut*.2)+'px','--pli':(30+haut*.09)+'px'}).forEach(([k,v])=>el.style.setProperty(k,v));
+const cx=x+D/2,cy=yp+D/2,rx=D*.66,ry=D*.2;
+const arcs=(front)=>(a.c||[]).map((c,i,l)=>{const w=l.length>1?16:34,o=(i-(l.length-1)/2)*w;const s=front?1:0;
+ return `<path d="M ${cx-rx-o} ${cy} A ${rx+o} ${ry+o} 0 0 ${front?0:1} ${cx+rx+o} ${cy}" transform="rotate(-24 ${cx} ${cy})" fill="none" stroke-linecap="square" stroke="${c}" stroke-width="${w+1}"/>`}).join('');
+el.innerHTML=`<div class="haut"><div class="marque"><img src="logo.png">IA CAMP CI</div><div class="bientot">Bientôt</div></div><h1>${a.t}</h1>`+
+(a.img||a.mot?`<svg class="orbite derriere">${arcs(false)}</svg><div class="photo">${a.mot?`<b>${a.mot}</b>`:`<img src="${U(a.img)}">`}</div><svg class="orbite devant">${arcs(true)}</svg>`:'')+
+(a.liste?`<ol>${a.liste.map(([l,c])=>`<li style="--c:${c}"><i></i>${l}</li>`).join('')}</ol>`:'')+
+`<p class="texte ${(a.img||a.mot)&&!a.droite?'sous':''}" ${a.droite?'style="left:auto;right:64px"':''}>${a.p}</p><div class="bas"><img src="qr.png"><div><b>Rejoignez-nous sur WhatsApp</b><span>Scannez pour suivre la chaîne IA CAMP CI</span></div></div>`;
+</script></html>
