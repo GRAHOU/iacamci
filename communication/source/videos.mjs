@@ -1,14 +1,18 @@
-// node communication/source/videos.mjs [--apercu] : MP4 1080×1920 (Reels, TikTok, statuts WhatsApp).
+// node communication/source/videos.mjs [--apercu] [noms] : MP4 1080×1920 (Reels, TikTok, statuts WhatsApp).
 import { execFileSync, spawn } from "node:child_process";
 import { once } from "node:events";
-import { rmSync, writeFileSync } from "node:fs";
+import { existsSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ouvrirChrome } from "./chrome.mjs";
 
 const ici = fileURLToPath(new URL("./", import.meta.url));
 const sortie = fileURLToPath(new URL("../videos/", import.meta.url));
-const page = new URL("video.html", import.meta.url).href;
+const VIDEOS = {
+  "1-teaser": "video.html", "2-pour-qui": "video.html", "3-rejoindre": "video.html",
+  "4-erreur": "accroche.html", "5-prompt": "accroche.html", "6-urgence": "accroche.html",
+};
 const apercu = process.argv.includes("--apercu");
+const demandes = process.argv.slice(2).filter((a) => a in VIDEOS);
 const IPS = 30;
 // Phrases de voix/<nom>.mp3 (début, fin en secondes) : une par scène, dans l'ordre.
 const PHRASES = {
@@ -22,8 +26,8 @@ const image = async (t) => {
   const r = await c.cdp("Page.captureScreenshot", { format: "jpeg", quality: 95 });
   return Buffer.from(r.data, "base64");
 };
-for (const nom of ["1-teaser", "2-pour-qui", "3-rejoindre"]) {
-  await c.aller(`${page}?id=${nom}`, 1080, 1920);
+for (const nom of demandes.length ? demandes : Object.keys(VIDEOS)) {
+  await c.aller(`${new URL(VIDEOS[nom], import.meta.url).href}?id=${nom}`, 1080, 1920);
   const duree = await c.evaluer("duree");
   if (apercu) {
     let t = 0;
@@ -36,12 +40,13 @@ for (const nom of ["1-teaser", "2-pour-qui", "3-rejoindre"]) {
     continue;
   }
   const wav = `${ici}${nom}.wav`;
-  execFileSync("python", [`${ici}musique.py`, wav, String(duree)]);
+  execFileSync("python", [`${ici}musique.py`, wav, String(duree), await c.evaluer("JSON.stringify(window.bruitages??{sons:[],calme:[]})")]);
   // Chaque phrase part 0,15 s après sa scène ; la musique baisse pendant que la voix parle.
   const debuts = await c.evaluer("S.map(s=>s.t0)");
-  const p = PHRASES[nom];
-  if (p.length !== debuts.length) throw new Error(`${nom} : ${p.length} phrases pour ${debuts.length} scènes`);
-  const son = [
+  const voix = `${ici}voix/${nom}.mp3`;
+  const p = existsSync(voix) ? PHRASES[nom] : null;
+  if (p && p.length !== debuts.length) throw new Error(`${nom} : ${p.length} phrases pour ${debuts.length} scènes`);
+  const son = !p ? "[1:a]loudnorm=I=-15:TP=-1.5[a]" : [
     `[2:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit=${p.length}${p.map((_, i) => `[s${i}]`).join("")}`,
     ...p.map(([d, f], i) => `[s${i}]atrim=${d}:${f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=${(f - d - 0.05).toFixed(2)}:d=0.05,adelay=${Math.round((debuts[i] + 0.15) * 1000)}:all=1[p${i}]`),
     `${p.map((_, i) => `[p${i}]`).join("")}amix=inputs=${p.length}:normalize=0,apad=whole_dur=${duree},asplit[voix][cle]`,
@@ -49,7 +54,7 @@ for (const nom of ["1-teaser", "2-pour-qui", "3-rejoindre"]) {
     "[fond][voix]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-1.5[a]",
   ].join(";");
   const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(IPS), "-i", "-",
-    "-i", wav, "-i", `${ici}voix/${nom}.mp3`, "-filter_complex", `${son};[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]`,
+    "-i", wav, ...(p ? ["-i", voix] : []), "-filter_complex", `${son};[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]`,
     "-map", "[v]", "-map", "[a]", "-ar", "44100",
     "-c:v", "libx264", "-crf", "19", "-preset", "slow", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
     "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-t", String(duree), `${sortie}${nom}.mp4`], { stdio: ["pipe", "inherit", "inherit"] });
