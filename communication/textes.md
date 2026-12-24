@@ -25,9 +25,9 @@ Sur Facebook, TikTok et en statut WhatsApp, collez le lien avec la publication :
 > Ici, vous serez les premiers informés de l'ouverture, des formations et des rencontres.
 > Partagez cette chaîne à une personne que l'IA intéresse.
 
-## Textes pour la voix off des vidéos 4 à 6
+## Textes de la voix off des vidéos 4 à 6
 
-Une ligne par scène, avec une courte pause entre les lignes.
+Voix enregistrées dans `source/voix/`. Pour changer une voix sans recalculer les images : `node communication/source/videos.mjs --son 4-erreur`.
 
 **4-erreur**
 

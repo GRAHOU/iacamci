@@ -1,7 +1,7 @@
-// node communication/source/videos.mjs [--apercu] [noms] : MP4 1080×1920 (Reels, TikTok, statuts WhatsApp).
+// node communication/source/videos.mjs [--apercu] [--son] [noms] : MP4 1080×1920 (Reels, TikTok, statuts WhatsApp).
 import { execFileSync, spawn } from "node:child_process";
 import { once } from "node:events";
-import { existsSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { ouvrirChrome } from "./chrome.mjs";
 
@@ -12,13 +12,18 @@ const VIDEOS = {
   "4-erreur": "scenes3d.html", "5-prompt": "scenes3d.html", "6-urgence": "scenes3d.html",
 };
 const apercu = process.argv.includes("--apercu");
+const sonSeul = process.argv.includes("--son"); // garde les images de la vidéo existante
 const demandes = process.argv.slice(2).filter((a) => a in VIDEOS);
 const IPS = 30;
-// Phrases de voix/<nom>.mp3 (début, fin en secondes) : une par scène, dans l'ordre.
+// Phrases de voix/<nom>.mp3 : début, fin (en secondes) et moment dans la vidéo.
+// Sans moment, il faut une phrase par scène, dans l'ordre.
 const PHRASES = {
   "1-teaser": [[0, 2.5], [2.65, 3.95], [4.06, 5.45], [5.54, 6.92], [7.2, 9], [9.24, 12.66]],
   "2-pour-qui": [[0, 1.42], [1.64, 3.93], [4.11, 6.36], [6.62, 8.75], [8.99, 10.87], [11.06, 14.02]],
   "3-rejoindre": [[0, 2.38], [2.62, 4.12], [4.34, 6.9], [7.15, 10.62], [10.83, 13.32]],
+  "4-erreur": [[0, 1.85, 0.15], [2.1, 5.85, 2.65], [6.1, 7.95, 8.15], [8.17, 9.4, 11.1], [9.5, 10.92, 12.3], [11.05, 11.76, 13.85], [12.03, 12.69, 14.62], [12.9, 13.24, 15.35]],
+  "5-prompt": [[0, 1.3, 0.15], [1.47, 3.35, 3.6], [3.5, 4.52, 6.65], [4.64, 5.2, 9.9], [5.28, 6.65, 10.45], [6.8, 7.95, 12.1], [8.1, 9.8, 14.15], [9.97, 12.51, 17.15]],
+  "6-urgence": [[0, 1.35, 0.15], [1.53, 3.1, 1.75], [3.23, 4.06, 4.1], [4.27, 5.36, 5.65], [5.47, 6.4, 7.2], [6.59, 7.16, 11.05], [7.28, 7.93, 11.6], [8.01, 8.65, 12.25], [8.88, 11.39, 14.15]],
 };
 const c = await ouvrirChrome();
 const image = async (t) => {
@@ -46,25 +51,30 @@ for (const nom of demandes.length ? demandes : Object.keys(VIDEOS)) {
   const debuts = await c.evaluer("S.map(s=>s.t0)");
   const voix = `${ici}voix/${nom}.mp3`;
   const p = existsSync(voix) ? PHRASES[nom] : null;
-  if (p && p.length !== debuts.length) throw new Error(`${nom} : ${p.length} phrases pour ${debuts.length} scènes`);
-  const son = !p ? "[1:a]loudnorm=I=-15:TP=-1.5[a]" : [
+  if (p && !p.every((x) => x[2] >= 0) && p.length !== debuts.length) throw new Error(`${nom} : ${p.length} phrases pour ${debuts.length} scènes`);
+  const son = !p ? "[1:a]loudnorm=I=-15:TP=-1.5,aresample=44100,alimiter=limit=0.75:level=0[a]" : [
     `[2:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit=${p.length}${p.map((_, i) => `[s${i}]`).join("")}`,
-    ...p.map(([d, f], i) => `[s${i}]atrim=${d}:${f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=${(f - d - 0.05).toFixed(2)}:d=0.05,adelay=${Math.round((debuts[i] + 0.15) * 1000)}:all=1[p${i}]`),
+    ...p.map(([d, f, quand = debuts[i] + 0.15], i) => `[s${i}]atrim=${d}:${f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=${(f - d - 0.05).toFixed(2)}:d=0.05,adelay=${Math.round(quand * 1000)}:all=1[p${i}]`),
     `${p.map((_, i) => `[p${i}]`).join("")}amix=inputs=${p.length}:normalize=0,apad=whole_dur=${duree},asplit[voix][cle]`,
     "[1:a]volume=0.5[mus];[mus][cle]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[fond]",
-    "[fond][voix]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-1.5[a]",
+    "[fond][voix]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-1.5,aresample=44100,alimiter=limit=0.75:level=0[a]",
   ].join(";");
-  const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(IPS), "-i", "-",
-    "-i", wav, ...(p ? ["-i", voix] : []), "-filter_complex", `${son};[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]`,
-    "-map", "[v]", "-map", "[a]", "-ar", "44100",
-    "-c:v", "libx264", "-crf", "19", "-preset", "slow", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-    "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-t", String(duree), `${sortie}${nom}.mp4`], { stdio: ["pipe", "inherit", "inherit"] });
-  for (let i = 0; i < Math.round(duree * IPS); i++) {
+  const mp4 = `${sortie}${nom}.mp4`, neuf = `${sortie}${nom}.tmp.mp4`;
+  const entree = sonSeul ? ["-i", mp4] : ["-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(IPS), "-i", "-"];
+  const images = sonSeul ? ["-map", "0:v", "-c:v", "copy"] : ["-map", "[v]", "-c:v", "libx264", "-crf", "19", "-preset", "slow",
+    "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"];
+  const ff = spawn("ffmpeg", ["-v", "error", "-y", ...entree, "-i", wav, ...(p ? ["-i", voix] : []),
+    "-filter_complex", son + (sonSeul ? "" : ";[0:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]"),
+    ...images, "-map", "[a]", "-ar", "44100", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-t", String(duree), neuf],
+  { stdio: ["pipe", "inherit", "inherit"] });
+  const fini = once(ff, "close");
+  for (let i = 0; !sonSeul && i < Math.round(duree * IPS); i++) {
     if (!ff.stdin.write(await image(i / IPS))) await once(ff.stdin, "drain");
   }
   ff.stdin.end();
-  const [code] = await once(ff, "close");
+  const [code] = await fini;
   if (code) throw new Error(`ffmpeg : ${code}`);
+  renameSync(neuf, mp4);
   rmSync(wav);
   console.log(nom, duree, "s");
 }
