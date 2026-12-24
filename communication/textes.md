@@ -26,4 +26,4 @@ Sur Facebook, TikTok et en statut WhatsApp, collez le lien avec la publication :
 
 `node communication/source/affiches.mjs` pour les affiches, `node communication/source/videos.mjs` pour les vidéos (Chrome, Python avec NumPy et ffmpeg requis). Les textes sont en haut des scripts de `affiche.html` et `video.html`.
 
-Photos : Unsplash. Musique : originale, créée par `musique.py`.
+Photos : Unsplash. Musique : originale, créée par `musique.py`. Voix off : ElevenLabs, voix « Hugo », dans `source/voix/`. Si une voix change, ajuster aussi les temps `PHRASES` de `videos.mjs`.

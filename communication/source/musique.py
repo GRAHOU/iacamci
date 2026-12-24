@@ -21,7 +21,7 @@ def basse(m, d):
     t = tps(d); f = hz(m); return (np.sin(2*np.pi*f*t)+.3*np.sin(4*np.pi*f*t))*np.minimum(1, t*200)*np.minimum(1, (d-t)*40)
 accords = [(57, [69,72,76,79]), (53, [69,72,77,81]), (48, [67,72,76,79]), (55, [67,71,74,79])]
 motif = [0, 2, 1, 3, 2, 1, 3, 2]
-T = .5; fin = duree - 3.5  # la rythmique s'allège sur le carton final
+T = .5; fin = duree - 4.5  # la rythmique s'allège sur le carton final
 for k in range(int(duree / T)):
     t = k * T; fond, notes = accords[(k // 4) % 4]
     calme = t >= fin + 2
