@@ -4,6 +4,8 @@ Lien de la chaîne : https://whatsapp.com/channel/0029VbEJqmH7IUYYlnCvXu0c
 
 Sur Facebook, TikTok et en statut WhatsApp, collez le lien avec la publication : on ne peut pas scanner un QR code affiché sur son propre téléphone. Sur Instagram, mettez-le dans la bio.
 
+Pour TikTok et Facebook, suivez plutôt [tiktok-facebook.md](tiktok-facebook.md) : vidéos, ordre et textes prêts à copier. Le calendrier ci-dessous est celui de WhatsApp.
+
 | Jour | Visuel | Texte |
 | --- | --- | --- |
 | 1 | `videos/1-teaser.mp4` | Ici, on pratique l'IA. IA CAMP CI arrive bientôt en Côte d'Ivoire. Suivez la chaîne pour être prévenu de l'ouverture. |
