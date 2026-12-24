@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import AiNetwork from "@/components/ai-network";
 import RevealObserver from "@/components/reveal-observer";
+import Scene3D from "@/components/scene-3d";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { LatestNewsSection } from "@/components/news-cards";
@@ -99,45 +100,12 @@ export default function Home() {
               </ul>
             </div>
 
-            <figure className="hero-demo" aria-label="Exemple d’un atelier pratique d’intelligence artificielle">
-              <div className="demo-topbar">
-                <span className="demo-dots" aria-hidden="true"><i /><i /><i /></span>
-                <span>LAB IA · ATELIER 01</span>
-                <span className="demo-session">SIMULATION</span>
-              </div>
-              <div className="demo-intro">
-                <span className="demo-kicker">UN BESOIN RÉEL</span>
-                <strong>Une idée devient une expérience IA.</strong>
-              </div>
-              <div className="demo-orb-stage">
-                <span className="demo-orbit demo-orbit-one" aria-hidden="true" />
-                <span className="demo-orbit demo-orbit-two" aria-hidden="true" />
-                <span className="demo-orbit demo-orbit-three" aria-hidden="true" />
-                <div className="demo-core" aria-hidden="true">
-                  <span>IA</span>
-                  <small>LAB CI</small>
-                </div>
-                <div className="demo-hud demo-hud-challenge">
-                  <span className="demo-hud-index">01 / DÉFI</span>
-                  <strong>40 avis clients</strong>
-                  <small>Un besoin réel</small>
-                </div>
-                <div className="demo-hud demo-hud-prompt">
-                  <span className="demo-hud-index">02 / PROMPT</span>
-                  <strong>Repérer les thèmes clés</strong>
-                  <small>Tester · ajuster · vérifier</small>
-                </div>
-                <div className="demo-hud demo-hud-result">
-                  <span className="demo-hud-index">03 / RÉSULTAT</span>
-                  <strong>3 pistes à explorer</strong>
-                  <small>Une base pour agir</small>
-                </div>
-              </div>
-              <figcaption className="demo-bottom">
-                <span>Analyser · tester · améliorer</span>
-                <small>Exemple pédagogique, sans IA en direct.</small>
-              </figcaption>
-            </figure>
+            <div className="hero-3d">
+              <Scene3D scene="robot">
+                <Image src="/robot-3d.webp" alt="" width={960} height={960} unoptimized priority />
+              </Scene3D>
+              <p className="hero-3d-hint" aria-hidden="true">Touchez le robot, il vous répond !</p>
+            </div>
           </div>
         </section>
 
@@ -174,7 +142,9 @@ export default function Home() {
               </ol>
             </div>
             <div className="network-art" data-reveal="up">
-              <AiNetwork />
+              <Scene3D className="method-3d" scene="methode">
+                <AiNetwork />
+              </Scene3D>
               <div className="network-legend">
                 <span>Besoin réel</span>
                 <span>Outils IA</span>
@@ -327,6 +297,7 @@ export default function Home() {
 
         <section className="join-section" aria-labelledby="join-title">
           <div className="section-wrap join-card" data-reveal="up">
+            <Scene3D className="join-3d" scene="fete" />
             <p className="eyebrow">IA CAMP CI · Côte d’Ivoire</p>
             <h2 id="join-title">
               Former les talents. <span className="text-gradient">Accélérer l’innovation.</span>{" "}
