@@ -5,7 +5,7 @@ Lien de la chaîne WhatsApp : https://whatsapp.com/channel/0029VbEJqmH7IUYYlnCvX
 ## Préparer les comptes
 
 - **Nom :** IA CAMP CI
-- **Photo de profil :** `public/ia-camp-ci-symbol.png`
+- **Photo de profil :** `communication/logo/logo-profil.png`
 - **Bio TikTok :** Ici, on pratique l'IA 🇨🇮 Ouverture bientôt. Suivez la chaîne WhatsApp 👇
 - **Présentation Facebook :** IA CAMP CI : apprendre l'intelligence artificielle en la pratiquant, en Côte d'Ivoire. Ouverture bientôt. Suivez notre chaîne WhatsApp pour être prévenu.
 - **Lien :** celui de la chaîne WhatsApp. Sur Facebook, ajoutez-le à la page. Sur TikTok, mettez-le dans le champ « site web » du profil ; s'il n'apparaît pas encore sur votre compte, écrivez le lien dans la bio ou en commentaire.
