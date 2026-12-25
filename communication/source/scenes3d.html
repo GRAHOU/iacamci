@@ -21,7 +21,23 @@ const FIN = (titre, taille) => ({ d: 4, f: FN, async m(s) {
     qr.add(await image("qr.png", 2.4, 2.4));
     s.add(poser(logo, 0, 6.85), poser(t, 0, 5.45), poser(e, 0, 3.65), poser(qr, -.85, 1.85, .4), poser(r, 1.35, .35, -.5)); r.scale.setScalar(.62); return { t, logo, qr, e, r }; },
   a(o, u) { surgir(o.logo, u, -.2); surgir(o.qr, u, .12); surgir(o.e, u, .3); o.t.userData.lignes.forEach((g, i) => pluie(g, u, -.25 + i * .12, .015)); o.r.pose(u, { visage: "joie", bd: 2.5 + Math.sin(u * 9) * .3, bg: .3, tz: .08, ty: -.25 }); vue(.16 * (1 - doux(u / 1.4)), 14); } });
+// Logos des réseaux (Simple Icons), dessinés en blanc sur une grande touche 3D.
+const RESEAUX = { whatsapp: "#1fa855", tiktok: "#0b0b0f", facebook: "#0866ff" };
+const touche = async (nom, t) => { const d = new DOMParser().parseFromString(await (await fetch(`https://cdn.jsdelivr.net/npm/simple-icons@13/icons/${nom}.svg`)).text(), "image/svg+xml").querySelector("path").getAttribute("d");
+  return plaque(t, t, RESEAUX[nom], (x, W) => { const k = W * .64 / 24; x.translate(W * .18, W * .18); x.scale(k, k); const p = new Path2D(d); if (nom === "tiktok") for (const [c, e] of [["#25f4ee", -.55], ["#fe2c55", .55]]) { x.fillStyle = c; x.save(); x.translate(e, e * .7); x.fill(p); x.restore(); } x.fillStyle = "#fff"; x.fill(p); }, { r: t * .24, e: .45 }); };
+const RESEAU = (nom, titre, compte, quoi, f, sens) => ({ d: 3, f, async m(s) {
+    const t = texte(titre, .6, B, { cote: N }), i = await touche(nom, 2.7), e = etiquette(compte, 3.9, .85, C.jaune, N, .36), q = etiquette(quoi, 3.9, .68, N, B, .26), r = robot(); s.add(poser(t, 0, 6.75), poser(i, -.8 * sens, 4.55, .2), poser(r, 1.5 * sens, 0, -.2), poser(e, 0, 1.6, 1.5), poser(q, 0, .72, 1.5)); r.scale.setScalar(.86); return { t, i, e, q, r }; },
+  a(o, u) { pluie(o.t, u, -.3, .015); surgir(o.i, u, -.05, .45); o.i.rotation.y = (1 - out((u + .05) / .9)) * -5 * sens + Math.sin(u * 1.8) * .22 + .12 * sens; o.i.position.y = 4.55 + Math.sin(u * 3) * .06; surgir(o.e, u, .55); surgir(o.q, u, 1); const bras = 2.3 + Math.sin(u * 9) * .28;
+    o.r.pose(u, { visage: "joie", bg: sens > 0 ? bras : .4, bd: sens > 0 ? .4 : bras, ty: -.35 * sens, saut: Math.max(0, Math.sin(cl((u - .1) / .5) * Math.PI)) * .35 }); vue(.16 * sens - .3 * sens * doux(u / 3), 14.2, 3.5); } });
 const V = {
+ "7-comptes": { S: [
+  { d: 3, f: FN, async m(s) { const t = lignes(["Où suivre", "IA CAMP CI ?"], .48, B, 1.5, { cote: C.bleu }), r = robot(), i = await Promise.all(Object.keys(RESEAUX).map((n) => touche(n, 1.15))), e = etiquette("3 comptes, 1 communauté", 3.9, .72, C.jaune, N, .27); s.add(poser(t, 0, 6.7), r, ...i, poser(e, 0, .75, 1.6)); return { t, r, i, e }; },
+    a(o, u) { o.t.userData.lignes.forEach((g, i) => { g.position.z = (1 - out(u / .4)) * (.8 - i * .2); g.rotation.z = choc(u, .05 + i * .06, .5) * .02; }); o.i.forEach((g, i) => { const a = i / 3 * Math.PI * 2 + .5 + u * 1.5, z = Math.cos(a); g.position.set(Math.sin(a) * 1.85, 2.5 + z * -.35 + Math.sin(u * 3 + i) * .07, z * 1.75); g.rotation.set(0, Math.sin(a) * .5, Math.sin(u * 2 + i) * .08); }); surgir(o.e, u, 1.2); o.r.pose(u, { visage: u < .9 ? "normal" : "joie", bg: 2.5, bd: 2.5, ty: Math.sin(u * 3) * .35, tz: Math.sin(u * 5) * .05, saut: Math.max(0, Math.sin(cl(u / .7) * Math.PI)) * .3 }); vue(-.16 + .28 * doux(u / 3), 14.4 - .6 * doux(u / 3)); } },
+  RESEAU("whatsapp", "WhatsApp", "Chaîne IA CAMP CI", "Les infos en premier", C.vert, 1),
+  RESEAU("tiktok", "TikTok", "@ia.cam.ci", "Des vidéos courtes sur l’IA", C.violet, -1),
+  RESEAU("facebook", "Facebook", "Page IA CAMP CI", "On discute en commentaire", C.orange, 1),
+  FIN(["Suivez-nous,", "on commence !"], .4)],
+  sons: [[.05, "ping"], [1.2, "ping"], [3.55, "juste"], [6.55, "juste"], [9.55, "juste"], [12.3, "ping"]], calme: [] },
  "4-erreur": { S: [
   { d: 2.5, f: C.orange, m(s) { const t = lignes(["L’IA vient", "de faire", "une erreur."], .54, B, 1.5, { cote: N }), r = robot(), p = etiquette("Trouvez-la|en 5 secondes.", 3.3, 1.25, N, B, .37); s.add(poser(t, 0, 6.55), poser(r, 0, 0), poser(p, 0, 1.15, 1.15)); return { t, r, p }; },
     a(o, u) { o.t.userData.lignes.forEach((g, i) => { g.position.z = (1 - out(u / .4)) * (.8 - i * .2); g.rotation.z = choc(u, .05 + i * .06, .5) * .02; }); surgir(o.p, u, .85); o.r.pose(u, { visage: "choc", bg: u < .85 ? 2.5 : 1, bd: u < .85 ? 2.5 : 1, avg: u < .85 ? 0 : .9, avd: u < .85 ? 0 : .9, tz: Math.sin(u * 16) * .05 * (1 - cl(u / 1.6)), saut: Math.max(0, Math.sin(cl(u / .7) * Math.PI)) * .5 }); vue(-.2 + .3 * doux(u / 2.5), 14.6 - .8 * doux(u / 2.5), 3.4, .5, choc(u, .72) * .06); } },

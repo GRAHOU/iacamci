@@ -21,9 +21,9 @@ Pour TikTok et Facebook, suivez plutôt [tiktok-facebook.md](tiktok-facebook.md)
 | 12 | `videos/3-rejoindre.mp4` | La communauté commence avant l'ouverture. Suivez la chaîne, puis invitez un ami. |
 | 14 | `affiches/6-communaute.png` | Les idées avancent mieux ensemble. Merci à celles et ceux qui nous suivent déjà ! |
 
-## Textes de la voix off des vidéos 4 à 6
+## Textes de la voix off des vidéos 4 à 7
 
-Voix enregistrées dans `source/voix/`. Pour changer une voix sans recalculer les images : `node communication/source/videos.mjs --son 4-erreur`.
+Voix enregistrées dans `source/voix/` (celle de la vidéo 7 reste à faire). Pour changer une voix sans recalculer les images : `node communication/source/videos.mjs --son 4-erreur`.
 
 **4-erreur**
 
@@ -49,8 +49,16 @@ Voix enregistrées dans `source/voix/`. Pour changer une voix sans recalculer le
 > Relu, corrigé, envoyé.
 > Apprenez à faire pareil, avec i-a camp cé-i.
 
+**7-comptes**
+
+> Où suivre i-a camp cé-i ?
+> Sur WhatsApp : les infos en premier.
+> Sur TikTok : des vidéos courtes.
+> Sur Facebook : on discute ensemble.
+> Suivez-nous, on commence !
+
 ## Refaire les visuels
 
-`node communication/source/affiches.mjs` pour les affiches, `node communication/source/videos.mjs` pour les vidéos (Chrome, Python avec NumPy et ffmpeg requis). Les textes sont en haut des scripts de `affiche.html`, `video.html` (vidéos 1 à 3) et `scenes3d.html` (vidéos 4 à 6, en 3D avec Three.js ; robot et décors dans `studio3d.js`). Pour une seule vidéo : `node communication/source/videos.mjs 4-erreur`.
+`node communication/source/affiches.mjs` pour les affiches, `node communication/source/videos.mjs` pour les vidéos (Chrome, Python avec NumPy et ffmpeg requis). Les textes sont en haut des scripts de `affiche.html`, `video.html` (vidéos 1 à 3) et `scenes3d.html` (vidéos 4 à 7, en 3D avec Three.js ; robot et décors dans `studio3d.js`). Pour une seule vidéo : `node communication/source/videos.mjs 4-erreur`.
 
 Photos : Unsplash. Musique : originale, créée par `musique.py`. Voix off : ElevenLabs, voix « Hugo », dans `source/voix/`. Si une voix change, ajuster aussi les temps `PHRASES` de `videos.mjs`.
