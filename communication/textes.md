@@ -4,7 +4,7 @@ Lien de la chaîne : https://whatsapp.com/channel/0029VbEJqmH7IUYYlnCvXu0c
 
 Sur Facebook, TikTok et en statut WhatsApp, collez le lien avec la publication : on ne peut pas scanner un QR code affiché sur son propre téléphone. Sur Instagram, mettez-le dans la bio.
 
-Pour TikTok et Facebook, suivez plutôt [tiktok-facebook.md](tiktok-facebook.md) : vidéos, ordre et textes prêts à copier. Le calendrier ci-dessous est celui de WhatsApp.
+Pour TikTok et Facebook, suivez plutôt [tiktok-facebook.md](tiktok-facebook.md) : vidéos, ordre et textes prêts à copier. Pour la chaîne WhatsApp, suivez [whatsapp.md](whatsapp.md). Le calendrier ci-dessous sert aux statuts et aux affiches.
 
 | Jour | Visuel | Texte |
 | --- | --- | --- |
@@ -20,12 +20,6 @@ Pour TikTok et Facebook, suivez plutôt [tiktok-facebook.md](tiktok-facebook.md)
 | 10 | `affiches/5-parcours.png` | Quatre parcours se préparent. Lequel vous attire : IA, automatisation, développement ou création ? |
 | 12 | `videos/3-rejoindre.mp4` | La communauté commence avant l'ouverture. Suivez la chaîne, puis invitez un ami. |
 | 14 | `affiches/6-communaute.png` | Les idées avancent mieux ensemble. Merci à celles et ceux qui nous suivent déjà ! |
-
-## Premier message à publier sur la chaîne WhatsApp
-
-> Bienvenue sur la chaîne IA CAMP CI !
-> Ici, vous serez les premiers informés de l'ouverture, des formations et des rencontres.
-> Partagez cette chaîne à une personne que l'IA intéresse.
 
 ## Textes de la voix off des vidéos 4 à 6
 
