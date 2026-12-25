@@ -55,10 +55,10 @@ window.aller=t=>{S.forEach((s,i)=>{const u=t-s.t0,suiv=S[i+1];
  const vis=u>=0&&(!suiv||t<suiv.t0+.5);s.el.style.visibility=vis?'visible':'hidden';if(!vis)return;
  s.el.style.zIndex=i;
  s.el.style.clipPath=i&&u<.5?`circle(${out(u/.5)*2300}px at 0px 1920px)`:'none';
- const d=i?.12:0;
+ const d=i?.12:-1.5; // 1re scène déjà en place : la 1re image sert de couverture sur WhatsApp, TikTok et Facebook
  s.el.querySelectorAll('.m>span').forEach((m,k)=>{m.style.transform=`translateY(${(1-out((u-d-k*.1)/.5))*125}%)`});
  s.el.querySelectorAll('.pop').forEach((m,k)=>{m.style.transform=`scale(${dos((u-d-k*.4)/.45)})`;m.style.transformOrigin='0 50%'});
- const ph=s.el.querySelector('.ph');if(ph){ph.style.transform=`scale(${dos((u-d-.05)/.55)})`;const im=ph.querySelector('img');if(im)im.style.transform=`scale(${1.12-.045*u})`}
+ const ph=s.el.querySelector('.ph');if(ph){ph.style.transform=`scale(${i?dos((u-d-.05)/.55):1+.05*(1-out(u%.5/.45))})`;const im=ph.querySelector('img');if(im)im.style.transform=`scale(${1.12-.045*u})`}
  s.el.querySelectorAll('.av').forEach((a,k)=>a.style.strokeDashoffset=1-out((u-d-.25-k*.04)/.6));
  s.el.querySelectorAll('.ar').forEach((a,k)=>a.style.strokeDashoffset=-(1-out((u-d-.55-k*.04)/.6)));
  s.el.querySelectorAll('path').forEach(a=>{const dep=u-d-(a.classList.contains('av')?.25:.55);a.style.opacity=dep>.02?1:0});

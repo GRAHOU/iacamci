@@ -54,7 +54,7 @@ for (const nom of demandes.length ? demandes : Object.keys(VIDEOS)) {
   if (p && !p.every((x) => x[2] >= 0) && p.length !== debuts.length) throw new Error(`${nom} : ${p.length} phrases pour ${debuts.length} scènes`);
   const son = !p ? "[1:a]loudnorm=I=-15:TP=-1.5,aresample=44100,alimiter=limit=0.75:level=0[a]" : [
     `[2:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit=${p.length}${p.map((_, i) => `[s${i}]`).join("")}`,
-    ...p.map(([d, f, quand = debuts[i] + 0.15], i) => `[s${i}]atrim=${d}:${f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=${(f - d - 0.05).toFixed(2)}:d=0.05,adelay=${Math.round(quand * 1000)}:all=1[p${i}]`),
+    ...p.map(([d, f, quand], i) => `[s${i}]atrim=${d}:${f},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st=${(f - d - 0.05).toFixed(2)}:d=0.05,adelay=${Math.round((quand ?? debuts[i] + 0.15) * 1000)}:all=1[p${i}]`),
     `${p.map((_, i) => `[p${i}]`).join("")}amix=inputs=${p.length}:normalize=0,apad=whole_dur=${duree},asplit[voix][cle]`,
     "[1:a]volume=0.5[mus];[mus][cle]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[fond]",
     "[fond][voix]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-1.5,aresample=44100,alimiter=limit=0.75:level=0[a]",
