@@ -57,7 +57,7 @@ Voix enregistrées dans `source/voix/`. Pour changer une voix sans recalculer le
 > Sur Facebook : on discute ensemble.
 > Suivez-nous, on commence !
 
-**8-a-quoi-ca-sert** (sans date, lien ni QR code ; voix à enregistrer)
+**8-a-quoi-ca-sert** (sans date, lien ni QR code)
 
 > I-a camp cé-i, à quoi ça sert ?
 > À apprendre l'IA, en pratiquant.
