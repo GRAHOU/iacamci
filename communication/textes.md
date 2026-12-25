@@ -23,7 +23,7 @@ Pour TikTok et Facebook, suivez plutôt [tiktok-facebook.md](tiktok-facebook.md)
 
 ## Textes de la voix off des vidéos 4 à 7
 
-Voix enregistrées dans `source/voix/` (celle de la vidéo 7 reste à faire). Pour changer une voix sans recalculer les images : `node communication/source/videos.mjs --son 4-erreur`.
+Voix enregistrées dans `source/voix/`. Pour changer une voix sans recalculer les images : `node communication/source/videos.mjs --son 4-erreur`.
 
 **4-erreur**
 

@@ -29,7 +29,7 @@ Même vidéo le même jour sur les deux réseaux. Sur Facebook, publiez-la en Re
 
 ## Annonce des comptes : 7-comptes.mp4
 
-À publier quand la voix off est ajoutée. TikTok :
+TikTok :
 
 ```text
 Où nous suivre ? WhatsApp et Facebook : IA CAMP CI 🇨🇮 Vous êtes déjà sur lequel ?
