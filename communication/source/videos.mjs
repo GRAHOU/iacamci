@@ -10,7 +10,7 @@ const sortie = fileURLToPath(new URL("../videos/", import.meta.url));
 const VIDEOS = {
   "1-teaser": "video.html", "2-pour-qui": "video.html", "3-rejoindre": "video.html",
   "4-erreur": "scenes3d.html", "5-prompt": "scenes3d.html", "6-urgence": "scenes3d.html",
-  "7-comptes": "scenes3d.html",
+  "7-comptes": "scenes3d.html", "8-a-quoi-ca-sert": "scenes3d.html",
 };
 const apercu = process.argv.includes("--apercu");
 const sonSeul = process.argv.includes("--son"); // garde les images de la vidéo existante
