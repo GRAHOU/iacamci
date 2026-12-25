@@ -22,8 +22,8 @@ Ce calendrier rapide remplace, pour cette semaine, ceux de `whatsapp.md` et de `
 
 | Jour | TikTok et Facebook | Chaîne | Statuts | À faire vous-même | Repère du soir |
 | --- | --- | --- | --- | --- | --- |
-| Sam. 26 | `4-erreur` | vidéo `4-erreur` | affiche 2 + `4-erreur` | Écrire à 20 relais | 50 |
-| Dim. 27 | `1-teaser` | sondage « apprendre en premier » | affiche 3 + `1-teaser` | Partager dans vos groupes | 120 |
+| Sam. 26 | `7-comptes` (programmée à 18 h) | vidéo `4-erreur` | affiche 2 + `4-erreur` | Écrire à 20 relais | 50 |
+| Dim. 27 | `8-a-quoi-ca-sert` | sondage « apprendre en premier » | affiche 3 + `8-a-quoi-ca-sert` | Partager dans vos groupes | 120 |
 | Lun. 28 | `5-prompt` | vidéo `5-prompt` | affiche 4 + `5-prompt` | Relancer les relais, poser 10 affiches | 220 |
 | Mar. 29 | `2-pour-qui` | le prompt du jour | affiche 5 + `2-pour-qui` | Demander à 3 pages ou chaînes de vous citer | 350 |
 | Mer. 30 | `6-urgence` | vidéo `6-urgence` | affiche 6 + `6-urgence` | Répondre à tous les commentaires | 520 |

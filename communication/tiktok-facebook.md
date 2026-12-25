@@ -54,6 +54,37 @@ TikTok : https://www.tiktok.com/@ia.cam.ci
 Facebook : https://www.facebook.com/profile.php?id=61597853799842
 ```
 
+## Présentation : 8-a-quoi-ca-sert.mp4
+
+Sans date ni lien, comme la vidéo. À publier une fois la voix ajoutée.
+
+TikTok :
+
+```text
+IA CAMP CI, à quoi ça sert ? 🤖 Apprendre, créer, rencontrer, avancer ensemble. Vous commenceriez par quoi ?
+#CoteDIvoire #IA #IntelligenceArtificielle #Formation
+```
+
+Facebook :
+
+```text
+IA CAMP CI, à quoi ça sert ? 🤖
+
+✅ Apprendre l'IA en pratiquant
+✅ Créer des projets utiles
+✅ Rencontrer des entreprises
+✅ Avancer ensemble, même quand on débute
+
+Et vous, vous commenceriez par quoi ? Dites-le en commentaire 👇
+#IACAMPCI #CoteDIvoire
+```
+
+Chaîne et statuts WhatsApp :
+
+```text
+IA CAMP CI, à quoi ça sert ? 🤖 La réponse en 23 secondes. Partagez à un ami que l'IA intéresse !
+```
+
 ## Jour 1 : 4-erreur.mp4
 
 TikTok :
