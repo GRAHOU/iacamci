@@ -1,0 +1,16 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="stylesheet" href="commun.css">
+<style>
+/* Facebook coupe les côtés sur mobile et le haut/bas sur ordinateur ; la photo de profil peut couvrir le centre, sous y=245. */
+body { position:relative; width:1640px; height:720px; overflow:hidden; background:var(--navy); color:#fff; }
+h1 { position:absolute; left:0; right:0; top:72px; text-align:center; font-size:104px; white-space:nowrap; }
+p { position:absolute; left:0; right:0; top:190px; text-align:center; font:600 32px Poppins; }
+.b { position:absolute; left:225px; top:410px; font:700 38px Poppins; padding:12px 32px; border:4px solid #fff; border-radius:99px; }
+.r { position:absolute; left:1120px; top:320px; width:250px; height:250px; border-radius:50%; background:var(--bleu); display:grid; place-items:center; font:900 142px/1 Montserrat; letter-spacing:-.05em; padding-right:10px; }
+svg { position:absolute; inset:0; }
+</style>
+<svg id="ar" width="1640" height="720"></svg><div class="r">IA</div><svg id="av" width="1640" height="720"></svg>
+<h1>Ici, on pratique l’IA.</h1><p>Formations, projets et communauté en Côte d’Ivoire</p><div class="b">Bientôt</div>
+<script>
+const c=["#45dcf5","#f7891f","#ffc61a","#2fd36a","#a35cff"],X=1245,Y=455;
+for(const [id,s] of [["ar",1],["av",0]]) document.getElementById(id).innerHTML=c.map((k,i)=>{const w=(i-2)*8;return `<path d="M ${X-168-w} ${Y} A ${168+w} ${52+w} 0 0 ${s} ${X+168+w} ${Y}" transform="rotate(-24 ${X} ${Y})" fill="none" stroke="${k}" stroke-width="9" stroke-linecap="square"/>`}).join("");
+</script></html>

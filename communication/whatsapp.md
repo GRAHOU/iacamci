@@ -21,6 +21,10 @@ Ici, on pratique l'intelligence artificielle, en Côte d'Ivoire 🇨🇮
 
 Pour les étudiants, les professionnels, les entrepreneurs et les curieux.
 Activez la cloche 🔔 pour ne rien manquer.
+
+Nos autres comptes :
+TikTok : https://www.tiktok.com/@ia.cam.ci
+Facebook : https://www.facebook.com/profile.php?id=61597853799842
 ```
 
 - **Réactions :** dans les paramètres de la chaîne, autorisez tous les émojis.
